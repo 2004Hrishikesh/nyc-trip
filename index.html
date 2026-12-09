@@ -450,7 +450,7 @@ const bullet=(t,bg,fg='#fff',cls='')=>`<i class="b ${cls}" style="background:${b
 const dayB=(i,cls='')=>bullet(i+1,dc(i),dt(i),cls);
 
 // ---------- sample data ----------
-const HOME={name:'Home (near 125 St station)',lat:40.8155,lng:-73.9584};
+const HOME={name:'near 125 St station',lat:40.8155,lng:-73.9584};
 function sample(){
   const stops=TRIP.seedStops(uid);
   return {v:1,planVer:3,start:TRIP.START,days:7,beg:TRIP.BEGIN,mapStyle:'night',people:['You','Friend 2','Friend 3'],filter:'all',stops,
