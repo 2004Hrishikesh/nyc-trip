@@ -1,0 +1,173 @@
+/* The week: seven full days, 9 AM to late, built around places that only exist in New York.
+   Each stop: name, lat, lng, minutes there, kind, wiki title (for photo + summary), what you'll see,
+   why it's only-in-NYC, good to know, best photo (or '' for phone-down), start-no-earlier-than time (minutes), shot (one of the day's top photos). */
+window.TRIP = (() => {
+  const H = (h, m = 0) => h * 60 + m;
+  const S = (name, lat, lng, mins, kind, wiki, desc, uniq, tip, photo, at = 0, shot = 0) => ({ name, lat, lng, mins, kind, wiki, desc, uniq, tip, photo, at, shot });
+  const days = [
+    { title: 'Castles uptown, lights downtown', blurb: 'A medieval monastery over the Hudson, Harlem soul food, then the Fifth Avenue lights after dark and dinner under 90,000 clay pipes.',
+      stops: [
+        S('The Met Cloisters', 40.8649, -73.9319, 110, 'Museum', 'The_Cloisters', 'A medieval monastery rebuilt stone by stone on a hill over the Hudson, home of the Unicorn Tapestries.', 'Real 12th-century cloisters with a view of the George Washington Bridge. There is nothing else like it in the Americas.', 'Opens 10 AM, closed Wednesdays. Ten minutes from your house on the A train.', 'Linden Terrace in Fort Tryon Park, looking down the Hudson to the bridge.', H(10), 1),
+        S('Little Red Lighthouse', 40.8503, -73.9470, 30, 'Hidden gem', "Jeffrey's_Hook_Light", 'The tiny red lighthouse from the 1942 children’s book, sitting right under the George Washington Bridge.', 'A storybook lighthouse dwarfed by one of the world’s busiest bridges.', 'Walk down through Fort Washington Park; the path can be icy in December.', 'From the riverside path to the south, so the bridge towers over the lighthouse.'),
+        S("Sylvia's", 40.8086, -73.9446, 70, 'Food', "Sylvia's_Restaurant", 'Harlem’s soul food landmark since 1962: fried chicken, waffles, candied yams, cornbread.', 'The “Queen of Soul Food” started this place on Lenox Avenue, a short walk from your house.', 'Busy around Sunday gospel brunch; a weekday lunch is easy.', ''),
+        S('Apollo Theater', 40.8100, -73.9500, 20, 'Photo stop', 'Apollo_Theater', 'The marquee where Ella Fitzgerald, James Brown and Michael Jackson were discovered.', 'Amateur Night here has launched careers since 1934.', 'Amateur Night is on Wednesdays if you want to come back.', 'From across 125th Street with the red marquee and the street in front.'),
+        S('Serendipity 3', 40.7618, -73.9648, 45, 'Hot chocolate', 'Serendipity_3', 'Frozen hot chocolate in a pink, cluttered parlour from 1954.', 'The dessert from the film Serendipity, invented here.', 'Long waits. Book a table or aim for mid-afternoon.', ''),
+        S('Rockefeller Center tree', 40.7587, -73.9787, 40, 'Holiday', 'Rockefeller_Center_Christmas_Tree', 'The giant Norway spruce above the skating rink, with the Channel Gardens angels leading up to it.', 'The tree every Christmas movie cuts to.', 'Lit from early morning to around midnight. Come straight after sunset.', 'From the Channel Gardens on Fifth Avenue: angels in front, tree behind.', H(16, 45), 1),
+        S('Saks Fifth Avenue light show', 40.7580, -73.9772, 20, 'Holiday', 'Saks_Fifth_Avenue', 'The whole facade becomes a light show set to music, with the holiday windows below.', 'A ten-storey department store turned into a light show.', 'The show repeats every few minutes after dark.', ''),
+        S('Keens Steakhouse', 40.7508, -73.9864, 100, 'Dinner', 'Keens_Steakhouse', 'A steakhouse from 1885 with tens of thousands of clay churchwarden pipes on the ceiling.', 'Regulars once kept their own pipes here; Babe Ruth and Teddy Roosevelt among them.', 'Book ahead. Order the mutton chop.', '', H(19)),
+        S("Macy's Herald Square windows", 40.7508, -73.9887, 25, 'Holiday', "Macy's_Herald_Square", 'Macy’s flagship holiday windows, the store from Miracle on 34th Street.', 'Santaland and the windows have been a tradition since the 1870s.', 'Windows are lit late, so this is a good after-dinner walk.', '')
+      ] },
+    { title: 'Harbor, bridges and Dyker Heights', blurb: 'A free ferry past the Statue, a walk over the Brooklyn Bridge to DUMBO, the best hot chocolate in Brooklyn, and whole streets of houses lit up for Christmas.',
+      stops: [
+        S('Staten Island Ferry', 40.7014, -74.0131, 70, 'Free ride', 'Staten_Island_Ferry', 'The free orange ferry across the harbor and back, past the Statue of Liberty.', 'A free boat with the best view of the Statue and the skyline.', 'Free and runs around the clock. Get off at St. George and walk straight back on.', 'Right-hand rail going out: Statue of Liberty with the harbor behind.', 0, 1),
+        S('Charging Bull and Fearless Girl', 40.7056, -74.0134, 20, 'Icon', 'Charging_Bull', 'The 3.5-tonne bronze bull at Bowling Green, two blocks from Wall Street, with Fearless Girl now staring down the Stock Exchange around the corner.', 'Arturo Di Modica dropped the bull here overnight in 1989 as a Christmas gift to the city, without permission. It never left.', 'Go straight off the ferry, before 10 AM, or the queue to touch it runs down Broadway. Fearless Girl is a 3-minute walk, outside the NYSE on Broad St.', 'Skip the front-on photo everyone takes: shoot the bull from low down at its side with Broadway behind it.'),
+        S('9/11 Memorial', 40.7115, -74.0134, 50, 'Memorial', 'National_September_11_Memorial_%26_Museum', 'Two reflecting pools in the footprints of the Twin Towers, edged with the names of the victims.', 'The quietest place in Lower Manhattan.', 'The pools are free. The museum needs a timed ticket.', ''),
+        S('The Oculus', 40.7114, -74.0110, 20, 'Architecture', 'World_Trade_Center_station_(PATH)', 'Calatrava’s white ribbed hall, a station and mall underneath.', 'It looks like a bird about to take off.', 'Free to walk through.', 'From the east end of the hall, pointing straight up along the ribs.'),
+        S('Brooklyn Bridge walk', 40.7061, -73.9969, 50, 'Walk', 'Brooklyn_Bridge', 'The 1883 bridge’s raised wooden promenade between the stone towers, into Brooklyn.', 'You walk above the traffic, not beside it.', 'About 1.3 miles. Crowded midday, so keep moving and stay in the walking lane.', 'From the promenade with a stone arch in frame.'),
+        S("Juliana's Pizza", 40.7026, -73.9935, 60, 'Food', "Juliana's_Pizza", 'Coal-oven pizza from Patsy Grimaldi, right under the Brooklyn Bridge.', 'Coal ovens are banned for new restaurants, so the old ones are special.', 'A line forms at opening; get there before noon.', ''),
+        S("Jane's Carousel", 40.7045, -73.9915, 15, 'Hidden gem', "Jane's_Carousel", 'A restored 1922 carousel in a glass box on the East River.', 'Ride a carousel with the Manhattan skyline wrapped around you.', 'Rides are a couple of dollars.', ''),
+        S('Washington St and the Manhattan Bridge', 40.7033, -73.9894, 15, 'Photo stop', 'Manhattan_Bridge', 'The cobbled street where the Manhattan Bridge fills the gap between old brick warehouses.', 'The Empire State Building sits inside the bridge’s arch.', 'Stand on the sidewalk, not in the street; cars do come through.', 'Washington St at Water St, Empire State Building framed under the arch.', 0, 1),
+        S('Jacques Torres Chocolate', 40.7032, -73.9917, 30, 'Hot chocolate', 'Jacques_Torres', 'Thick hot chocolate made in the shop window.', 'The spicy “Wicked” hot chocolate is the one to order.', 'Small shop, so take it to go and walk.', ''),
+        S('Dyker Heights Christmas lights', 40.6205, -74.0140, 100, 'Holiday', 'Dyker_Heights,_Brooklyn', 'Whole blocks of houses covered in giant Santas, nutcrackers, angels and music.', 'Families compete every year; some hire professional decorators. Nothing like it in Manhattan.', 'Best 5 to 9 PM, from 83rd to 86th St between 11th and 13th Avenues. D train to 79th St, then walk.', '84th St and 11th Ave, looking down the lit-up block.', H(17, 15), 1),
+        S('L&B Spumoni Gardens', 40.5946, -73.9813, 70, 'Dinner', 'L%26B_Spumoni_Gardens', 'Sicilian square pizza with the sauce on top, and rainbow spumoni, since 1939.', 'A Brooklyn institution most tourists never reach.', 'Order squares at the counter, eat at the tables.', '', H(19, 15))
+      ] },
+    { title: 'Christmas Eve: Dickens and the Village', blurb: 'Dickens’s own manuscript of A Christmas Carol, a park floating on the Hudson, carols under the Washington Square Arch, and a late comedy show.',
+      stops: [
+        S('The Morgan Library', 40.7492, -73.9814, 90, 'Museum', 'Morgan_Library_%26_Museum', 'J.P. Morgan’s private library, three tiers of books, and every December Dickens’s handwritten manuscript of A Christmas Carol.', 'You can read Dickens’s crossings-out in his own handwriting, on Christmas Eve.', 'Opens 10:30 AM. Check holiday hours for Christmas Eve.', 'From the East Room doorway: all three tiers of books.', H(10, 30), 1),
+        S('Grand Central whispering gallery', 40.7527, -73.9772, 30, 'Hidden gem', 'Grand_Central_Terminal', 'The Main Concourse, its starry ceiling, and the tiled arches where a whisper crosses the room.', 'Stand in opposite corners outside the Oyster Bar and whisper into the wall.', 'The ceiling’s constellations are painted backwards.', 'From the west balcony over the concourse, clock in the middle.'),
+        S('Grand Central Oyster Bar', 40.7523, -73.9772, 60, 'Food', 'Grand_Central_Oyster_Bar', 'Oysters and pan roast under the tiled vaults, open since 1913.', 'Don and Roger’s lunch spot in Mad Men.', 'Sit at the counter for the pan roast.', ''),
+        S('Chelsea Market', 40.7424, -74.0060, 50, 'Food', 'Chelsea_Market', 'A food hall inside the old Nabisco factory, where the Oreo was invented.', 'Los Tacos No. 1 inside has some of the best tacos in the city.', 'Busy; graze rather than sit.', ''),
+        S('Little Island', 40.7420, -74.0103, 30, 'Hidden gem', 'Little_Island_at_Pier_55', 'A park on 132 concrete tulips, floating on the Hudson.', 'Opened in 2021 and unlike any park anywhere.', 'Free. Climb to the southwest lookout for sunset (about 4:32 PM).', 'From the southwest lookout at sunset, tulip pots below.', H(16), 1),
+        S('Friends apartment building', 40.7324, -74.0053, 10, 'Photo stop', 'Friends', 'The corner of Bedford and Grove in the opening shots of Friends.', 'Everyone knows the building; few know how small and quiet the corner is.', 'People live here, so keep it quiet.', ''),
+        S('Carols at the Washington Square Arch', 40.7312, -73.9973, 45, 'Holiday', 'Washington_Square_Arch', 'Christmas Eve carolling under the lit arch and its own Christmas tree.', 'A Village tradition that goes back about a century.', 'Check this year’s time with the Washington Square Association.', 'The arch with the tree in front, from the fountain.', H(17, 30)),
+        S('Minetta Tavern', 40.7301, -74.0003, 90, 'Dinner', 'Minetta_Tavern', 'A 1937 Village tavern with caricatures on the walls and the Black Label burger.', 'Hemingway and e.e. cummings drank here.', 'Book well ahead, especially for Christmas Eve.', '', H(18, 30)),
+        S('Comedy Cellar', 40.7302, -74.0004, 90, 'Night', 'Comedy_Cellar', 'A basement club where famous comics drop in unannounced.', 'You never know who will walk on stage.', 'Book online; holiday shows sell out. Phones are locked in pouches.', '', H(21))
+      ] },
+    { title: 'Christmas Day: skates, dim sum, the city from the 86th floor', blurb: 'Skating under the skyline, the Plaza from Home Alone 2, the Christmas Spectacular, dim sum on Doyers Street, and the Empire State Building at night.',
+      stops: [
+        S('Wollman Rink', 40.7678, -73.9742, 80, 'Holiday', 'Wollman_Rink', 'Skating in Central Park with the Midtown towers rising over the trees.', 'Skating on Christmas morning in Central Park.', 'Book a timed slot online; Christmas sells out.', '', H(10)),
+        S('Gapstow Bridge', 40.7667, -73.9740, 15, 'Photo stop', 'Gapstow_Bridge', 'A little stone bridge over the Pond, with the skyline behind it.', 'The view from Home Alone 2 and a hundred other films.', '', 'From the north side of the Pond: bridge, water and Midtown towers.', 0, 1),
+        S('The Plaza', 40.7646, -73.9744, 20, 'Film', 'Plaza_Hotel', 'The lobby and the Pulitzer Fountain out front.', 'Eloise lives here and Kevin checked in here in Home Alone 2.', 'The lobby is open to look around.', ''),
+        S('Bethesda Terrace and Bow Bridge', 40.7740, -73.9708, 40, 'Walk', 'Bethesda_Terrace_and_Fountain', 'The Angel of the Waters, the tiled arcade below, and the cast-iron bridge across the Lake.', 'Look up in the arcade: the ceiling is made of Minton tiles.', '', 'Bow Bridge from the shore, not from the bridge itself.'),
+        S('Radio City Christmas Spectacular', 40.7600, -73.9799, 100, 'Show', 'Radio_City_Christmas_Spectacular', 'The Rockettes’ kick line in the Art Deco music hall.', 'Running since 1933.', 'Book now: Christmas Day shows sell out.', '', H(14)),
+        S('Nom Wah Tea Parlor', 40.7143, -73.9981, 75, 'Dinner', 'Nom_Wah_Tea_Parlor', 'Dim sum on Doyers Street since 1920.', 'Chinatown on Christmas is a New York tradition, and this is its oldest dim sum room.', 'Expect a wait; put your name down and walk Mott St.', 'The bend in Doyers Street at dusk, under the lanterns.', H(17), 1),
+        S('Empire State Building at night', 40.7484, -73.9857, 90, 'Night', 'Empire_State_Building', 'The Art Deco lobby and the open-air deck on the 86th floor, lit up for Christmas.', 'Open on Christmas night until late.', 'Buy a timed ticket online.', 'From the 86th floor, north up Fifth Avenue to the Chrysler Building.', H(19, 30))
+      ] },
+    { title: 'The Met, then A Bronx Tale’s Belmont', blurb: 'The Met’s angel tree, a 1925 luncheonette, model trains made of bark at the Botanical Garden, then Arthur Avenue, the Bronx neighborhood A Bronx Tale is set in, and late jazz in Harlem.',
+      stops: [
+        S('The Met', 40.7794, -73.9632, 140, 'Museum', 'Metropolitan_Museum_of_Art', 'The Christmas tree hung with 18th-century angels and a Neapolitan nativity, plus the Temple of Dendur.', 'One of the greatest museums in the world, and the angel tree only appears in December.', 'Opens 10 AM, closed Wednesdays. Don’t try to see it all.', 'The Temple of Dendur by the slanted glass wall.', H(10)),
+        S('Lexington Candy Shop', 40.7770, -73.9542, 45, 'Food', 'Lexington_Candy_Shop', 'A 1925 luncheonette with a soda fountain: egg creams, malts, grilled cheese.', 'Barely changed in a century.', 'Order an egg cream, a New York drink with neither egg nor cream.', ''),
+        S('Holiday Train Show, Botanical Garden', 40.8636, -73.8796, 90, 'Holiday', 'New_York_Botanical_Garden', 'Model trains running past more than 190 New York landmarks made of bark, leaves and seeds.', 'Every building is made from plants.', 'Timed tickets; holiday weekends sell out.', '', H(14, 30)),
+        S('Arthur Avenue Retail Market', 40.8546, -73.8879, 40, 'Food', 'Arthur_Avenue', 'The covered market of the Bronx’s Little Italy: fresh mozzarella, cured meats, a cigar roller.', 'Many New Yorkers say this, not Mulberry Street, is the real Little Italy.', 'Bring cash for the stalls.', ''),
+        S('187th St and Belmont Ave', 40.8555, -73.8873, 15, 'Film', 'A_Bronx_Tale', 'The Belmont corner A Bronx Tale is set around, where Calogero grows up between his father and Sonny.', 'Chazz Palminteri grew up in this neighborhood. Most of the street scenes were actually filmed on 30th Avenue in Astoria, Queens.', '', 'The corner with the old storefronts behind.'),
+        S("Dominick's", 40.8544, -73.8882, 90, 'Dinner', 'Arthur_Avenue', 'Family-style tables, no menu, no check: the waiter tells you what’s cooking and what you owe.', 'An Arthur Avenue institution since the 1960s.', 'Cash only, no reservations. Go hungry.', '', H(17, 30)),
+        S("Minton's Playhouse", 40.8054, -73.9525, 90, 'Night', "Minton's_Playhouse", 'The Harlem club where bebop was born in the 1940s, Thelonious Monk on the house piano.', 'The birthplace of a whole kind of music, near your house.', 'Check the schedule and book a table.', '', H(20, 30))
+      ] },
+    { title: 'Dinosaurs, mirrors in the sky and Broadway', blurb: 'The museum from Night at the Museum, Levain cookies, Summit’s mirror rooms at sunset, hot chocolate in Bryant Park, then a Broadway show and a late slice.',
+      stops: [
+        S('American Museum of Natural History', 40.7813, -73.9740, 140, 'Museum', 'American_Museum_of_Natural_History', 'The blue whale, the dinosaur halls and the Origami Holiday Tree.', 'The museum from Night at the Museum; Ross’s dream job.', 'Opens 10 AM. Do the dinosaurs on the 4th floor first.', '', H(10)),
+        S('Levain Bakery', 40.7799, -73.9805, 20, 'Snack', 'Levain_Bakery', 'Six-ounce cookies, crisp outside and gooey inside.', 'The cookie New Yorkers queue in the cold for.', 'Get the chocolate chip walnut and share it.', ''),
+        S('Summit One Vanderbilt', 40.7531, -73.9787, 90, 'View', 'One_Vanderbilt', 'Mirrored rooms 1,000 feet up, where the floor, walls and ceiling all reflect the city.', 'You stand on mirrors above Midtown.', 'Book a slot around 3:45 PM for sunset at about 4:33.', 'The mirrored Transcendence room at sunset.', H(15, 45), 1),
+        S('Bryant Park Winter Village', 40.7536, -73.9832, 45, 'Holiday', 'Bryant_Park', 'Rink, tree and glass-box holiday shops behind the library.', 'Free skating if you bring your own skates.', 'The shops close in early January.', ''),
+        S('Angelina hot chocolate', 40.7538, -73.9851, 25, 'Hot chocolate', '', 'The Paris tearoom’s famously thick “L’Africain” hot chocolate, by Bryant Park.', 'Thick enough to stand a spoon in.', 'Check it’s open before you go.', ''),
+        S('Broadway show', 40.7580, -73.9870, 165, 'Show', 'Broadway_theatre', 'A show in one of the 41 Broadway theatres around Times Square.', 'Nowhere else has this many big musicals within a few blocks.', 'Same-day discounts at the TKTS booth under the red steps, or on TodayTix.', '', H(19)),
+        S("Joe's Pizza, Broadway", 40.7546, -73.9871, 20, 'Snack', "Joe's_Pizza", 'The classic New York slice: thin, foldable, a little greasy.', 'The slice your friends will argue about.', 'Open late. Fold it in half to eat it.', '')
+      ] },
+    { title: 'Lower East Side to Village jazz', blurb: 'Lox from a 1914 shop, an immigrant tenement, Katz’s pastrami, SoHo’s cast iron, a beer at the oldest Irish bar in town, pierogi, then jazz at the Village Vanguard.',
+      stops: [
+        S('Russ & Daughters', 40.7225, -73.9884, 30, 'Food', 'Russ_%26_Daughters', 'The “appetizing” shop since 1914: bagels, lox, herring, babka.', 'A shop type that barely exists anywhere else.', 'Take a number at the door.', '', H(9, 30)),
+        S('Tenement Museum', 40.7188, -73.9900, 90, 'Museum', 'Tenement_Museum', 'Restored apartments of real immigrant families who lived in one building from the 1860s on.', 'You stand in the actual rooms these families lived in.', 'Guided tours only; book ahead.', '', H(10, 30)),
+        S("Katz's Delicatessen", 40.7223, -73.9874, 60, 'Food', "Katz's_Delicatessen", 'The pastrami-on-rye institution since 1888.', 'The “When Harry Met Sally” table has a sign over it.', 'Keep the ticket they hand you at the door. You pay with it on the way out.', 'The neon sign on Houston St.', 0, 1),
+        S('SoHo cast-iron district', 40.7240, -74.0020, 70, 'Walk', 'SoHo_Cast_Iron_Historic_District', 'Cast-iron buildings and cobbles on Greene and Mercer Streets.', 'The largest collection of cast-iron buildings in the world.', '', ''),
+        S("McSorley's Old Ale House", 40.7287, -73.9897, 40, 'Night', "McSorley's_Old_Ale_House", 'Sawdust on the floor and two choices: light or dark.', 'Open since the 1850s; Lincoln is said to have drunk here.', 'Cash only.', '', H(17)),
+        S('Veselka', 40.7290, -73.9870, 60, 'Dinner', 'Veselka', 'A Ukrainian diner in the East Village since 1954: pierogi and borscht.', 'An East Village fixture for seventy years.', '', '', H(18, 15)),
+        S('Village Vanguard', 40.7360, -74.0016, 100, 'Night', 'Village_Vanguard', 'A tiny red basement jazz club open since 1935.', 'Coltrane, Monk and Bill Evans recorded live albums in this room.', 'Book the 8 PM set online.', '', H(20))
+      ] }
+  ];
+  /* Small only-in-NYC spots. They show up as dots when a walking route passes within about 150 m. */
+  const A = (name, lat, lng, why, wiki = '') => ({ name, lat, lng, why, wiki });
+  const along = [
+    A('Fearless Girl', 40.7069, -74.0112, 'The bronze girl facing down the New York Stock Exchange.', 'Fearless_Girl'),
+    A('Federal Hall', 40.7073, -74.0102, 'George Washington took the oath here; his statue stares down Wall Street.', 'Federal_Hall'),
+    A('Trinity Church', 40.7081, -74.0121, 'Alexander Hamilton’s grave, at the top of Wall Street.', 'Trinity_Church_(Manhattan)'),
+    A('St. Paul’s Chapel', 40.7114, -74.0093, 'Manhattan’s oldest church; it survived 9/11 a block away.', "St._Paul's_Chapel"),
+    A('Stone Street', 40.7042, -74.0105, 'A cobbled 1600s lane of old pubs in the Financial District.', 'Stone_Street_(Manhattan)'),
+    A('Fraunces Tavern', 40.7034, -74.0113, 'Where Washington said goodbye to his officers in 1783.', 'Fraunces_Tavern'),
+    A('Delmonico’s', 40.7051, -74.0102, 'Birthplace of the Delmonico steak and eggs Benedict.', "Delmonico's"),
+    A('Woolworth Building lobby', 40.7124, -74.0081, 'A gilded “cathedral of commerce” from 1913.', 'Woolworth_Building'),
+    A('Ghostbusters firehouse', 40.7196, -74.0066, 'Hook & Ladder 8, the HQ in Ghostbusters. Still a working firehouse.', 'Hook_%26_Ladder_8'),
+    A('Irish Hunger Memorial', 40.7145, -74.0160, 'A real Irish hillside and stone cottage on a Battery Park City rooftop.', 'Irish_Hunger_Memorial'),
+    A('Time Out Market rooftop', 40.7036, -73.9915, 'Free rooftop in DUMBO with a Brooklyn Bridge view.', 'Empire_Stores'),
+    A('Grimaldi’s', 40.7026, -73.9934, 'Coal-oven pizza under the Brooklyn Bridge.', "Grimaldi's_Pizzeria"),
+    A('Campbell bar', 40.7527, -73.9776, 'A 1920s tycoon’s office hidden inside Grand Central, now a cocktail bar.', 'The_Campbell'),
+    A('Library lions, Patience and Fortitude', 40.7532, -73.9822, 'The marble lions guarding the main New York Public Library.', 'Patience_and_Fortitude'),
+    A('Chrysler Building lobby', 40.7516, -73.9755, 'Art deco lobby of red marble and a ceiling mural. Free on weekdays.', 'Chrysler_Building'),
+    A('Tudor City overlook', 40.7490, -73.9712, 'A bridge over 42nd St with a straight view down to the UN.', 'Tudor_City'),
+    A('St. Patrick’s Cathedral', 40.7585, -73.9760, 'Neo-Gothic cathedral right across from Rockefeller Center.', "St._Patrick's_Cathedral_(Manhattan)"),
+    A('Paley Park', 40.7603, -73.9758, 'A pocket park with a 20-foot waterfall wall off Fifth Avenue.', 'Paley_Park'),
+    A('Algonquin Hotel', 40.7557, -73.9838, 'Dorothy Parker’s Round Table, and a resident hotel cat.', 'Algonquin_Hotel'),
+    A('Koreatown, 32nd St', 40.7478, -73.9870, 'A block of Korean barbecue and karaoke stacked several floors high.', 'Koreatown,_Manhattan'),
+    A('Flatiron Building', 40.7411, -73.9897, 'The famous wedge, 6 feet wide at its tip.', 'Flatiron_Building'),
+    A('The first Shake Shack', 40.7414, -73.9882, 'The original kiosk in Madison Square Park.', 'Shake_Shack'),
+    A('Stonewall Inn', 40.7338, -74.0021, 'The 1969 uprising that started the gay rights movement. A national monument.', 'Stonewall_Inn'),
+    A('Hess Triangle', 40.7339, -74.0019, 'A 25-inch mosaic triangle on the pavement: the smallest private property in the city.', 'Hess_triangle'),
+    A('Carrie Bradshaw’s stoop', 40.7355, -74.0036, '66 Perry St, the Sex and the City brownstone. Admire from the pavement.', ''),
+    A('Magnolia Bakery', 40.7359, -74.0050, 'The original cupcake shop on Bleecker St.', 'Magnolia_Bakery'),
+    A('Jefferson Market Library', 40.7344, -73.9990, 'A Victorian Gothic courthouse turned public library.', 'Jefferson_Market_Library'),
+    A('75½ Bedford St', 40.7311, -74.0050, 'The narrowest house in the city, 9½ feet wide. Edna St. Vincent Millay lived here.', '75½_Bedford_Street'),
+    A('Chumley’s', 40.7323, -74.0054, 'An unmarked Prohibition speakeasy door. “86” may have started here.', "Chumley's"),
+    A('Cafe Wha?', 40.7302, -74.0003, 'The basement where Bob Dylan and Jimi Hendrix got their start.', 'Cafe_Wha%3F'),
+    A('Strand Bookstore', 40.7333, -73.9908, '18 miles of books. The $1 carts outside are part of the fun.', 'Strand_Bookstore'),
+    A('Union Square Holiday Market', 40.7359, -73.9911, 'Red-and-white holiday market stalls, December only.', 'Union_Square,_Manhattan'),
+    A('Ferrara Bakery', 40.7189, -73.9972, 'Cannoli on Grand St since 1892.', 'Ferrara_Bakery_and_Cafe'),
+    A('Doyers Street', 40.7144, -73.9982, 'Chinatown’s crooked “Bloody Angle” lane.', 'Doyers_Street'),
+    A('Mulberry Street', 40.7192, -73.9973, 'What is left of Little Italy, strung with lights.', 'Mulberry_Street'),
+    A('Economy Candy', 40.7194, -73.9886, 'A candy store stacked floor to ceiling since 1937.', 'Economy_Candy'),
+    A('Yonah Schimmel Knishery', 40.7223, -73.9905, 'Knishes baked in the same basement oven since 1910.', 'Yonah_Schimmel_Knish_Bakery'),
+    A('Essex Market', 40.7186, -73.9878, 'The Lower East Side’s market hall since 1940.', 'Essex_Market'),
+    A('New York Earth Room', 40.7262, -73.9985, 'An upstairs SoHo loft filled with 140 tonnes of dirt. It’s art.', 'The_New_York_Earth_Room'),
+    A('The Broken Kilometer', 40.7247, -74.0016, '500 brass rods laid out on a gallery floor.', 'The_Broken_Kilometer'),
+    A('Fanelli Cafe', 40.7250, -73.9989, 'A SoHo bar serving since 1847.', 'Fanelli_Cafe'),
+    A('Red Rooster', 40.8083, -73.9447, 'Marcus Samuelsson’s Harlem restaurant on Lenox Avenue.', 'Red_Rooster_(restaurant)'),
+    A('Schomburg Center', 40.8143, -73.9409, 'The world’s leading library of Black history and culture.', 'Schomburg_Center_for_Research_in_Black_Culture'),
+    A('Strivers’ Row', 40.8183, -73.9451, 'Two perfect rows of 1890s Harlem townhouses.', "Strivers'_Row"),
+    A('Hamilton Grange', 40.8211, -73.9475, 'Alexander Hamilton’s own house, moved twice.', 'Hamilton_Grange_National_Memorial'),
+    A('Riverside Church', 40.8121, -73.9630, 'The tallest church in the US, with a 74-bell carillon.', 'Riverside_Church'),
+    A('Grant’s Tomb', 40.8134, -73.9632, 'The largest mausoleum in North America.', "Grant's_Tomb"),
+    A('Hungarian Pastry Shop', 40.8037, -73.9637, 'Columbia’s candlelit pastry café, unchanged for decades.', 'Hungarian_Pastry_Shop'),
+    A('Cathedral of St. John the Divine', 40.8038, -73.9619, 'One of the largest cathedrals in the world, still unfinished after 130 years.', 'Cathedral_of_St._John_the_Divine'),
+    A('Heather Garden, Fort Tryon Park', 40.8605, -73.9330, 'Garden path with Hudson views on the way to the Cloisters.', 'Fort_Tryon_Park'),
+    A('Strawberry Fields', 40.7757, -73.9751, 'The “Imagine” mosaic for John Lennon.', 'Strawberry_Fields_(memorial)'),
+    A('The Dakota', 40.7764, -73.9762, 'The gothic apartment house from Rosemary’s Baby, where Lennon lived.', 'The_Dakota'),
+    A('Alice in Wonderland statue', 40.7754, -73.9665, 'A bronze Alice you are allowed to climb on.', 'Alice_in_Wonderland_(sculpture)'),
+    A('Balto', 40.7697, -73.9711, 'The statue of the sled dog who carried medicine to Nome in 1925.', 'Balto'),
+    A('Belvedere Castle', 40.7794, -73.9691, 'A tiny castle on a rock over Turtle Pond.', 'Belvedere_Castle'),
+    A('Zabar’s', 40.7838, -73.9796, 'The Upper West Side’s food hall since 1934.', "Zabar's"),
+    A('Café Sabarsky, Neue Galerie', 40.7813, -73.9603, 'Viennese café with Sachertorte and Klimt upstairs.', 'Neue_Galerie_New_York'),
+    A('FAO Schwarz', 40.7590, -73.9786, 'The toy store with the giant floor piano from Big.', 'FAO_Schwarz'),
+    A('Madonia Brothers Bakery', 40.8553, -73.8875, 'Arthur Avenue bread and cannoli since 1918.', ''),
+    A('Casa Della Mozzarella', 40.8548, -73.8878, 'Fresh mozzarella made all morning on Arthur Avenue.', '')
+  ];
+  /* Older saved plans get the newer seed stops without losing anything the travellers added. */
+  function migrate(st, uid) {
+    if (st.planVer === 2) {
+      const d = st.stops.findIndex(x => x.name === 'Staten Island Ferry');
+      if (d >= 0 && !st.stops.some(x => /Charging Bull/.test(x.name))) { const b = days[1].stops.find(x => /Charging Bull/.test(x.name)); st.stops.splice(d + 1, 0, { id: uid(), day: st.stops[d].day, src: '', ...b }) }
+      st.planVer = 3;
+    }
+    return st;
+  }
+  /* Same rules as the main page's day check. */
+  const hav = (a, b) => { const R = 6371, r = x => x * Math.PI / 180, dLa = r(b.lat - a.lat), dLo = r(b.lng - a.lng); const h = Math.sin(dLa / 2) ** 2 + Math.cos(r(a.lat)) * Math.cos(r(b.lat)) * Math.sin(dLo / 2) ** 2; return 2 * R * Math.asin(Math.sqrt(h)) };
+  function computeDay(state, d) {
+    const st = state.stops.filter(s => s.day === d), home = state.useHome && state.home && st.length ? state.home : null;
+    const pts = home ? [home, ...st, home] : st, legs = [];
+    for (let i = 1; i < pts.length; i++) { const km = hav(pts[i - 1], pts[i]) * 1.3; legs.push(window.NYC3D ? NYC3D.leg(pts[i - 1], pts[i]) : km <= 1.8 ? { km, mode: 'walk', t: km / 4.8 * 60, w: km } : { km, mode: 'subway', t: 16 + km / 25 * 60, w: .8 }) }
+    const arr = []; let t = state.beg, li = 0;
+    st.forEach((s, i) => { if (home || i) { legs[li].dep = t; t += legs[li++].t } if (s.at && t < s.at) t = s.at; arr.push(t); t += (+s.mins || 0) });
+    if (home && st.length) { legs[li].dep = t; t += legs[li].t }
+    return { st, legs, arr, home, end: st.length ? t : state.beg, walk: legs.reduce((a, l) => a + l.w, 0) };
+  }
+  function seedStops(uid) { const out = []; days.forEach((d, i) => d.stops.forEach(s => out.push({ id: uid(), day: i, src: '', ...s }))); return out }
+  return { days, seedStops, computeDay, hav, along, migrate, START: '2026-12-22', BEGIN: H(9) };
+})();

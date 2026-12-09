@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NYC Day Page</title>
+<meta name="claude:search" content="One day of a New York trip as its own page: a 3D night map that flies from stop to stop with a glowing gold route, a photo plan with the few shots worth taking, and a timeline of every stop with Wikipedia photos, what makes it unique, tips and directions. Dark, night-city look with gold pins.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
+<style>
+/* VOICE an occasion: one day of the trip, told like a night-time city reel
+   IDEA the reel itself: a 3D night city, gold route, a floating "what you'll see" card per stop
+   PICTURE the 3D map flying stop to stop, with the callout card, filling most of the first screen
+   COLOUR night navy ground, gold route and pins, warm white text, signal red for good-to-know, the day's subway colour as accent
+   TYPE Helvetica Neue / Inter, heavy for names and times
+   LAYOUT sign header, map hero with card and controls, gold photo-plan band, then a timeline of stop cards; stacked on a phone */
+:root{color-scheme:dark;--bg:#0b1020;--panel:#121a31;--line:#24304f;--ink:#f3f1ea;--mute:#a7b0c8;--gold:#f7c948;--red:#d7263d;--day:#ee352e}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Helvetica Neue",Helvetica,Inter,Arial,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(16px,3vw);padding-right:max(16px,3vw)}
+.b{display:inline-grid;place-items:center;flex:none;border-radius:50%;font-weight:800;color:#fff;font-style:normal}
+header{background:#050505;padding-top:10px}
+header .rule{height:3px;background:#fff;margin-bottom:16px}
+.top{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;padding-bottom:16px}
+.top .b{width:64px;height:64px;font-size:32px}
+h1{margin:0;font-size:clamp(30px,4.6vw,48px);line-height:1.05;letter-spacing:-.02em;font-weight:800;text-wrap:balance}
+.date{color:#cfcfcf;margin:4px 0 0;font-size:17px}
+.figs{display:flex;flex-wrap:wrap;gap:8px 26px;margin-left:auto}
+.figs div{white-space:nowrap}
+.figs b{display:block;font-size:26px;color:var(--gold);letter-spacing:-.02em;line-height:1.1}
+.figs span{font-size:13px;color:#bbb}
+.crumbs{display:flex;flex-wrap:wrap;gap:6px;padding-bottom:12px;align-items:center}
+.crumbs a{text-decoration:none;display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:4px 12px 4px 4px;border-radius:99px;font-weight:700;font-size:14px;border:1.5px solid #333}
+.crumbs a[aria-current=page]{border-color:var(--gold);background:#1b1b1b}
+.crumbs .home{padding-left:12px}
+.crumbs .b{width:30px;height:30px;font-size:15px}
+/* hero map */
+.hero{position:relative;height:min(76svh,720px);min-height:520px;background:#0d1427;overflow:hidden}
+#map{position:absolute;inset:0}
+.callout{position:absolute;left:16px;top:16px;z-index:5;width:min(380px,calc(100% - 32px));background:rgba(8,12,26,.94);border:1.5px solid var(--gold);border-radius:14px;overflow:hidden;box-shadow:0 18px 50px rgba(0,0,0,.6);backdrop-filter:blur(6px)}
+.callout .ph{height:170px;background:#1a2340 center/cover no-repeat;position:relative}
+.callout .ph span{position:absolute;left:10px;top:10px;background:rgba(0,0,0,.75);color:var(--gold);font-size:13px;font-weight:700;padding:3px 9px;border-radius:6px}
+.callout .in{padding:12px 14px 14px}
+.callout h2{display:flex;gap:10px;align-items:center;margin:0;font-size:22px;line-height:1.15;letter-spacing:-.01em}
+.num{display:inline-grid;place-items:center;flex:none;width:30px;height:30px;border-radius:50%;background:var(--gold);color:#111;font-size:15px;font-weight:800}
+.callout .when{color:var(--gold);font-weight:700;font-size:15px;margin:6px 0 0}
+.callout p{margin:6px 0 0;font-size:15px;color:#dfe3ee}
+.gtk{margin-top:10px;background:var(--red);border-radius:8px;padding:8px 10px;font-size:15px;line-height:1.35}
+.gtk b{display:block;font-size:13px;color:#ffd6dc}
+.callout .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.pill{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:99px;border:1.5px solid #46506e;background:none;font-weight:700;font-size:14px;text-decoration:none}
+.pill.solid{background:#fff;color:#111;border-color:#fff}
+.ctrl{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);z-index:5;display:flex;align-items:center;gap:8px;background:rgba(5,5,5,.9);border:1.5px solid #333;border-radius:99px;padding:6px;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.ctrl button{width:52px;height:52px;border-radius:50%;border:0;background:#222;display:grid;place-items:center}
+.ctrl button.go{width:auto;padding:0 20px;border-radius:99px;background:var(--gold);color:#111;font-weight:800;gap:8px;display:flex;align-items:center}
+.ctrl button:disabled{opacity:.35}
+.ctrl .pos{padding:0 10px;font-weight:700;font-size:14px;color:#ddd;white-space:nowrap}
+.prog{position:absolute;left:0;right:0;top:0;height:4px;z-index:6;display:flex;gap:2px}
+.prog i{flex:1;background:rgba(255,255,255,.15)}
+.prog i.on{background:var(--gold)}
+/* photo plan */
+.shots{background:var(--gold);color:#111}
+.shots .wrap{padding-top:30px;padding-bottom:34px}
+.shots h2{margin:0;font-size:clamp(26px,3.4vw,36px);letter-spacing:-.02em;line-height:1.1}
+.shots .lede{margin:6px 0 18px;max-width:64ch;font-size:17px}
+.sgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.shot{background:#111;color:#fff;border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.shot .ph{height:150px;background:#2a2a2a center/cover no-repeat}
+.shot .in{padding:12px 14px 14px}
+.shot h3{margin:0;font-size:18px}
+.shot p{margin:6px 0 0;font-size:15px;color:#ddd}
+.shot .t{color:var(--gold);font-weight:700;font-size:14px}
+/* timeline */
+.tl{padding-top:36px;padding-bottom:50px}
+.tl>h2{font-size:clamp(26px,3.4vw,36px);margin:0 0 4px;letter-spacing:-.02em}
+.tl>.lede{color:var(--mute);margin:0 0 22px;max-width:68ch;font-size:17px}
+.step{display:grid;grid-template-columns:6.2em minmax(0,1fr);gap:18px;position:relative;padding-bottom:22px}
+.step::before{content:"";position:absolute;left:calc(6.2em + 8px);top:10px;bottom:0;width:3px;background:linear-gradient(var(--gold),rgba(247,201,72,.2))}
+.step:last-child::before{display:none}
+.step .tm{text-align:right;font-weight:800;font-size:18px;white-space:nowrap;padding-top:4px;font-variant-numeric:tabular-nums}
+.step .tm small{display:block;font-weight:500;font-size:13px;color:var(--mute)}
+.leg{grid-column:2;color:var(--mute);font-size:14px;margin:-8px 0 14px 26px;display:grid;gap:2px}
+.leg>b{color:var(--ink)}
+.leg .lsteps{display:inline-flex}
+.card{margin-left:26px;background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr)}
+.card .ph{min-height:220px;background:#1a2340 center/cover no-repeat;position:relative;border:0;padding:0;display:block;width:100%;text-align:left}
+.card .ph .k{position:absolute;left:10px;top:10px;background:rgba(0,0,0,.75);color:var(--gold);font-size:13px;font-weight:700;padding:3px 9px;border-radius:6px}
+.card .ph .fb{position:absolute;inset:0;display:grid;place-items:center;font-size:44px;font-weight:800;color:rgba(255,255,255,.15)}
+.card .in{padding:16px 18px 18px}
+.card h3{display:flex;gap:10px;align-items:center;margin:0;font-size:clamp(20px,2.2vw,24px);line-height:1.15}
+.card p{margin:8px 0 0;color:#dfe3ee}
+.card .u{color:#ffe7a3}
+.card .ps{color:#cfe1ff;font-size:15px}
+.card .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.card:target,.card.flash{outline:3px solid var(--gold)}
+footer{border-top:1px solid var(--line);padding:22px 0 30px}
+footer .row{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between}
+footer p{color:var(--mute);font-size:14px}
+/* place sheet */
+dialog{border:0;padding:0;background:var(--panel);color:var(--ink);border-radius:16px;width:min(720px,calc(100vw - 24px));max-height:calc(100svh - 32px);box-shadow:0 30px 80px rgba(0,0,0,.7)}
+dialog::backdrop{background:rgba(3,5,12,.75)}
+dialog .big{height:min(42svh,360px);background:#1a2340 center/cover no-repeat;position:relative}
+dialog .x{position:absolute;right:12px;top:12px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(0,0,0,.7);color:#fff;font-size:22px}
+dialog .in{padding:18px 20px 22px}
+dialog h2{margin:0;font-size:clamp(24px,3vw,32px);letter-spacing:-.02em;line-height:1.1}
+dialog .ex{color:#dfe3ee;margin:10px 0 0}
+dialog .src{font-size:13px;color:var(--mute)}
+dialog dl{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:8px 14px;margin:16px 0 0}
+dialog dt{font-weight:700;color:var(--gold)}
+dialog dd{margin:0}
+@media(max-width:760px){.card{grid-template-columns:minmax(0,1fr)}.card .ph{min-height:190px}.step{grid-template-columns:4.6em minmax(0,1fr);gap:10px}.step::before{left:calc(4.6em + 4px)}.card,.leg{margin-left:14px}.step .tm{font-size:15px}.figs{margin-left:0}}
+@media(max-width:600px){.hero{height:auto;min-height:0;display:flex;flex-direction:column}#map{position:relative;height:56svh;min-height:360px;order:1}.callout{position:relative;left:0;top:0;width:auto;border-radius:0;border-width:0 0 2px;order:2;box-shadow:none}.ctrl{position:relative;left:auto;bottom:auto;transform:none;order:3;margin:10px auto 14px;width:max-content}.callout .ph{height:150px}dialog dl{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="rule"></div>
+  <div class="wrap top" id="top"><h1>Loading the day…</h1></div>
+  <nav class="wrap crumbs" id="crumbs" aria-label="Days"></nav>
+</header>
+<section class="hero" aria-label="3D map of the day">
+  <div class="prog" id="prog" aria-hidden="true"></div>
+  <div id="map"></div>
+  <article class="callout" id="callout" aria-live="polite"></article>
+  <div class="ctrl"><button id="prev" aria-label="Previous stop"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span class="pos" id="pos"></span><button class="go" id="next"><span id="nextl">Start the day</span><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button id="play" aria-label="Play the whole day"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor"/></svg></button></div>
+</section>
+<section class="shots"><div class="wrap"><h2 id="shoth">Today's photos</h2><p class="lede">Take these and put the phone away for the rest. Everywhere else is for living it, not filming it.</p><div class="sgrid" id="shots"></div></div></section>
+<main class="wrap tl"><h2>The whole day, stop by stop</h2><p class="lede" id="blurb"></p><div id="steps"></div></main>
+<footer><div class="wrap"><div class="row" id="fnav"></div><p>Photos and summaries from Wikipedia. Map &copy; OpenFreeMap, OpenMapTiles and OpenStreetMap contributors. Hours change over the holidays, so check before you go. Times assume the walking and subway estimates from the planner.</p></div></footer>
+<dialog id="sheet" aria-labelledby="shn"></dialog>
+
+<script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+<script src="trip-data.js"></script>
+<script src="way.js"></script>
+<script src="routes.js"></script>
+<script src="nyc3d.js"></script>
+<script>
+{
+const KEY='nyc3-trip-v1';
+const DAYC=['#EE352E','#00933C','#B933AD','#0039A6','#FF6319','#6CBE45','#996633','#00ADD0','#A7A9AC','#FCCC0A'];
+const DARKT=['#6CBE45','#A7A9AC','#FCCC0A','#00ADD0'];
+const dc=i=>DAYC[i%DAYC.length],dt=i=>DARKT.includes(dc(i))?'#111':'#fff';
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const clock=m=>{m=Math.round(m);let h=Math.floor(m/60)%24;const r=m%60,ap=h>=12?'PM':'AM';h=h%12||12;return `${h}:${String(r).padStart(2,'0')} ${ap}`};
+const hm=m=>{m=Math.round(m);const h=Math.floor(m/60),r=m%60;return h?`${h}h ${String(r).padStart(2,'0')}m`:`${r}m`};
+const mi=km=>(km*0.621371).toFixed(1);
+const bg=u=>u?'url('+JSON.stringify(u)+')':'';
+if(window.NYC3D){const st=document.createElement('style');st.textContent=NYC3D.PIN_CSS+NYC3D.ROUTE_CSS+WAY_CSS;document.head.appendChild(st)}
+
+// state: the planner's saved trip, or the built-in week
+let S=null;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!S||!Array.isArray(S.stops)||(S.planVer||0)<2){let n=0;S={start:TRIP.START,days:7,beg:TRIP.BEGIN,stops:TRIP.seedStops(()=>'s'+(n++)),home:{name:'Home (near 125 St station)',lat:40.8155,lng:-73.9584},useHome:true}}
+if(S.planVer===2){TRIP.migrate(S,()=>'m'+Math.random().toString(36).slice(2,9));try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+const qd=+(new URLSearchParams(location.search).get('d'))||1;
+const D=Math.max(0,Math.min(S.days-1,qd-1));
+const meta=TRIP.days[D]||{title:`Day ${D+1}`,blurb:''};
+const date=(()=>{const [y,m,d]=S.start.split('-').map(Number);return new Date(y,m-1,d+D)})();
+const P=TRIP.computeDay(S,D),ST=P.st,H=P.home;
+document.documentElement.style.setProperty('--day',dc(D));
+document.title=`Day ${D+1}: ${meta.title}`;
+
+// header
+const shotsList=ST.filter(s=>s.shot&&s.photo).slice(0,3);
+const extraShots=shotsList.length<3?ST.filter(s=>s.photo&&!s.shot).slice(0,3-shotsList.length):[];
+const SHOTS=[...shotsList,...extraShots];
+$('#top').innerHTML=`<i class="b" style="background:${dc(D)};color:${dt(D)}">${D+1}</i><div><h1>${esc(meta.title)}</h1><p class="date">${esc(date.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric'}))}</p></div>
+ <div class="figs"><div><b>${ST.length}</b><span>stops</span></div><div><b>${clock(S.beg)}</b><span>${H?'leave home':'start'}</span></div><div><b>${clock(P.end)}</b><span>${H?'back home':'done'}</span></div><div><b>${mi(P.walk)} mi</b><span>on foot</span></div></div>`;
+$('#crumbs').innerHTML=`<a class="home" href="index.html#map">All days</a>`+Array.from({length:S.days},(_,i)=>`<a href="day.html?d=${i+1}"${i===D?' aria-current="page"':''}><i class="b" style="background:${dc(i)};color:${dt(i)}">${i+1}</i>${esc(new Date(date.getFullYear(),date.getMonth(),date.getDate()-D+i).toLocaleDateString('en-US',{weekday:'short'}))}</a>`).join('');
+$('#blurb').textContent=meta.blurb;
+
+// photos from Wikipedia, loaded lazily
+const W={};
+const photo=(s,cb)=>{if(!s.wiki)return cb(null);if(W[s.id])return cb(W[s.id]);NYC3D.wiki(s.wiki).then(w=>{W[s.id]=w;cb(w)})};
+
+// photo plan
+$('#shoth').textContent=SHOTS.length?`Today's ${SHOTS.length===1?'one photo':SHOTS.length+' photos'}`:'No photos needed today';
+$('#shots').innerHTML=SHOTS.map(s=>{const i=ST.indexOf(s);return `<article class="shot"><div class="ph" data-ph="${s.id}"></div><div class="in"><span class="t">${clock(P.arr[i])}, stop ${i+1}</span><h3>${esc(s.name)}</h3><p>${esc(s.photo)}</p></div></article>`}).join('');
+
+// timeline
+const legOf=i=>H?P.legs[i]:(i?P.legs[i-1]:null);
+const fromOf=i=>i?ST[i-1]:(H?H:null);
+let h='';
+if(H)h+=`<div class="step"><div class="tm">${clock(S.beg)}<small>leave</small></div><div style="padding-top:4px;margin-left:26px"><b>Leave home</b>, ${esc(H.name)}</div></div>`;
+ST.forEach((s,i)=>{
+  const l=legOf(i),f=fromOf(i),L=NYC3D.links(s);
+  h+=`<div class="step">${l?`<div class="leg">${l.r?`<b>${hm(l.t)}</b> ${NYC3D.stepsHTML(l,esc)}`:`${l.mode==='walk'?'Walk':'Subway'} ${mi(l.km)} mi, about ${hm(l.t)}`}${wayList(l,ST)}</div>`:''}<div class="tm">${clock(P.arr[i])}<small>${hm(+s.mins||0)}</small></div>
+  <article class="card" id="s-${s.id}"><button class="ph" data-open="${s.id}" data-ph="${s.id}" aria-label="All about ${esc(s.name)}"><span class="fb">${esc((s.name||'?')[0])}</span><span class="k">${esc(s.kind||s.src||'Stop')}</span></button>
+   <div class="in"><h3><span class="num">${i+1}</span>${esc(s.name)}</h3>
+    ${s.desc?`<p>${esc(s.desc)}</p>`:''}${s.uniq?`<p class="u">Only in New York: ${esc(s.uniq)}</p>`:''}
+    ${s.tip?`<div class="gtk"><b>Good to know</b>${esc(s.tip)}</div>`:''}
+    <p class="ps">${s.photo?`Best photo: ${esc(s.photo)}`:'No photo needed here. Phone away.'}</p>
+    <div class="acts"><button class="pill solid" data-open="${s.id}">All about it</button><button class="pill" data-fly="${i}">Show on the map</button><a class="pill" href="${L.dir(f,l&&l.mode)}" target="_blank" rel="noopener">Directions</a><a class="pill" href="${L.photos}" target="_blank" rel="noopener">More photos</a></div></div></article></div>`;
+});
+if(H)h+=`<div class="step"><div class="tm">${clock(P.end)}<small>home</small></div><div style="padding-top:4px;margin-left:26px"><b>Back home.</b> ${mi(P.walk)} miles on foot today.</div></div>`;
+$('#steps').innerHTML=h||'<p>No stops on this day yet. Add some in the planner.</p>';
+const fillPhotos=()=>document.querySelectorAll('[data-ph]').forEach(el=>{const s=ST.find(x=>x.id===el.dataset.ph);if(s)photo(s,w=>{if(w&&w.thumb){el.style.backgroundImage=bg(w.thumb);const fb=el.querySelector('.fb');if(fb)fb.remove()}})});
+fillPhotos();
+
+// footer nav
+$('#fnav').innerHTML=`${D>0?`<a class="pill" href="day.html?d=${D}">Day ${D}</a>`:'<span></span>'}<a class="pill" href="index.html#map">Back to the planner</a>${D<S.days-1?`<a class="pill solid" href="day.html?d=${D+2}">Day ${D+2}</a>`:'<span></span>'}`;
+
+// place sheet
+const sheet=$('#sheet');
+function openSheet(id){
+  const s=ST.find(x=>x.id===id);if(!s)return;const L=NYC3D.links(s),i=ST.indexOf(s);
+  sheet.innerHTML=`<div class="big" id="shimg"><button class="x" id="shx" aria-label="Close">×</button></div><div class="in"><h2 id="shn">${esc(s.name)}</h2><p class="src">${clock(P.arr[i])}, stop ${i+1} of ${ST.length}, ${hm(+s.mins||0)} here</p><p class="ex" id="shex">${esc(s.desc||'')}</p>
+   <dl>${s.uniq?`<dt>Only in New York</dt><dd>${esc(s.uniq)}</dd>`:''}${s.tip?`<dt>Good to know</dt><dd>${esc(s.tip)}</dd>`:''}<dt>Best photo</dt><dd>${s.photo?esc(s.photo):'None needed. Phone away.'}</dd></dl>
+   <div class="acts" style="display:flex;flex-wrap:wrap;gap:8px;margin-top:16px"><a class="pill solid" href="${L.maps}" target="_blank" rel="noopener">Google Maps</a><a class="pill" href="${L.photos}" target="_blank" rel="noopener">More photos</a><span id="shw"></span><button class="pill" data-fly="${i}">Show on the map</button></div></div>`;
+  sheet.showModal();
+  $('#shx').onclick=()=>sheet.close();
+  photo(s,w=>{if(!w)return;if(w.img)$('#shimg').style.backgroundImage=bg(w.img);if(w.extract){const p=document.createElement('p');p.className='ex';p.textContent=w.extract;$('#shex').after(p);const c=document.createElement('p');c.className='src';c.textContent='From Wikipedia';p.after(c)}if(w.url){const a=document.createElement('a');a.className='pill';a.href=w.url;a.target='_blank';a.rel='noopener';a.textContent='Wikipedia';$('#shw').replaceWith(a)}});
+}
+sheet.addEventListener('click',e=>{if(e.target===sheet)sheet.close()});
+
+// 3D map with the reel-style callout
+let map=null,cur=-1,timer=null,mks=[];
+const steps=ST.map((s,i)=>({s,i}));
+function callout(){
+  const c=$('#callout');
+  if(cur<0){c.innerHTML=`<div class="in"><h2>${esc(meta.title)}</h2><p>${esc(meta.blurb)}</p><p class="when" style="margin-top:10px">${ST.length} stops, ${clock(S.beg)} to ${clock(P.end)}</p><div class="acts"><button class="pill solid" id="startb">Fly through the day</button></div></div>`;$('#startb').onclick=()=>step(0);return}
+  const s=ST[cur],l=legOf(cur);
+  c.innerHTML=`<div class="ph" data-ph="${s.id}"><span>What you'll see</span></div><div class="in"><h2><span class="num">${cur+1}</span>${esc(s.name)}</h2><p class="when">${clock(P.arr[cur])}${l?`, ${l.mode==='walk'?'walk':'subway'} ${hm(l.t)} from ${cur?esc(ST[cur-1].name):'home'}`:''}</p>${l&&l.r?`<p class="how2">${NYC3D.stepsHTML(l,esc)}</p>`:''}<p>${esc(s.desc||'')}</p>${s.tip?`<div class="gtk"><b>Good to know</b>${esc(s.tip)}</div>`:''}<div class="acts"><button class="pill solid" data-open="${s.id}">All about it</button><a class="pill" href="#s-${s.id}">In the timeline</a></div></div>`;
+  const ph=c.querySelector('[data-ph]');photo(s,w=>{if(w&&w.thumb&&ph.isConnected)ph.style.backgroundImage=bg(w.thumb)});
+}
+function ui(){
+  $('#prog').innerHTML=ST.map((_,i)=>`<i class="${i<=cur?'on':''}"></i>`).join('');
+  $('#pos').textContent=cur<0?`${ST.length} stops`:`Stop ${cur+1} of ${ST.length}`;
+  $('#prev').disabled=cur<0;
+  $('#nextl').textContent=cur<0?'Start the day':cur>=ST.length-1?(D<S.days-1?`Day ${D+2}`:'Done'):`Next: ${ST[cur+1].name}`;
+  mks.forEach((m,i)=>m.getElement().classList.toggle('cur',i===cur));
+}
+function legLine(){
+  if(!map||!map.getSource('nyc-leg'))return;
+  const f=cur<0?null:fromOf(cur);
+  NYC3D.setData(map,'nyc-leg',cur>=0&&f?NYC3D.legFeats(legOf(cur),{one:1,k:'day'}):[]);
+}
+function overview(dur){
+  if(!map)return;const pts=[...ST,...(H?[H]:[])];if(!pts.length)return;
+  const b=pts.reduce((b,p)=>b.extend([p.lng,p.lat]),new maplibregl.LngLatBounds([pts[0].lng,pts[0].lat],[pts[0].lng,pts[0].lat]));
+  const wide=innerWidth>600;
+  map.fitBounds(b,{padding:{top:60,bottom:100,left:wide?420:30,right:40},pitch:55,bearing:NYC3D.BEARING,maxZoom:15,duration:dur});
+}
+function step(i){
+  if(i>=ST.length){if(D<S.days-1)location.href=`day.html?d=${D+2}`;return}
+  const was=cur;cur=Math.max(-1,i);callout();ui();legLine();
+  if(!map)return;
+  if(cur<0){NYC3D.stopTravel();overview(1400);return}
+  const s=ST[cur],wide=innerWidth>600;
+  const o={center:[s.lng,s.lat],zoom:16.4,pitch:62,bearing:NYC3D.BEARING+((cur%3)-1)*16,padding:wide?{left:400,top:20,right:20,bottom:60}:{top:20,bottom:20,left:20,right:20},duration:2200,essential:true};
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){NYC3D.stopTravel();map.jumpTo(o)}
+  else if(was===cur-1&&legOf(cur))NYC3D.travel(map,legOf(cur),o);
+  else{NYC3D.stopTravel();map.flyTo(o)}
+}
+function stopPlay(){clearInterval(timer);timer=null;$('#play').innerHTML='<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor"/></svg>';$('#play').setAttribute('aria-label','Play the whole day')}
+$('#play').onclick=()=>{if(timer){stopPlay();return}$('#play').innerHTML='<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="4.5" width="4" height="15" rx="1" fill="currentColor"/><rect x="14" y="4.5" width="4" height="15" rx="1" fill="currentColor"/></svg>';$('#play').setAttribute('aria-label','Pause');if(cur>=ST.length-1)cur=-1;step(cur+1);timer=setInterval(()=>{if(cur>=ST.length-1){stopPlay();return}step(cur+1)},5200)};
+$('#next').onclick=()=>{stopPlay();step(cur+1)};
+$('#prev').onclick=()=>{stopPlay();step(cur-1)};
+document.addEventListener('keydown',e=>{if(sheet.open||/INPUT|TEXTAREA/.test(e.target.tagName))return;if(e.key==='ArrowRight'){stopPlay();step(cur+1)}else if(e.key==='ArrowLeft'){stopPlay();step(cur-1)}});
+document.addEventListener('click',e=>{const o=e.target.closest('[data-open]');if(o){openSheet(o.dataset.open);return}const f=e.target.closest('[data-fly]');if(f){if(sheet.open)sheet.close();stopPlay();$('.hero').scrollIntoView({behavior:'smooth'});step(+f.dataset.fly)}});
+
+if(window.maplibregl&&window.NYC3D&&ST.length){
+  map=new maplibregl.Map({container:'map',style:NYC3D.style('night'),center:[ST[0].lng,ST[0].lat],zoom:13,pitch:55,bearing:NYC3D.BEARING,maxBounds:NYC3D.BOUNDS,minZoom:10,maxPitch:70,attributionControl:{compact:true}});
+  map.addControl(new maplibregl.NavigationControl({visualizePitch:true}),'top-right');
+  NYC3D.prep(map);
+  map.on('style.load',()=>{
+    NYC3D.routeLayers(map,true);
+    const all=H?[H,...ST,H]:ST;
+    NYC3D.setData(map,'nyc-routes',P.legs.flatMap((l,li)=>NYC3D.legFeats(l,H&&(li===0||li===P.legs.length-1)?{c:'#f7c948',one:1,k:'home',h:1}:{c:dc(D),one:1,k:'day'})));
+    legLine();
+  });
+  ST.forEach((s,i)=>{const el=NYC3D.pin(i+1,{title:s.name});el.onclick=()=>{stopPlay();step(i)};mks.push(new maplibregl.Marker({element:el,anchor:'bottom'}).setLngLat([s.lng,s.lat]).addTo(map))});
+  if(H)new maplibregl.Marker({element:NYC3D.pin(NYC3D.HOUSE,{cls:'home',title:'Home'}),anchor:'bottom'}).setLngLat([H.lng,H.lat]).addTo(map);
+  {const seen=new Set();P.legs.forEach(l=>NYC3D.onTheWay(l,TRIP.along,ST).forEach(w=>{if(!seen.has(w.name)){seen.add(w.name);wayMarker(map,w)}}))}
+  map.once('load',()=>{if(cur<0)overview(0);else step(cur)});
+}else if(!ST.length){$('.hero').style.display='none'}
+callout();ui();
+P.legs.forEach(l=>{if(!l.r)NYC3D.want(l.a,l.b,NYC3D.nyTime(date,l.dep||S.beg))});
+NYC3D.onRoutes(()=>{if(NYC3D.pending()===0&&cur<0&&!sheet.open&&scrollY<200)location.reload()});
+
+// arriving from the planner's "All about it"
+const hid=location.hash.slice(3);
+if(hid&&ST.some(s=>s.id===hid)){const el=document.getElementById('s-'+hid);setTimeout(()=>{el.scrollIntoView({block:'center'});el.classList.add('flash');openSheet(hid)},300)}
+}
+</script>
+</body>
+</html>
