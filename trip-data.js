@@ -17,7 +17,7 @@ window.TRIP = (() => {
         S('Hangawi', 40.7466, -73.9853, 100, 'Dinner', 'Koreatown,_Manhattan', 'A hushed, all-vegetarian Korean restaurant up a flight of stairs off 32nd St: shoes off at the door, low tables, temple-style food.', 'Korean temple cuisine in a room that feels like a mountain teahouse, two blocks from Macy’s.', 'Book ahead for December. Try the mushroom hot stone rice and the emperor’s platter.', '', H(19)),
         S("Macy's Herald Square windows", 40.7508, -73.9887, 25, 'Holiday', "Macy's_Herald_Square", 'Macy’s flagship holiday windows, the store from Miracle on 34th Street.', 'Santaland and the windows have been a tradition since the 1870s.', 'Windows are lit late, so this is a good after-dinner walk.', '')
       ] },
-    { title: 'Harbor, bridges and Dyker Heights', blurb: 'A free ferry past the Statue, a walk over the Brooklyn Bridge to DUMBO, the best hot chocolate in Brooklyn, and whole streets of houses lit up for Christmas.',
+    { title: 'Harbor, the Bridge, DUMBO and Mulberry St', blurb: 'A free ferry past the Statue, the Charging Bull, a walk over the Brooklyn Bridge to DUMBO, the best hot chocolate in Brooklyn, the skyline lighting up from Pier 1, then the Union Square holiday market and pizza on Mulberry Street.',
       stops: [
         S('Staten Island Ferry', 40.7014, -74.0131, 70, 'Free ride', 'Staten_Island_Ferry', 'The free orange ferry across the harbor and back, past the Statue of Liberty.', 'A free boat with the best view of the Statue and the skyline.', 'Free and runs around the clock. Get off at St. George and walk straight back on.', 'Right-hand rail going out: Statue of Liberty with the harbor behind.', 0, 1),
         S('Charging Bull and Fearless Girl', 40.7056, -74.0134, 20, 'Icon', 'Charging_Bull', 'The 3.5-tonne bronze bull at Bowling Green, two blocks from Wall Street, with Fearless Girl now staring down the Stock Exchange around the corner.', 'Arturo Di Modica dropped the bull here overnight in 1989 as a Christmas gift to the city, without permission. It never left.', 'Go straight off the ferry, before 10 AM, or the queue to touch it runs down Broadway. Fearless Girl is a 3-minute walk, outside the NYSE on Broad St.', 'Skip the front-on photo everyone takes: shoot the bull from low down at its side with Broadway behind it.'),
@@ -28,8 +28,10 @@ window.TRIP = (() => {
         S("Jane's Carousel", 40.7045, -73.9915, 15, 'Hidden gem', "Jane's_Carousel", 'A restored 1922 carousel in a glass box on the East River.', 'Ride a carousel with the Manhattan skyline wrapped around you.', 'Rides are a couple of dollars.', ''),
         S('Washington St and the Manhattan Bridge', 40.7033, -73.9894, 15, 'Photo stop', 'Manhattan_Bridge', 'The cobbled street where the Manhattan Bridge fills the gap between old brick warehouses.', 'The Empire State Building sits inside the bridge’s arch.', 'Stand on the sidewalk, not in the street; cars do come through.', 'Washington St at Water St, Empire State Building framed under the arch.', 0, 1),
         S('Jacques Torres Chocolate', 40.7032, -73.9917, 30, 'Hot chocolate', 'Jacques_Torres', 'Thick hot chocolate made in the shop window.', 'The spicy “Wicked” hot chocolate is the one to order.', 'Small shop, so take it to go and walk.', ''),
-        S('Dyker Heights Christmas lights', 40.6205, -74.0140, 100, 'Holiday', 'Dyker_Heights,_Brooklyn', 'Whole blocks of houses covered in giant Santas, nutcrackers, angels and music.', 'Families compete every year; some hire professional decorators. Nothing like it in Manhattan.', 'Best 5 to 9 PM, from 83rd to 86th St between 11th and 13th Avenues. D train to 79th St, then walk.', '84th St and 11th Ave, looking down the lit-up block.', H(17, 15), 1),
-        S('L&B Spumoni Gardens', 40.5946, -73.9813, 70, 'Dinner', 'L%26B_Spumoni_Gardens', 'Sicilian square pizza with the sauce on top, and rainbow spumoni, since 1939.', 'A Brooklyn institution most tourists never reach.', 'Order squares at the counter, eat at the tables.', '', H(19, 15))
+        S('Brooklyn Bridge Park, Pier 1 at sunset', 40.7020, -73.9967, 35, 'View', 'Brooklyn_Bridge_Park', 'The lawn and promenade at the foot of the Brooklyn Bridge, looking straight across at Lower Manhattan as the towers light up.', 'The whole downtown skyline and the bridge in one frame, from a busy waterfront park.', 'Sunset is about 4:30 PM. Stay ten minutes after for the lights to come on.', 'From the Pier 1 promenade railing: the skyline straight ahead, the Brooklyn Bridge on the right, just after sunset.', H(16, 5), 1),
+        S('Union Square Holiday Market', 40.7359, -73.9911, 60, 'Holiday', 'Union_Square,_Manhattan', 'Over 150 red-and-white stalls of local makers, hot cider and mini doughnuts, right on the square.', 'The holiday market New Yorkers actually shop at.', 'Open until about 8 PM. Busy and well lit. Try the hot apple cider.', '', H(17, 15)),
+        S('Rubirosa', 40.7227, -73.9960, 80, 'Dinner', 'Nolita', 'Thin, crisp pies in a buzzing Nolita room; the famous tie-dye pizza swirls vodka sauce, tomato and pesto.', 'A Staten Island family pizza recipe served on Mulberry Street.', 'Book ahead or put your names down early; it is always full.', '', H(19)),
+        S('Ferrara Bakery', 40.7189, -73.9972, 30, 'Dessert', 'Ferrara_Bakery_and_Cafe', 'Cannoli filled to order and espresso on Grand St, a block from the lights on Mulberry Street.', 'Open since 1892, one of the oldest pastry shops in the country.', 'Walk down Mulberry St under the lights on the way.', '')
       ] },
     { title: 'Christmas Eve: Dickens and the Village', blurb: 'Dickens’s own manuscript of A Christmas Carol, a park floating on the Hudson, carols under the Washington Square Arch, and a late comedy show.',
       stops: [
@@ -91,7 +93,9 @@ window.TRIP = (() => {
     'Hangawi': 'Everything here is vegetarian, so all three of you eat the same.',
     "Juliana's Pizza": 'The classic margherita, or the white pie.',
     'Jacques Torres Chocolate': 'Hot chocolate and pastries: all fine.',
-    'L&B Spumoni Gardens': 'The square slice is just cheese and tomato. Spumoni for dessert.',
+    'Union Square Holiday Market': 'Plenty: grilled cheese, mini doughnuts, dumplings and cider stalls.',
+    'Rubirosa': 'The tie-dye and classic pies are vegetarian, and so is the vodka-sauce pasta.',
+    'Ferrara Bakery': 'Cannoli and pastries: all fine.',
     'Grand Central Oyster Bar': 'Not much for him here. He can get a ‘Shroom Burger (a fried portobello, no meat) at Shake Shack in the Dining Concourse, one floor down, and join you at the counter.',
     'Chelsea Market': 'Plenty: the nopal (cactus) taco at Los Tacos No. 1, plus falafel, dumplings and pastries.',
     'Via Carota': 'Lots: cacio e pepe, the big green salad, roasted vegetables.',
@@ -141,8 +145,6 @@ window.TRIP = (() => {
     A('Chumley’s', 40.7323, -74.0054, 'An unmarked Prohibition speakeasy door. “86” may have started here.', "Chumley's"),
     A('Cafe Wha?', 40.7302, -74.0003, 'The basement where Bob Dylan and Jimi Hendrix got their start.', 'Cafe_Wha%3F'),
     A('Strand Bookstore', 40.7333, -73.9908, '18 miles of books. The $1 carts outside are part of the fun.', 'Strand_Bookstore'),
-    A('Union Square Holiday Market', 40.7359, -73.9911, 'Red-and-white holiday market stalls, December only.', 'Union_Square,_Manhattan'),
-    A('Ferrara Bakery', 40.7189, -73.9972, 'Cannoli on Grand St since 1892.', 'Ferrara_Bakery_and_Cafe'),
     A('Doyers Street', 40.7144, -73.9982, 'Chinatown’s crooked “Bloody Angle” lane.', 'Doyers_Street'),
     A('Mulberry Street', 40.7192, -73.9973, 'What is left of Little Italy, strung with lights.', 'Mulberry_Street'),
     A('Economy Candy', 40.7194, -73.9886, 'A candy store stacked floor to ceiling since 1937.', 'Economy_Candy'),
@@ -184,6 +186,17 @@ window.TRIP = (() => {
       st.stops = st.stops.map(x => { const n = swap[x.name]; return n && seed[n] ? { ...x, ...seed[n], id: x.id, day: x.day, done: false } : x });
       st.stops.forEach(x => { if (!x.veg && VEG[x.name]) x.veg = VEG[x.name] });
       st.planVer = 4;
+    }
+    if (st.planVer === 4) {
+      // stay central: Dyker Heights and Gravesend were an hour-plus each way, so the evening moves to Pier 1, Union Square and Mulberry St
+      const far = ['Dyker Heights Christmas lights', 'L&B Spumoni Gardens'], d = st.stops.find(x => far.includes(x.name) || x.name === 'Jacques Torres Chocolate');
+      if (d) {
+        const day = d.day; st.stops = st.stops.filter(x => !(x.day === day && far.includes(x.name)));
+        const add = days[1].stops.filter(x => ['Brooklyn Bridge Park, Pier 1 at sunset', 'Union Square Holiday Market', 'Rubirosa', 'Ferrara Bakery'].includes(x.name) && !st.stops.some(y => y.name === x.name));
+        const dayStops = st.stops.filter(x => x.day === day), at = dayStops.length ? st.stops.indexOf(dayStops[dayStops.length - 1]) + 1 : st.stops.length;
+        st.stops.splice(at, 0, ...add.map(x => ({ id: uid(), day, src: '', ...x })));
+      }
+      st.planVer = 5;
     }
     return st;
   }
