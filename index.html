@@ -96,6 +96,8 @@ h3{font-size:19px;margin:0;line-height:1.25}
 .tour .gtk b{display:block;font-size:13px;color:#ffd7dc}
 .tour .how{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin:10px 0 0;font-size:14px;color:#cfcfcf}
 .tour .how a{color:#fff;font-weight:700;text-underline-offset:3px}
+.tour .vegt{margin:10px 0 0;padding:8px 10px;border-radius:8px;background:#123b24;border:1px solid #2e7d4f;font-size:14px;line-height:1.35;color:#e6f5ea}
+.tour .vegt b{color:#8fe3a9}
 .tour .how2{margin:12px 0 0;font-size:14px;color:#e8e8e8}
 .tour .onway{color:#cfcfcf}
 .tour .meta2{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0}
@@ -105,7 +107,7 @@ h3{font-size:19px;margin:0;line-height:1.25}
 .tour details{margin:10px 0 0;font-size:14px}
 .tour summary{cursor:pointer;color:#bbb;min-height:32px;display:flex;align-items:center}
 .tour details input{width:100%;margin-top:6px;background:#161616;color:#fff;border-color:#555}
-.tour .nav{display:grid;grid-template-columns:52px 52px minmax(0,1fr);gap:8px;padding:12px 14px 14px;position:sticky;bottom:0;background:#0b0b0b}
+.tour .nav{display:grid;grid-template-columns:52px 52px 52px minmax(0,1fr);gap:8px;padding:12px 14px 14px;position:sticky;bottom:0;background:#0b0b0b}
 .tour .nav button{min-height:52px;border-radius:10px;border:0;font-weight:800;font-size:16px;display:grid;place-items:center;background:#262626;color:#fff}
 .tour .nav button:disabled{opacity:.35;cursor:default}
 .tour .nav .next{background:var(--taxi);color:#111;display:flex;justify-content:space-between;gap:10px;padding:0 14px;text-align:left}
@@ -453,9 +455,9 @@ const dayB=(i,cls='')=>bullet(i+1,dc(i),dt(i),cls);
 const HOME={name:'near 125 St station',lat:40.8155,lng:-73.9584};
 function sample(){
   const stops=TRIP.seedStops(uid);
-  return {v:1,planVer:3,start:TRIP.START,days:7,beg:TRIP.BEGIN,mapStyle:'night',people:['You','Friend 2','Friend 3'],filter:'all',stops,
+  return {v:1,planVer:4,start:TRIP.START,days:7,beg:TRIP.BEGIN,mapStyle:'night',people:['You','Friend 2','Friend 3'],filter:'all',stops,
     cands:[{id:uid(),url:'',cap:'Best pastry and coffee near Columbia, students studying for hours',name:'Hungarian Pastry Shop',addr:'1030 Amsterdam Avenue, Morningside Heights, Manhattan',lat:40.8037,lng:-73.9637,status:'pending'}],
-    exp:[{id:uid(),d:'Hotel deposit',a:1260,c:'Stay',p:0,s:[0,1,2],sm:1},{id:uid(),d:'Yellow cab from JFK',a:88,c:'Transit',p:1,s:[0,1,2],sm:1},{id:uid(),d:"Katz's lunch",a:84.6,c:'Food',p:2,s:[0,1,2],sm:1},{id:uid(),d:'Top of the Rock tickets',a:90,c:'Tickets',p:0,s:[0,1],sm:1}],
+    exp:[{id:uid(),d:'Hotel deposit',a:1260,c:'Stay',p:0,s:[0,1,2],sm:1},{id:uid(),d:'Yellow cab from JFK',a:88,c:'Transit',p:1,s:[0,1,2],sm:1},{id:uid(),d:'Knishes at Yonah Schimmel',a:31.5,c:'Food',p:2,s:[0,1,2],sm:1},{id:uid(),d:'Top of the Rock tickets',a:90,c:'Tickets',p:0,s:[0,1],sm:1}],
     spins:[],home:{...HOME},useHome:true};
 }
 let S;
@@ -768,7 +770,7 @@ function renderSplit(){
   $('#settle').innerHTML=st.length?st.map(t=>`<li>${pB(t.from)}<span>${esc(S.people[t.from])} pays ${esc(S.people[t.to])}</span>${pB(t.to)}<b class="amt nw">${usd(t.amt)}</b></li>`).join(''):'<li>All square.</li>';
   $('#extbl').innerHTML=`<thead><tr><th>What</th><th class="hide-s">Type</th><th>Paid</th><th>Split</th><th class="num">Amount</th><th><span class="hide-s">Remove</span></th></tr></thead><tbody>`+
     (S.exp.length?S.exp.map(e=>`<tr><td>${esc(e.d)}</td><td class="hide-s">${esc(e.c)}</td><td>${pB(e.p)}</td><td><span class="row" style="gap:3px;flex-wrap:nowrap">${e.s.map(i=>pB(i)).join('')}</span></td><td class="num">${usd(e.a)}</td><td><button class="ib" data-act="exdel" data-id="${e.id}" aria-label="Remove ${esc(e.d)}">×</button></td></tr>`).join(''):'<tr><td colspan="6" class="empty">No expenses yet.</td></tr>')+'</tbody>';
-  $('#exnote').textContent=S.exp.some(e=>e.sm)?'The starting expenses (hotel, cab, Katz\u2019s, Top of the Rock) are samples, like the itinerary. Remove them with \u00d7 or reset in Trip settings.':'';
+  $('#exnote').textContent=S.exp.some(e=>e.sm)?'The starting expenses (hotel, cab, knishes, Top of the Rock) are samples, like the itinerary. Remove them with \u00d7 or reset in Trip settings.':'';
 }
 $('#exf').onsubmit=e=>{e.preventDefault();
   const a=parseAmt($('#exa').value),d=$('#exd').value.trim(),p=+($('#exp').querySelector('input:checked')?.value??0),s=[...$('#exs').querySelectorAll('input:checked')].map(x=>+x.value);
@@ -866,14 +868,14 @@ function renderTour(fly){
    ${v.s?`<div class="tph" data-id="${v.s.id}"></div>`:''}<div class="bd anim">
     <h3>${esc(v.title)}</h3><p class="when">${esc(v.when)}</p>
     ${v.see?`<p class="see">${esc(v.see)}</p>`:''}${v.uniq?`<p class="uniq">Only in New York: ${esc(v.uniq)}</p>`:''}
-    ${v.tip?`<div class="gtk"><b>Good to know</b>${esc(v.tip)}</div>`:''}
+    ${v.tip?`<div class="gtk"><b>Good to know</b>${esc(v.tip)}</div>`:''}${v.s&&v.s.veg?`<p class="vegt"><b>🌱 Veg:</b> ${esc(v.s.veg)}</p>`:''}
     <div class="meta2">${v.src?`<span class="chipd">${esc(v.src)}</span>`:''}${wx?`<span class="chipd">${Math.round(wx.hi)}° / ${Math.round(wx.lo)}°F, ${wx.src==='fc'?esc(wcode(wx.code)[0].toLowerCase()):'typical'}</span>`:''}${v.s?`<button class="vis" data-act="tvis" aria-pressed="${!!v.s.done}">${v.s.done?'✓ Visited':'Mark visited'}</button>`:''}</div>
     ${v.leg&&v.leg.r?`<div class="how2">${NYC3D.stepsHTML(v.leg,esc)}</div>`:''}${v.leg?wayList(v.leg,x.p.st,esc):''}
     <p class="how">${legTxt?`<span>${esc(legTxt)}</span>`:''}<a href="${dirUrl(v.from,v,v.leg)}" target="_blank" rel="noopener">Directions in Google Maps</a>${v.from?`<a href="https://citymapper.com/directions?startcoord=${v.from.lat},${v.from.lng}&endcoord=${v.lat},${v.lng}" target="_blank" rel="noopener">Citymapper</a>`:''}</p>
     ${v.s?`<p class="shot">${v.shot?`Best photo: ${esc(v.shot)}`:'No photo needed here. Phone away, just enjoy it.'}</p><a class="more" href="day.html?d=${x.d+1}#s-${v.s.id}">All about it, with photos</a>`:`<a class="more" href="day.html?d=${x.d+1}">Open the Day ${x.d+1} page</a>`}
     ${v.s?`<details><summary>Edit notes for this stop</summary><input data-tf="desc" value="${esc(v.s.desc||'')}" placeholder="What you'll see" aria-label="What you'll see"><input data-tf="tip" value="${esc(v.s.tip||'')}" placeholder="Good to know" aria-label="Good to know"></details>`:''}
    </div>
-   <div class="nav"><button data-act="tprev" aria-label="Previous stop" ${T.i?'':'disabled'}>${ICON.prev}</button><button id="tplay" data-act="tplay" aria-label="${T.timer?'Pause':'Play through the stops'}">${T.timer?ICON.pause:ICON.play}</button><button class="next" data-act="tnext" ${nx?'':'disabled'}>${nextLab}${ICON.next}</button></div>`;
+   <div class="nav"><button data-act="tprev" aria-label="Previous stop" ${T.i?'':'disabled'}>${ICON.prev}</button><button data-act="tpace" aria-label="Animation speed, press to change">${({.5:'½×',1:'1×',2:'2×'})[NYC3D.pace()]||'1×'}</button><button id="tplay" data-act="tplay" aria-label="${T.timer?'Pause':'Play through the stops'}">${T.timer?ICON.pause:ICON.play}</button><button class="next" data-act="tnext" ${nx?'':'disabled'}>${nextLab}${ICON.next}</button></div>`;
   $('#tour').scrollTop=0;
   // map: focus the day, light up the leg that leads here, fly in at a tilt like the reel
   if(v.s&&v.s.wiki)NYC3D.wiki(v.s.wiki).then(w=>{const el=document.querySelector('#tour .tph');if(w&&w.thumb&&el&&el.dataset.id===v.s.id){el.style.backgroundImage='url('+JSON.stringify(w.thumb)+')';el.classList.add('on')}});
@@ -885,7 +887,7 @@ function renderTour(fly){
     const o={center:[v.lng,v.lat],zoom:night?16.3:16,pitch:night?62:45,bearing:night?NYC3D.BEARING+(x.k==='stop'?((x.j%3)-1)*14:0):0,padding:pad,duration:changedDay?2600:1800,essential:true};
     const g=T.mv=(T.mv||0)+1,done=()=>{if(g===T.mv)afterMove()};
     if(matchMedia('(prefers-reduced-motion: reduce)').matches){NYC3D.stopTravel();map.jumpTo(o);setTimeout(done,1500)}
-    else if(!changedDay&&v.leg&&v.from)NYC3D.travel(map,v.leg,o,done,{to:v.title});
+    else if(!changedDay&&v.leg&&v.from)NYC3D.travel(map,v.leg,o,done,{to:v.title,people:S.people,spots:NYC3D.onTheWay(v.leg,TRIP.along,x.p.st)});
     else{NYC3D.stopTravel();map.once('moveend',done);map.flyTo(o)}
   }
 }
@@ -897,6 +899,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(
   else if(a==='tnext'){pause();go(1)}
   else if(a==='tprev'){pause();go(-1)}
   else if(a==='tplay')play();
+  else if(a==='tpace'){const L=[.5,1,2],v=L[(L.indexOf(NYC3D.pace())+1)%3];NYC3D.pace(v);b.textContent={.5:'½×',1:'1×',2:'2×'}[v]}
   else if(a==='tvis'){const x=curStep();if(x&&x.s){x.s.done=!x.s.done;save();renderTour(false);if(x.s.done&&!T.timer)setTimeout(()=>go(1),350)}}
   else if(a==='mst'){S.mapStyle=b.dataset.m;save();setStyle()}
 });

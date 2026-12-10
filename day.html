@@ -60,6 +60,9 @@ h1{margin:0;font-size:clamp(30px,4.6vw,48px);line-height:1.05;letter-spacing:-.0
 .ctrl button{width:52px;height:52px;border-radius:50%;border:0;background:#222;display:grid;place-items:center}
 .ctrl button.go{width:auto;padding:0 20px;border-radius:99px;background:var(--gold);color:#111;font-weight:800;gap:8px;display:flex;align-items:center}
 .ctrl button:disabled{opacity:.35}
+.ctrl button.pace{width:auto;min-width:52px;padding:0 12px;border-radius:99px;color:#fff;font-weight:800;font-size:15px}
+.veg{margin:10px 0 0;padding:8px 10px;border-radius:8px;background:#123b24;border:1px solid #2e7d4f;font-size:15px;line-height:1.35}
+.veg b{color:#8fe3a9}
 .ctrl .pos{padding:0 10px;font-weight:700;font-size:14px;color:#ddd;white-space:nowrap}
 .prog{position:absolute;left:0;right:0;top:0;height:4px;z-index:6;display:flex;gap:2px}
 .prog i{flex:1;background:rgba(255,255,255,.15)}
@@ -129,7 +132,7 @@ dialog dd{margin:0}
   <div class="prog" id="prog" aria-hidden="true"></div>
   <div id="map"></div>
   <article class="callout" id="callout" aria-live="polite"></article>
-  <div class="ctrl"><button id="prev" aria-label="Previous stop"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span class="pos" id="pos"></span><button class="go" id="next"><span id="nextl">Start the day</span><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button id="play" aria-label="Play the whole day"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor"/></svg></button></div>
+  <div class="ctrl"><button id="prev" aria-label="Previous stop"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span class="pos" id="pos"></span><button class="go" id="next"><span id="nextl">Start the day</span><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button id="pace" class="pace" aria-label="Animation speed">1×</button><button id="play" aria-label="Play the whole day"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor"/></svg></button></div>
 </section>
 <section class="shots"><div class="wrap"><h2 id="shoth">Today's photos</h2><p class="lede">Take these and put the phone away for the rest. Everywhere else is for living it, not filming it.</p><div class="sgrid" id="shots"></div></div></section>
 <main class="wrap tl"><h2>The whole day, stop by stop</h2><p class="lede" id="blurb"></p><div id="steps"></div></main>
@@ -158,7 +161,7 @@ if(window.NYC3D){const st=document.createElement('style');st.textContent=NYC3D.P
 // state: the planner's saved trip, or the built-in week
 let S=null;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
 if(!S||!Array.isArray(S.stops)||(S.planVer||0)<2){let n=0;S={start:TRIP.START,days:7,beg:TRIP.BEGIN,stops:TRIP.seedStops(()=>'s'+(n++)),home:{name:'near 125 St station',lat:40.8155,lng:-73.9584},useHome:true}}
-if(S.planVer===2){TRIP.migrate(S,()=>'m'+Math.random().toString(36).slice(2,9));try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+if((S.planVer||0)<4){TRIP.migrate(S,()=>'m'+Math.random().toString(36).slice(2,9));try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 const qd=+(new URLSearchParams(location.search).get('d'))||1;
 const D=Math.max(0,Math.min(S.days-1,qd-1));
 const meta=TRIP.days[D]||{title:`Day ${D+1}`,blurb:''};
@@ -196,6 +199,7 @@ ST.forEach((s,i)=>{
    <div class="in"><h3><span class="num">${i+1}</span>${esc(s.name)}</h3>
     ${s.desc?`<p>${esc(s.desc)}</p>`:''}${s.uniq?`<p class="u">Only in New York: ${esc(s.uniq)}</p>`:''}
     ${s.tip?`<div class="gtk"><b>Good to know</b>${esc(s.tip)}</div>`:''}
+    ${s.veg?`<p class="veg"><b>🌱 Veg:</b> ${esc(s.veg)}</p>`:''}
     <p class="ps">${s.photo?`Best photo: ${esc(s.photo)}`:'No photo needed here. Phone away.'}</p>
     <div class="acts"><button class="pill solid" data-open="${s.id}">All about it</button><button class="pill" data-fly="${i}">Show on the map</button><a class="pill" href="${L.dir(f,l&&l.mode)}" target="_blank" rel="noopener">Directions</a><a class="pill" href="${L.photos}" target="_blank" rel="noopener">More photos</a></div></div></article></div>`;
 });
@@ -212,7 +216,7 @@ const sheet=$('#sheet');
 function openSheet(id){
   const s=ST.find(x=>x.id===id);if(!s)return;const L=NYC3D.links(s),i=ST.indexOf(s);
   sheet.innerHTML=`<div class="big" id="shimg"><button class="x" id="shx" aria-label="Close">×</button></div><div class="in"><h2 id="shn">${esc(s.name)}</h2><p class="src">${clock(P.arr[i])}, stop ${i+1} of ${ST.length}, ${hm(+s.mins||0)} here</p><p class="ex" id="shex">${esc(s.desc||'')}</p>
-   <dl>${s.uniq?`<dt>Only in New York</dt><dd>${esc(s.uniq)}</dd>`:''}${s.tip?`<dt>Good to know</dt><dd>${esc(s.tip)}</dd>`:''}<dt>Best photo</dt><dd>${s.photo?esc(s.photo):'None needed. Phone away.'}</dd></dl>
+   <dl>${s.uniq?`<dt>Only in New York</dt><dd>${esc(s.uniq)}</dd>`:''}${s.tip?`<dt>Good to know</dt><dd>${esc(s.tip)}</dd>`:''}${s.veg?`<dt>Vegetarian</dt><dd>${esc(s.veg)}</dd>`:''}<dt>Best photo</dt><dd>${s.photo?esc(s.photo):'None needed. Phone away.'}</dd></dl>
    <div class="acts" style="display:flex;flex-wrap:wrap;gap:8px;margin-top:16px"><a class="pill solid" href="${L.maps}" target="_blank" rel="noopener">Google Maps</a><a class="pill" href="${L.photos}" target="_blank" rel="noopener">More photos</a><span id="shw"></span><button class="pill" data-fly="${i}">Show on the map</button></div></div>`;
   sheet.showModal();
   $('#shx').onclick=()=>sheet.close();
@@ -257,12 +261,14 @@ function step(i){
   const o={center:[s.lng,s.lat],zoom:16.4,pitch:62,bearing:NYC3D.BEARING+((cur%3)-1)*16,padding:wide?{left:400,top:20,right:20,bottom:60}:{top:20,bottom:20,left:20,right:20},duration:2200,essential:true};
   const g=++mvGen,done=()=>{if(g===mvGen)after()};
   if(matchMedia('(prefers-reduced-motion: reduce)').matches){NYC3D.stopTravel();map.jumpTo(o);setTimeout(done,1500)}
-  else if(was===cur-1&&legOf(cur))NYC3D.travel(map,legOf(cur),o,done,{to:s.name});
+  else if(was===cur-1&&legOf(cur))NYC3D.travel(map,legOf(cur),o,done,{to:s.name,people:S.people,spots:NYC3D.onTheWay(legOf(cur),TRIP.along,ST)});
   else{NYC3D.stopTravel();map.once('moveend',done);map.flyTo(o)}
 }
 function stopPlay(){clearTimeout(timer);timer=null;$('#play').innerHTML='<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor"/></svg>';$('#play').setAttribute('aria-label','Play the whole day')}
 $('#play').onclick=()=>{if(timer){stopPlay();return}$('#play').innerHTML='<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="4.5" width="4" height="15" rx="1" fill="currentColor"/><rect x="14" y="4.5" width="4" height="15" rx="1" fill="currentColor"/></svg>';$('#play').setAttribute('aria-label','Pause');if(cur>=ST.length-1)cur=-1;step(cur+1);timer=-1};
 function after(){if(timer){clearTimeout(timer);timer=setTimeout(()=>{if(!timer)return;if(cur>=ST.length-1){stopPlay();return}step(cur+1)},2200)}}
+const PL=[[.5,'½×'],[1,'1×'],[2,'2×']];const showPace=()=>{const v=NYC3D.pace();$('#pace').textContent=(PL.find(x=>x[0]===v)||PL[1])[1];$('#pace').setAttribute('aria-label',`Animation speed ${$('#pace').textContent}. Press to change.`)};
+$('#pace').onclick=()=>{const v=NYC3D.pace(),i=PL.findIndex(x=>x[0]===v);NYC3D.pace(PL[(i+1)%PL.length][0]);showPace()};showPace();
 $('#next').onclick=()=>{stopPlay();step(cur+1)};
 $('#prev').onclick=()=>{stopPlay();step(cur-1)};
 document.addEventListener('keydown',e=>{if(sheet.open||/INPUT|TEXTAREA/.test(e.target.tagName))return;if(e.key==='ArrowRight'){stopPlay();step(cur+1)}else if(e.key==='ArrowLeft'){stopPlay();step(cur-1)}});
@@ -281,7 +287,7 @@ if(window.maplibregl&&window.NYC3D&&ST.length){
   ST.forEach((s,i)=>{const el=NYC3D.pin(i+1,{title:s.name});el.onclick=()=>{stopPlay();step(i)};mks.push(new maplibregl.Marker({element:el,anchor:'bottom'}).setLngLat([s.lng,s.lat]).addTo(map))});
   if(H)new maplibregl.Marker({element:NYC3D.pin(NYC3D.HOUSE,{cls:'home',title:'Home'}),anchor:'bottom'}).setLngLat([H.lng,H.lat]).addTo(map);
   {const seen=new Set();P.legs.forEach(l=>NYC3D.onTheWay(l,TRIP.along,ST).forEach(w=>{if(!seen.has(w.name)){seen.add(w.name);wayMarker(map,w)}}))}
-  map.once('load',()=>{if(cur<0)overview(0)});
+  map.once('load',()=>{if(cur<0)overview(0);const q=new URLSearchParams(location.search);if(q.get('from')!=null){cur=+q.get('from')-1;step(cur);if(q.get('play'))setTimeout(()=>$('#play').click(),2500)}else if(q.get('play'))setTimeout(()=>$('#play').click(),1500)});
 }else if(!ST.length){$('.hero').style.display='none'}
 callout();ui();
 P.legs.forEach(l=>{if(!l.r)NYC3D.want(l.a,l.b,NYC3D.nyTime(date,l.dep||S.beg))});

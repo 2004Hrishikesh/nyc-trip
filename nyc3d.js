@@ -66,6 +66,9 @@ window.NYC3D = (() => {
     map.addLayer({ id: 'leg-ride', type: 'line', source: 'nyc-leg', filter: ['==', ['get', 'k'], 'ride'], layout: lay, paint: { 'line-color': ['get', 'lc'], 'line-width': 8 } });
     map.addLayer({ id: 'leg-walk', type: 'line', source: 'nyc-leg', filter: ['in', ['get', 'k'], ['literal', ['walk', 'homewalk']]], layout: lay, paint: { 'line-color': '#fff6d6', 'line-width': 7, 'line-dasharray': [0, 1.6] } });
     map.addLayer({ id: 'leg-guess', type: 'line', source: 'nyc-leg', filter: ['in', ['get', 'k'], ['literal', ['guess', 'home']]], layout: lay, paint: { 'line-color': '#fff1b8', 'line-width': 3, 'line-dasharray': [2, 2] } });
+    map.addSource('nyc-trail', { type: 'geojson', data: EMPTY });
+    map.addLayer({ id: 'trail-glow', type: 'line', source: 'nyc-trail', layout: lay, paint: { 'line-color': '#ffcc33', 'line-width': 16, 'line-blur': 9, 'line-opacity': .55 } });
+    map.addLayer({ id: 'trail-core', type: 'line', source: 'nyc-trail', layout: lay, paint: { 'line-color': '#fff3c4', 'line-width': 4.5 } });
     map.addSource('nyc-dot', { type: 'geojson', data: EMPTY });
     map.addLayer({ id: 'dot-halo', type: 'circle', source: 'nyc-dot', paint: { 'circle-radius': 16, 'circle-color': '#ffcc33', 'circle-opacity': .35, 'circle-blur': .6 } });
     map.addLayer({ id: 'dot', type: 'circle', source: 'nyc-dot', paint: { 'circle-radius': 7, 'circle-color': '#fff', 'circle-stroke-color': '#f7a600', 'circle-stroke-width': 3 } });
@@ -114,7 +117,7 @@ window.NYC3D = (() => {
   });
 
   /* ---------- real routes: walking follows the streets (OSRM foot), longer hops ride the actual subway lines (Transitous / MOTIS) ---------- */
-  const RK = 'nyc-route-v3'; let RC = {}; try { localStorage.removeItem('nyc-route-v1'); localStorage.removeItem('nyc-route-v2'); RC = Object.assign({}, window.NYC_ROUTES || {}, JSON.parse(localStorage.getItem(RK) || '{}')) } catch (e) { RC = Object.assign({}, window.NYC_ROUTES || {}) }
+  const RK = 'nyc-route-v4'; let RC = {}; try { ['nyc-route-v1', 'nyc-route-v2', 'nyc-route-v3'].forEach(k => localStorage.removeItem(k)); RC = Object.assign({}, window.NYC_ROUTES || {}, JSON.parse(localStorage.getItem(RK) || '{}')) } catch (e) { RC = Object.assign({}, window.NYC_ROUTES || {}) }
   const hv = (a, b) => { const R = 6371, r = x => x * Math.PI / 180, dLa = r(b.lat - a.lat), dLo = r(b.lng - a.lng); const h = Math.sin(dLa / 2) ** 2 + Math.cos(r(a.lat)) * Math.cos(r(b.lat)) * Math.sin(dLo / 2) ** 2; return 2 * R * Math.asin(Math.sqrt(h)) };
   const rk = (a, b) => [a.lat, a.lng, b.lat, b.lng].map(x => (+x).toFixed(4)).join(',');
   const cLen = c => { let k = 0; for (let i = 1; i < c.length; i++)k += hv({ lng: c[i - 1][0], lat: c[i - 1][1] }, { lng: c[i][0], lat: c[i][1] }); return k };
@@ -134,25 +137,54 @@ window.NYC3D = (() => {
     const c = ro.geometry.coordinates.map(p => [+p[0].toFixed(5), +p[1].toFixed(5)]), km = ro.distance / 1000;
     return { mode: 'walk', t: Math.max(1, km / 4.8 * 60), km, walkKm: km, segs: [{ m: 'walk', c, km }] };
   }
+  // the nearest subway station to a point, from Transitous's own stop list
+  async function nearSub(p) {
+    const d = .01, r = await fetch(`https://api.transitous.org/api/v1/map/stops?min=${p.lat - d},${p.lng - d * 1.3}&max=${p.lat + d},${p.lng + d * 1.3}`);
+    if (!r.ok) return null;
+    const s = (await r.json()).filter(x => (x.modes || []).includes('SUBWAY')).map(x => ({ lat: x.lat, lng: x.lon, name: x.name, id: String(x.stopId).replace(/(NYCSubway_[A-Z0-9]+?)[NS]$/, '$1') })).sort((x, y) => hv(p, x) - hv(p, y));
+    return s[0] || null;
+  }
+  const toSegs = it => it.legs.map(l => {
+    const g = l.legGeometry || {}, c = g.points ? decode(g.points, g.precision) : [[l.from.lon, l.from.lat], [l.to.lon, l.to.lat]];
+    const m = MODE[l.mode] || 'subway';
+    return { m, c: c.length > 1 ? c : [[l.from.lon, l.from.lat], [l.to.lon, l.to.lat]], km: cLen(c), t: l.duration / 60, line: l.routeShortName || '', col: l.routeColor ? '#' + l.routeColor : '#7c858c', tc: l.routeTextColor ? '#' + l.routeTextColor : '#fff', from: l.from.name, to: l.to.name, stops: (l.intermediateStops || []).length + 1 };
+  }).filter(x => x.m !== 'walk' || x.km > .02);
+  const pack = (segs, t) => ({ mode: 'subway', t, km: segs.reduce((s, x) => s + x.km, 0), walkKm: segs.filter(x => x.m === 'walk').reduce((s, x) => s + x.km, 0), segs });
   async function transitRoute(a, b, when) {
-    const q = (extra) => fetch(`https://api.transitous.org/api/v1/plan?fromPlace=${a.lat},${a.lng}&toPlace=${b.lat},${b.lng}${when ? '&time=' + encodeURIComponent(when) : ''}${extra}`).then(r => { if (!r.ok) throw new Error('transit ' + r.status); return r.json() });
-    // subway (and the ferry) only; if no train makes sense, walk it when it is walkable, and only then fall back to a bus
-    let j = await q('&transitModes=SUBWAY,FERRY,RAIL&maxPreTransitTime=1800&maxPostTransitTime=1800');
-    let its = (j.itineraries || []).filter(it => it.legs.some(l => l.mode !== 'WALK'));
-    if (!its.length) { if (hv(a, b) * 1.3 < 4.5) return walkRoute(a, b); j = await q(''); its = (j.itineraries || []).filter(it => it.legs.some(l => l.mode !== 'WALK')) }
-    if (!its.length) { if (hv(a, b) * 1.3 < 4.5) return walkRoute(a, b); throw new Error('no transit') }
-    const score = it => it.duration / 60 + 5 * it.legs.filter(l => l.mode !== 'WALK').length;
-    const it = its.reduce((x, y) => score(y) < score(x) ? y : x);
-    const segs = it.legs.map(l => {
-      const g = l.legGeometry || {}, c = g.points ? decode(g.points, g.precision) : [[l.from.lon, l.from.lat], [l.to.lon, l.to.lat]];
-      const m = MODE[l.mode] || 'subway';
-      return { m, c: c.length > 1 ? c : [[l.from.lon, l.from.lat], [l.to.lon, l.to.lat]], km: cLen(c), t: l.duration / 60, line: l.routeShortName || '', col: l.routeColor ? '#' + l.routeColor : '#7c858c', tc: l.routeTextColor ? '#' + l.routeTextColor : '#fff', from: l.from.name, to: l.to.name, stops: (l.intermediateStops || []).length + 1 };
-    }).filter(x => x.m !== 'walk' || x.km > .02);
-    const walkKm = segs.filter(x => x.m === 'walk').reduce((s, x) => s + x.km, 0);
-    return { mode: 'subway', t: it.duration / 60 + 3, km: segs.reduce((s, x) => s + x.km, 0), walkKm, segs };
+    // subway and walking only: no buses, ferries or commuter rail
+    const plan = async (from, to) => {
+      const r = await fetch(`https://api.transitous.org/api/v1/plan?fromPlace=${encodeURIComponent(from)}&toPlace=${encodeURIComponent(to)}${when ? '&time=' + encodeURIComponent(when) : ''}&transitModes=SUBWAY&maxPreTransitTime=2400&maxPostTransitTime=2400`);
+      if (!r.ok) throw new Error('transit ' + r.status);
+      const its = ((await r.json()).itineraries || []).filter(it => it.legs.some(l => l.mode !== 'WALK') && it.legs.every(l => l.mode === 'WALK' || l.mode === 'SUBWAY'));
+      const score = it => it.duration / 60 + 5 * it.legs.filter(l => l.mode !== 'WALK').length;
+      return its.length ? its.reduce((x, y) => score(y) < score(x) ? y : x) : null;
+    };
+    const it = await plan(`${a.lat},${a.lng}`, `${b.lat},${b.lng}`);
+    const wmin = l => l && l.mode === 'WALK' ? l.duration / 60 : 0;
+    let best = it ? pack(toSegs(it), it.duration / 60 + 3) : null;
+    // the router sometimes cannot reach the station around the corner on foot and sends you on a 35-minute walk:
+    // then start (or end) at the nearest station ourselves and walk to it on the street network
+    if (!it || wmin(it.legs[0]) > 12 || wmin(it.legs[it.legs.length - 1]) > 12) {
+      try {
+        const [sa, sb] = await Promise.all([nearSub(a), nearSub(b)]);
+        const useA = sa && hv(a, sa) < .9 && (!it || wmin(it.legs[0]) > 12), useB = sb && hv(b, sb) < .9 && (!it || wmin(it.legs[it.legs.length - 1]) > 12);
+        if (useA || useB) {
+          const mid = await plan(useA ? sa.id : `${a.lat},${a.lng}`, useB ? sb.id : `${b.lat},${b.lng}`);
+          if (mid) {
+            const wa = useA ? await walkRoute(a, sa) : null, wb = useB ? await walkRoute(sb, b) : null;
+            const segs = [...(wa ? wa.segs : []), ...toSegs(mid), ...(wb ? wb.segs : [])];
+            const alt = pack(segs, (wa ? wa.t : 0) + mid.duration / 60 + (wb ? wb.t : 0) + 3);
+            if (!best || alt.t < best.t) best = alt;
+          }
+        }
+      } catch (e) { }
+    }
+    if (!best) { if (hv(a, b) * 1.3 < 6) return walkRoute(a, b); throw new Error('no subway') }
+    return best;
   }
   const WALK_KM = 1.8;
-  const valid = r => r && !(r.mode === 'walk' && r.km > 4.5);
+  const longEnds = r => r.mode === 'subway' && [r.segs[0], r.segs[r.segs.length - 1]].some(g => g.m === 'walk' && g.km > 1);
+  const valid = r => r && r.segs && r.segs.every(g => g.m === 'walk' || g.m === 'subway') && !(r.mode === 'walk' && r.km > 6) && (r.v >= 5 || !longEnds(r));
   function cached(a, b) { const r = a && b ? RC[rk(a, b)] : null; return valid(r) ? r : null }
   /* one leg between two points: the real route when we have it, otherwise an estimate (and the real one is fetched in the background) */
   function leg(a, b) {
@@ -168,7 +200,7 @@ window.NYC3D = (() => {
     const j = Q.shift();
     try {
       const km = hv(j.a, j.b) * 1.3;
-      RC[j.k] = km <= WALK_KM ? await walkRoute(j.a, j.b) : await transitRoute(j.a, j.b, j.when);
+      RC[j.k] = km <= WALK_KM ? await walkRoute(j.a, j.b) : await transitRoute(j.a, j.b, j.when); RC[j.k].v = 5;
       try { localStorage.setItem(RK, JSON.stringify(RC)) } catch (e) { }
       clearTimeout(nt); nt = setTimeout(() => subs.forEach(f => f()), 500);
     } catch (e) { FAIL[j.k] = 1 }
@@ -193,101 +225,118 @@ window.NYC3D = (() => {
     const st = legSteps(l); if (!st) return '';
     return '<span class="lsteps">' + st.map(x => x.m === 'walk' ? `<span class="lw">🚶 ${esc(x.txt)}</span>` : `<span class="lr"><i class="lb" style="background:${x.col};color:${x.tc}">${esc(x.line || (x.m === 'ferry' ? '⛴' : 'M'))}</i>${esc(x.txt)}</span>`).join('<span class="la" aria-hidden="true">›</span>') + '</span>';
   }
-  /* The three of you, walking the real streets and riding the real train. The camera rides along at street level. */
-  const JACKET = ['#f7c948', '#ee352e', '#2f6fdb'], HAT = ['#ee352e', '#ffffff', '#f7c948'];
-  const person = (i) => `<svg class="pp" style="--d:${-i * .17}s" width="34" height="62" viewBox="0 0 24 44" aria-hidden="true">
-    <g class="lg a"><path d="M12 27 L12 39" stroke="#1d2233" stroke-width="3.6" stroke-linecap="round"/><path d="M12 39 L15 39.5" stroke="#111" stroke-width="3.6" stroke-linecap="round"/></g>
-    <g class="lg b"><path d="M12 27 L12 39" stroke="#2a3047" stroke-width="3.6" stroke-linecap="round"/><path d="M12 39 L15 39.5" stroke="#111" stroke-width="3.6" stroke-linecap="round"/></g>
-    <g class="ar b"><path d="M12 16 L12 25" stroke="${JACKET[i]}" stroke-width="3.4" stroke-linecap="round" filter="brightness(.8)"/></g>
-    <rect x="7" y="14" width="10" height="15" rx="4" fill="${JACKET[i]}" stroke="rgba(0,0,0,.35)" stroke-width=".8"/>
-    <rect x="7.5" y="14.5" width="9" height="2.6" rx="1.2" fill="${HAT[i]}"/>
-    <g class="ar a"><path d="M12 16 L12 25" stroke="${JACKET[i]}" stroke-width="3.4" stroke-linecap="round"/><circle cx="12" cy="25.5" r="1.6" fill="#3a2a1f"/></g>
-    <circle cx="12" cy="9" r="4.6" fill="#c99a74"/>
-    <path d="M7.2 8.4 A4.8 4.8 0 0 1 16.8 8.4 Z" fill="${HAT[i]}"/><circle cx="12" cy="3.3" r="1.5" fill="${HAT[i]}"/>
-  </svg>`;
-  const car = `<svg class="car" width="138" height="51" viewBox="0 0 92 34" aria-hidden="true">
-    <rect x="2" y="3" width="88" height="25" rx="6" fill="#c9ced8" stroke="#5c6475" stroke-width="1.4"/>
-    <rect x="2" y="20" width="88" height="3.4" fill="var(--lc,#7c858c)"/>
-    ${[8, 24, 40, 56, 72].map((x, k) => `<rect x="${x}" y="7" width="12" height="9" rx="1.5" fill="#20283c"/>${k >= 1 && k <= 3 ? `<circle cx="${x + 6}" cy="13" r="2.6" fill="${JACKET[k - 1]}"/>` : ''}`).join('')}
-    <circle cx="16" cy="30" r="3" fill="#2a3047"/><circle cx="28" cy="30" r="3" fill="#2a3047"/><circle cx="64" cy="30" r="3" fill="#2a3047"/><circle cx="76" cy="30" r="3" fill="#2a3047"/>
-  </svg>`;
-  const boat = `<svg class="car" width="138" height="51" viewBox="0 0 92 34" aria-hidden="true"><path d="M4 18 H88 L80 30 H12 Z" fill="#f26722" stroke="#8a3410" stroke-width="1.2"/><rect x="20" y="7" width="52" height="11" rx="2" fill="#f7f3ea" stroke="#8a3410" stroke-width="1"/>${[26, 38, 50, 62].map((x, k) => `<rect x="${x}" y="9.5" width="7" height="5.5" rx="1" fill="#20283c"/>${k < 3 ? `<circle cx="${x + 3.5}" cy="12.5" r="2" fill="${JACKET[k]}"/>` : ''}`).join('')}</svg>`;
-  const TRIO_CSS = `.trio{position:relative;width:140px;height:84px;pointer-events:none;z-index:5}
-.trio .tlab{position:absolute;left:50%;bottom:100%;transform:translateX(-50%);margin-bottom:4px;white-space:nowrap;background:#111a;backdrop-filter:blur(4px);color:#fff;font:700 13px/1 Helvetica,Arial,sans-serif;padding:7px 10px;border-radius:99px;border:1px solid #f7c94877;display:flex;gap:6px;align-items:center}
-.trio .tlab i{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 4px;border-radius:10px;font-style:normal;font-size:12px}
-.trio .ppl,.trio .veh{position:absolute;left:0;right:0;bottom:6px;display:flex;justify-content:center;align-items:flex-end;transition:opacity .25s,transform .25s}
-.trio .ppl{gap:1px}.trio .pp:nth-child(2){margin-bottom:8px}.trio .pp{filter:drop-shadow(0 0 3px #000c)}
-.trio .veh{opacity:0;transform:translateY(6px)}
-.trio.ride .ppl{opacity:0;transform:translateY(6px)}.trio.ride .veh{opacity:1;transform:none}
-.trio .shadow{position:absolute;left:24px;right:24px;bottom:0;height:14px;border-radius:50%;background:radial-gradient(#000a,#0000 70%)}
-.trio .glow{position:absolute;left:-10px;right:-10px;bottom:-14px;height:34px;border-radius:50%;background:radial-gradient(#ffcc3366,#0000 70%)}
-.trio.left .ppl,.trio.left .veh{transform:scaleX(-1)}
-.trio .lg,.trio .ar{transform-box:view-box;transform-origin:12px 27px}.trio .ar{transform-origin:12px 16px}
-.trio.walk .lg.a,.trio.walk .ar.b{animation:tsw .52s ease-in-out infinite alternate;animation-delay:var(--d)}
-.trio.walk .lg.b,.trio.walk .ar.a{animation:tsw .52s ease-in-out infinite alternate-reverse;animation-delay:var(--d)}
-.trio.walk .pp{animation:tbob .26s ease-in-out infinite alternate;animation-delay:var(--d)}
-.trio.ride .car{animation:tsway .35s ease-in-out infinite alternate}
-@keyframes tsw{from{transform:rotate(-24deg)}to{transform:rotate(24deg)}}
-@keyframes tbob{from{transform:translateY(0)}to{transform:translateY(-2px)}}
-@keyframes tsway{from{transform:translateY(0) rotate(-.6deg)}to{transform:translateY(-1.5px) rotate(.6deg)}}
+  /* Bird's-eye trip between stops: the three of you as small avatars moving along the real path and leaving a glowing trail.
+     On walks you stop for a few seconds at every only-in-NYC spot you pass. */
+  const COLORS = ['#f7c948', '#ee352e', '#2f6fdb'], INK = ['#111', '#fff', '#fff'];
+  const inits = ppl => {
+    const n = (ppl && ppl.length ? ppl : ['You', 'Friend 2', 'Friend 3']).slice(0, 3).map(x => String(x).trim() || '?');
+    return n.map((x, i) => { const f = x[0].toUpperCase(); return n.some((o, j) => j !== i && o[0].toUpperCase() === f) ? f + x[x.length - 1].toUpperCase() : f });
+  };
+  const e2 = t => String(t ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const TRIO_CSS = `.trio{position:relative;width:96px;height:40px;pointer-events:none}
+.trio .ring{position:absolute;left:50%;top:50%;width:70px;height:70px;margin:-35px 0 0 -35px;border-radius:50%;background:radial-gradient(#ffcc3355,#ffcc3300 68%);animation:tpulse 1.8s ease-out infinite}
+.trio.pause .ring{width:110px;height:110px;margin:-55px 0 0 -55px;background:radial-gradient(#ffcc3399,#ffcc3300 68%)}
+.trio .ppl,.trio .veh{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;align-items:center;transition:opacity .35s}
+.trio .ppl b{display:grid;place-items:center;width:30px;height:30px;margin-left:-7px;border-radius:50%;border:2.5px solid #fff;box-shadow:0 3px 10px #0009;font:800 11.5px/1 Helvetica,Arial,sans-serif;letter-spacing:-.02em}
+.trio .ppl b:first-child{margin-left:0}
+.trio.walk .ppl b{animation:thop .55s ease-in-out infinite alternate;animation-delay:var(--d)}
+.trio.pause .ppl b{animation:none}
+.trio .veh{opacity:0;gap:7px;padding:4px 11px 4px 4px;border-radius:99px;background:var(--lc,#7c858c);border:2.5px solid #fff;box-shadow:0 3px 12px #0009}
+.trio .veh i{display:grid;place-items:center;min-width:26px;height:26px;padding:0 5px;border-radius:13px;background:#fff;color:#111;font:800 14px/1 Helvetica,Arial,sans-serif;font-style:normal}
+.trio .veh u{display:block;width:9px;height:9px;border-radius:50%;border:1.5px solid #fff;text-decoration:none}
+.trio.ride .ppl{opacity:0}.trio.ride .veh{opacity:1}
+.tarrow{color:#f7c948;filter:drop-shadow(0 3px 6px #000b);pointer-events:none}.tarrow svg{display:block}
+.trio .tlab i.lb2{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 4px;margin-right:6px;border-radius:10px;font-style:normal;font-size:12px;vertical-align:middle}
+.trio .tlab{position:absolute;left:50%;bottom:calc(100% + 18px);transform:translateX(-50%);white-space:nowrap;display:flex;align-items:center;background:#0e1424e6;color:#fff;font:700 13px/1 Helvetica,Arial,sans-serif;padding:7px 11px;border-radius:99px;border:1px solid #f7c94866;box-shadow:0 4px 14px #0006}
+.trio.pause .tlab{background:#f7c948;color:#111;border-color:#f7c948}
+@keyframes thop{from{transform:translateY(0)}to{transform:translateY(-3px)}}
+@keyframes tpulse{0%{transform:scale(.6);opacity:1}100%{transform:scale(1.15);opacity:0}}
+.spotpop{z-index:6}
+.spotpop .maplibregl-popup-content{background:#0e1424;color:#fff;padding:0;overflow:hidden;width:250px;max-width:none;border:2px solid #f7c948;border-radius:12px;box-shadow:0 10px 30px #000a}
+.spotpop.maplibregl-popup-anchor-bottom .maplibregl-popup-tip{border-top-color:#f7c948}
+.spotpop.maplibregl-popup-anchor-top .maplibregl-popup-tip{border-bottom-color:#f7c948}
+.spotpop .sth{height:0;background:#1b2440 center/cover no-repeat;transition:height .3s}
+.spotpop .sth.on{height:120px}
+.spotpop .in{padding:10px 13px 12px;font:14px/1.4 Helvetica,Arial,sans-serif}
+.spotpop .in small{display:block;color:#f7c948;font-weight:800;font-size:11px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:3px}
+.spotpop .in b{display:block;font-size:17px;line-height:1.2;margin-bottom:4px;color:#fff}
+.spotpop .in p{margin:0;color:#d5dbea}
 @media(prefers-reduced-motion:reduce){.trio *{animation:none!important}}`;
-  const brg = (a, b) => { const k = Math.cos(a[1] * Math.PI / 180); return Math.atan2((b[0] - a[0]) * k, b[1] - a[1]) * 180 / Math.PI };
-  const angLerp = (a, b, k) => a + ((((b - a) % 360) + 540) % 360 - 180) * k;
-  let tok = 0, trioMk = null;
-  const dropTrio = () => { if (trioMk) { trioMk.remove(); trioMk = null } };
+  let tok = 0, trioMk = null, arrowMk = null, spotPop = null, tmap = null;
+  let PACE = +(localStorage.getItem('nyc-pace') || 1) || 1;
+  const pace = v => { if (v) { PACE = v; try { localStorage.setItem('nyc-pace', v) } catch (e) { } } return PACE };
+  const dropTrio = () => { if (arrowMk) { arrowMk.remove(); arrowMk = null } if (trioMk) { trioMk.remove(); trioMk = null } if (spotPop) { spotPop.remove(); spotPop = null } };
+  const clearTrail = () => { if (tmap && tmap.getSource('nyc-trail')) setData(tmap, 'nyc-trail', []) };
   function travel(map, l, dest, cb, opts) {
-    const my = ++tok, reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    dropTrio(); const src = map.getSource('nyc-dot'); if (src) src.setData(EMPTY);
-    const finish = () => { if (my !== tok) return; if (cb) map.once('moveend', () => { if (my === tok) cb() }); if (reduce) map.jumpTo(dest); else map.easeTo({ ...dest, duration: 1400 }); setTimeout(() => { if (my === tok) dropTrio() }, 1500) };
+    opts = opts || {}; const my = ++tok, reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    dropTrio(); clearTrail(); tmap = map;
+    const finish = () => { if (my !== tok) return; if (cb) map.once('moveend', () => { if (my === tok) cb() }); if (reduce) map.jumpTo(dest); else map.easeTo({ ...dest, duration: 1600 }); setTimeout(() => { if (my === tok) dropTrio() }, 1700) };
     if (!l || reduce) { finish(); return }
     const segs = l.r ? l.r.segs : [{ m: l.mode === 'walk' ? 'walk' : 'subway', c: [[l.a.lng, l.a.lat], [l.b.lng, l.b.lat]], line: '', col: '#7c858c', tc: '#fff', to: '' }];
-    // one path of vertices; rides are sped up so a long train ride does not drag
+    // one path; a train ride is sped up so it does not drag, walking runs at an easy pace
     const P = [], W = [0], S = []; let w = 0;
     segs.forEach((g, si) => g.c.forEach((p, j) => {
-      if (P.length) { const q = P[P.length - 1], km = hv({ lng: q[0], lat: q[1] }, { lng: p[0], lat: p[1] }); if (km < .002 && !(j === 0)) return; w += km * (g.m === 'walk' ? 1 : .2); W.push(w) }
+      if (P.length) { const q = P[P.length - 1], km = hv({ lng: q[0], lat: q[1] }, { lng: p[0], lat: p[1] }); if (km < .002 && j) return; w += km * (g.m === 'walk' ? 1 : .12); W.push(w) }
       P.push(p); S.push(si);
     }));
     if (P.length < 2 || w <= 0) { finish(); return }
-    const dur = Math.max(3500, Math.min(10000, 2200 + w * 4200)), who = (opts && opts.to) || '';
+    const dur = Math.max(6000, Math.min(22000, 4500 + w * 12000)), who = opts.to || '';
+    // spots to stop at: where on the path each one comes closest
+    const stops = (opts.spots || []).map(s => { let bi = 0, bd = 1e9; P.forEach((p, i) => { if (segs[S[i]].m !== 'walk') return; const d = hv({ lng: p[0], lat: p[1] }, s); if (d < bd) { bd = d; bi = i } }); return { s, t: W[bi] } }).filter(x => x.t > w * .03 && x.t < w * .97).sort((a, b) => a.t - b.t);
     const el = document.createElement('div'); el.className = 'trio walk';
-    el.innerHTML = `<div class="glow"></div><div class="shadow"></div><div class="tlab"></div><div class="ppl">${[0, 1, 2].map(person).join('')}</div><div class="veh"></div>`;
-    trioMk = new maplibregl.Marker({ element: el, anchor: 'bottom' }).setLngLat(P[0]).addTo(map);
-    const lab = el.querySelector('.tlab'), veh = el.querySelector('.veh');
+    el.innerHTML = '<div class="ring"></div><div class="tlab"></div>';
+    const ar = document.createElement('div'); ar.className = 'tarrow';
+    ar.innerHTML = '<svg viewBox="0 0 40 40" width="46" height="46" aria-hidden="true"><path d="M20 3 L34 35 L20 27.5 L6 35 Z" fill="currentColor" stroke="#111" stroke-width="2.6" stroke-linejoin="round"/></svg>';
+    trioMk = new maplibregl.Marker({ element: el, anchor: 'center' }).setLngLat(P[0]).addTo(map);
+    arrowMk = new maplibregl.Marker({ element: ar, anchor: 'center', rotationAlignment: 'map', pitchAlignment: 'map' }).setLngLat(P[0]).addTo(map);
+    const lab = el.querySelector('.tlab');
+    let rot = null;
     let curSeg = -1;
+    const segLabel = si => { const g = segs[si], mins = Math.max(1, Math.round(g.t || g.km / 4.8 * 60)); return g.m !== 'walk' ? `<i class="lb2" style="background:${g.col};color:${g.tc || '#fff'}">${e2(g.line || 'M')}</i>${g.m === 'subway' ? 'Subway' : 'Train'} to ${e2(g.to || who)}${g.stops ? ` · ${g.stops} stops` : ''}` : `🚶 Walking ${mins} min${si === segs.length - 1 && who ? ' to ' + e2(who) : ''}` };
     const setSeg = si => {
       if (si === curSeg) return; curSeg = si; const g = segs[si], ride = g.m !== 'walk';
-      el.className = 'trio ' + (ride ? 'ride' : 'walk');
-      if (ride) { veh.innerHTML = g.m === 'ferry' ? boat : car; veh.style.setProperty('--lc', g.col || '#7c858c') }
-      const mins = Math.max(1, Math.round(g.t || g.km / 4.8 * 60));
-      lab.innerHTML = ride ? `<i style="background:${g.col};color:${g.tc || '#fff'}">${g.line || (g.m === 'ferry' ? '⛴' : 'M')}</i>${g.m === 'ferry' ? 'Ferry' : g.m === 'bus' ? 'Bus' : 'Train'} to ${String(g.to || who).replace(/</g, '')}${g.stops ? `, ${g.stops} stops` : ''}`
-        : `🚶 Walking ${mins} min${si === segs.length - 1 && who ? ' to ' + who.replace(/</g, '') : ''}`;
+      el.classList.toggle('ride', ride); el.classList.toggle('walk', !ride);
+      ar.style.color = ride ? (g.col || '#7c858c') : '#f7c948';
+      lab.innerHTML = segLabel(si);
     };
-    const at = t => { let i = 1; while (i < W.length - 1 && W[i] < t) i++; const s = (t - W[i - 1]) / ((W[i] - W[i - 1]) || 1); return { p: [P[i - 1][0] + (P[i][0] - P[i - 1][0]) * s, P[i - 1][1] + (P[i][1] - P[i - 1][1]) * s], si: S[i] } };
-    const head = t => { const a = at(t).p, b = at(Math.min(w, t + Math.max(.04, w * .03))).p; return a[0] === b[0] && a[1] === b[1] ? null : brg(a, b) };
+    const at = t => { let i = 1; while (i < W.length - 1 && W[i] < t) i++; const s = (t - W[i - 1]) / ((W[i] - W[i - 1]) || 1); return { i, p: [P[i - 1][0] + (P[i][0] - P[i - 1][0]) * s, P[i - 1][1] + (P[i][1] - P[i - 1][1]) * s], si: S[i] } };
+    const showSpot = s => {
+      spotPop = new maplibregl.Popup({ className: 'spotpop', closeButton: false, closeOnClick: false, offset: 16, maxWidth: 'none' }).setLngLat([s.lng, s.lat])
+        .setHTML(`<div class="sth"></div><div class="in"><small>Only in New York · on your walk</small><b>${e2(s.name)}</b><p>${e2(s.why)}</p></div>`).addTo(map);
+      const pop = spotPop;
+      if (s.wiki) wiki(s.wiki).then(x => { const d = pop.getElement() && pop.getElement().querySelector('.sth'); if (x && x.thumb && d) { d.style.backgroundImage = `url("${x.thumb}")`; d.classList.add('on') } });
+    };
     setSeg(S[1] ?? 0);
-    // camera sits behind and to the side, so the three of you walk up and to the right across the screen
-    const SIDE = 55, h0 = head(0) ?? map.getBearing() + SIDE;
-    let bear = h0 - SIDE, zoom = segs[0].m === 'walk' ? 17.2 : 15;
-    const pad = dest.padding || 0;
-    map.easeTo({ center: P[0], zoom, bearing: bear, pitch: 62, padding: pad, duration: 1100 });
+    const pad = dest.padding || 0, PITCH = 40, ZW = 16.3, ZR = 14.3;
+    let zoom = segs[0].m === 'walk' ? ZW : ZR, cen = P[0].slice();
+    map.easeTo({ center: P[0], zoom, pitch: PITCH, bearing: BEARING, padding: pad, duration: 1300 });
     map.once('moveend', () => {
-      if (my !== tok) return; const t0 = performance.now();
+      if (my !== tok) return;
+      let el0 = 0, last = performance.now(), hold = 0, k = 0, fr = 0;
       const tick = now => {
         if (my !== tok) return;
-        const f = Math.min(1, (now - t0) / dur), e = f < .5 ? 2 * f * f : 1 - (-2 * f + 2) ** 2 / 2, t = e * w, { p, si } = at(t);
-        setSeg(si); trioMk.setLngLat(p);
-        const ride = segs[si].m !== 'walk', hd = head(t);
-        if (hd != null) bear = angLerp(bear, hd - SIDE, .035);
-        zoom += ((ride ? 14.8 : 17.2) - zoom) * .04;
-        const rel = hd == null ? SIDE : ((hd - bear) % 360 + 360) % 360;
-        el.classList.toggle('left', rel > 180);
-        map.jumpTo({ center: p, zoom, bearing: bear, pitch: 62, padding: pad });
-        if (f < 1) requestAnimationFrame(tick); else setTimeout(finish, 350);
+        const dt = Math.min(50, now - last); last = now;
+        if (hold > now) { requestAnimationFrame(tick); return }
+        if (spotPop) { spotPop.remove(); spotPop = null; el.classList.remove('pause'); curSeg = -1 }
+        el0 += dt * PACE; const f = Math.min(1, el0 / dur), e = f < .5 ? 2 * f * f : 1 - (-2 * f + 2) ** 2 / 2;
+        let t = e * w;
+        if (k < stops.length && t >= stops[k].t) { t = stops[k].t; const s = stops[k++].s; showSpot(s); el.classList.add('pause'); lab.textContent = '✨ ' + s.name; hold = now + 4500 / PACE }
+        const { i, p, si } = at(t);
+        if (!el.classList.contains('pause')) setSeg(si);
+        trioMk.setLngLat(p); arrowMk.setLngLat(p);
+        const ah = at(Math.min(w, t + Math.max(.03, w * .02))).p;
+        if (ah[0] !== p[0] || ah[1] !== p[1]) { const k = Math.cos(p[1] * Math.PI / 180), hd = Math.atan2((ah[0] - p[0]) * k, ah[1] - p[1]) * 180 / Math.PI; rot = rot == null ? hd : rot + ((((hd - rot) % 360) + 540) % 360 - 180) * .18; arrowMk.setRotation(rot) }
+        if (++fr % 3 === 0 || hold > now) setData(map, 'nyc-trail', [{ type: 'Feature', properties: {}, geometry: { type: 'LineString', coordinates: [...P.slice(0, i), p] } }]);
+        const ride = segs[si].m !== 'walk';
+        zoom += ((ride ? ZR : ZW) - zoom) * .025;
+        cen = [cen[0] + (p[0] - cen[0]) * .1, cen[1] + (p[1] - cen[1]) * .1];
+        map.jumpTo({ center: cen, zoom, pitch: PITCH, bearing: BEARING, padding: pad });
+        if (f < 1 || hold > now) requestAnimationFrame(tick); else setTimeout(finish, 600);
       };
       requestAnimationFrame(tick);
     });
   }
-  const stopTravel = () => { tok++; dropTrio() };
+  const stopTravel = () => { tok++; dropTrio(); clearTrail() };
   /* small only-in-NYC spots that sit right on a walking route */
   function onTheWay(l, spots, avoid) {
     if (!l || !spots) return [];
@@ -303,5 +352,5 @@ window.NYC3D = (() => {
   }
   const ROUTE_CSS0 = `.lsteps{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px}.lr,.lw{display:inline-flex;align-items:center;gap:6px}.lb{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 4px;border-radius:11px;font:800 13px/1 Helvetica,Arial,sans-serif;font-style:normal}.la{opacity:.5}`;
   const ROUTE_CSS = ROUTE_CSS0 + TRIO_CSS;
-  return { style, prep, routeLayers, line, setData, pin, PIN_CSS, HOUSE, wiki, links, EMPTY, BOUNDS, BEARING, leg, want, cached, onRoutes, pending, dump: () => { const o = {}; for (const k in RC) if (valid(RC[k])) o[k] = RC[k]; return o }, nyTime, legFeats, legCoords, legSteps, stepsHTML, travel, stopTravel, onTheWay, ROUTE_CSS };
+  return { style, prep, routeLayers, line, setData, pin, PIN_CSS, HOUSE, wiki, links, EMPTY, BOUNDS, BEARING, leg, want, cached, onRoutes, pending, dump: () => { const o = {}; for (const k in RC) if (valid(RC[k])) o[k] = RC[k]; return o }, nyTime, legFeats, legCoords, legSteps, stepsHTML, travel, stopTravel, pace, onTheWay, ROUTE_CSS };
 })();

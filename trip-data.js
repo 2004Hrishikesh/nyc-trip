@@ -5,7 +5,7 @@ window.TRIP = (() => {
   const H = (h, m = 0) => h * 60 + m;
   const S = (name, lat, lng, mins, kind, wiki, desc, uniq, tip, photo, at = 0, shot = 0) => ({ name, lat, lng, mins, kind, wiki, desc, uniq, tip, photo, at, shot });
   const days = [
-    { title: 'Castles uptown, lights downtown', blurb: 'A medieval monastery over the Hudson, Harlem soul food, then the Fifth Avenue lights after dark and dinner under 90,000 clay pipes.',
+    { title: 'Castles uptown, lights downtown', blurb: 'A medieval monastery over the Hudson, Harlem soul food, then the Fifth Avenue lights after dark and an all-vegetarian Korean temple-food dinner in Koreatown.',
       stops: [
         S('The Met Cloisters', 40.8649, -73.9319, 110, 'Museum', 'The_Cloisters', 'A medieval monastery rebuilt stone by stone on a hill over the Hudson, home of the Unicorn Tapestries.', 'Real 12th-century cloisters with a view of the George Washington Bridge. There is nothing else like it in the Americas.', 'Opens 10 AM, closed Wednesdays. Ten minutes from your house on the A train.', 'Linden Terrace in Fort Tryon Park, looking down the Hudson to the bridge.', H(10), 1),
         S('Little Red Lighthouse', 40.8503, -73.9470, 30, 'Hidden gem', "Jeffrey's_Hook_Light", 'The tiny red lighthouse from the 1942 children’s book, sitting right under the George Washington Bridge.', 'A storybook lighthouse dwarfed by one of the world’s busiest bridges.', 'Walk down through Fort Washington Park; the path can be icy in December.', 'From the riverside path to the south, so the bridge towers over the lighthouse.'),
@@ -14,7 +14,7 @@ window.TRIP = (() => {
         S('Serendipity 3', 40.7618, -73.9648, 45, 'Hot chocolate', 'Serendipity_3', 'Frozen hot chocolate in a pink, cluttered parlour from 1954.', 'The dessert from the film Serendipity, invented here.', 'Long waits. Book a table or aim for mid-afternoon.', ''),
         S('Rockefeller Center tree', 40.7587, -73.9787, 40, 'Holiday', 'Rockefeller_Center_Christmas_Tree', 'The giant Norway spruce above the skating rink, with the Channel Gardens angels leading up to it.', 'The tree every Christmas movie cuts to.', 'Lit from early morning to around midnight. Come straight after sunset.', 'From the Channel Gardens on Fifth Avenue: angels in front, tree behind.', H(16, 45), 1),
         S('Saks Fifth Avenue light show', 40.7580, -73.9772, 20, 'Holiday', 'Saks_Fifth_Avenue', 'The whole facade becomes a light show set to music, with the holiday windows below.', 'A ten-storey department store turned into a light show.', 'The show repeats every few minutes after dark.', ''),
-        S('Keens Steakhouse', 40.7508, -73.9864, 100, 'Dinner', 'Keens_Steakhouse', 'A steakhouse from 1885 with tens of thousands of clay churchwarden pipes on the ceiling.', 'Regulars once kept their own pipes here; Babe Ruth and Teddy Roosevelt among them.', 'Book ahead. Order the mutton chop.', '', H(19)),
+        S('Hangawi', 40.7466, -73.9853, 100, 'Dinner', 'Koreatown,_Manhattan', 'A hushed, all-vegetarian Korean restaurant up a flight of stairs off 32nd St: shoes off at the door, low tables, temple-style food.', 'Korean temple cuisine in a room that feels like a mountain teahouse, two blocks from Macy’s.', 'Book ahead for December. Try the mushroom hot stone rice and the emperor’s platter.', '', H(19)),
         S("Macy's Herald Square windows", 40.7508, -73.9887, 25, 'Holiday', "Macy's_Herald_Square", 'Macy’s flagship holiday windows, the store from Miracle on 34th Street.', 'Santaland and the windows have been a tradition since the 1870s.', 'Windows are lit late, so this is a good after-dinner walk.', '')
       ] },
     { title: 'Harbor, bridges and Dyker Heights', blurb: 'A free ferry past the Statue, a walk over the Brooklyn Bridge to DUMBO, the best hot chocolate in Brooklyn, and whole streets of houses lit up for Christmas.',
@@ -40,7 +40,7 @@ window.TRIP = (() => {
         S('Little Island', 40.7420, -74.0103, 30, 'Hidden gem', 'Little_Island_at_Pier_55', 'A park on 132 concrete tulips, floating on the Hudson.', 'Opened in 2021 and unlike any park anywhere.', 'Free. Climb to the southwest lookout for sunset (about 4:32 PM).', 'From the southwest lookout at sunset, tulip pots below.', H(16), 1),
         S('Friends apartment building', 40.7324, -74.0053, 10, 'Photo stop', 'Friends', 'The corner of Bedford and Grove in the opening shots of Friends.', 'Everyone knows the building; few know how small and quiet the corner is.', 'People live here, so keep it quiet.', ''),
         S('Carols at the Washington Square Arch', 40.7312, -73.9973, 45, 'Holiday', 'Washington_Square_Arch', 'Christmas Eve carolling under the lit arch and its own Christmas tree.', 'A Village tradition that goes back about a century.', 'Check this year’s time with the Washington Square Association.', 'The arch with the tree in front, from the fountain.', H(17, 30)),
-        S('Minetta Tavern', 40.7301, -74.0003, 90, 'Dinner', 'Minetta_Tavern', 'A 1937 Village tavern with caricatures on the walls and the Black Label burger.', 'Hemingway and e.e. cummings drank here.', 'Book well ahead, especially for Christmas Eve.', '', H(18, 30)),
+        S('Via Carota', 40.7331, -74.0036, 90, 'Dinner', 'West_Village', 'A candlelit West Village trattoria with ivy outside: cacio e pepe, green salad with 20 leaves, roasted vegetables.', 'The restaurant New Yorkers queue for on a quiet Grove St corner.', 'Walk-in only: put your names down early in the afternoon and they text you. Check its Christmas Eve hours.', '', H(18, 30)),
         S('Comedy Cellar', 40.7302, -74.0004, 90, 'Night', 'Comedy_Cellar', 'A basement club where famous comics drop in unannounced.', 'You never know who will walk on stage.', 'Book online; holiday shows sell out. Phones are locked in pouches.', '', H(21))
       ] },
     { title: 'Christmas Day: skates, dim sum, the city from the 86th floor', blurb: 'Skating under the skyline, the Plaza from Home Alone 2, the Christmas Spectacular, dim sum on Doyers Street, and the Empire State Building at night.',
@@ -73,17 +73,41 @@ window.TRIP = (() => {
         S('Broadway show', 40.7580, -73.9870, 165, 'Show', 'Broadway_theatre', 'A show in one of the 41 Broadway theatres around Times Square.', 'Nowhere else has this many big musicals within a few blocks.', 'Same-day discounts at the TKTS booth under the red steps, or on TodayTix.', '', H(19)),
         S("Joe's Pizza, Broadway", 40.7546, -73.9871, 20, 'Snack', "Joe's_Pizza", 'The classic New York slice: thin, foldable, a little greasy.', 'The slice your friends will argue about.', 'Open late. Fold it in half to eat it.', '')
       ] },
-    { title: 'Lower East Side to Village jazz', blurb: 'Lox from a 1914 shop, an immigrant tenement, Katz’s pastrami, SoHo’s cast iron, a beer at the oldest Irish bar in town, pierogi, then jazz at the Village Vanguard.',
+    { title: 'Lower East Side to Village jazz', blurb: 'Lox from a 1914 shop, an immigrant tenement, knishes from a 1910 basement oven, SoHo’s cast iron, a beer at the oldest Irish bar in town, pierogi, then jazz at the Village Vanguard.',
       stops: [
         S('Russ & Daughters', 40.7225, -73.9884, 30, 'Food', 'Russ_%26_Daughters', 'The “appetizing” shop since 1914: bagels, lox, herring, babka.', 'A shop type that barely exists anywhere else.', 'Take a number at the door.', '', H(9, 30)),
         S('Tenement Museum', 40.7188, -73.9900, 90, 'Museum', 'Tenement_Museum', 'Restored apartments of real immigrant families who lived in one building from the 1860s on.', 'You stand in the actual rooms these families lived in.', 'Guided tours only; book ahead.', '', H(10, 30)),
-        S("Katz's Delicatessen", 40.7223, -73.9874, 60, 'Food', "Katz's_Delicatessen", 'The pastrami-on-rye institution since 1888.', 'The “When Harry Met Sally” table has a sign over it.', 'Keep the ticket they hand you at the door. You pay with it on the way out.', 'The neon sign on Houston St.', 0, 1),
+        S('Yonah Schimmel Knish Bakery', 40.7223, -73.9905, 45, 'Food', 'Yonah_Schimmel_Knish_Bakery', 'Knishes baked in the same basement oven since 1910: potato, kasha, sweet potato, spinach.', 'A one-room shop that has barely changed in over a century.', 'Order two or three to share and a cup of their borscht if it is the vegetarian one.', 'The old painted sign over the window on Houston St.', 0, 1),
         S('SoHo cast-iron district', 40.7240, -74.0020, 70, 'Walk', 'SoHo_Cast_Iron_Historic_District', 'Cast-iron buildings and cobbles on Greene and Mercer Streets.', 'The largest collection of cast-iron buildings in the world.', '', ''),
         S("McSorley's Old Ale House", 40.7287, -73.9897, 40, 'Night', "McSorley's_Old_Ale_House", 'Sawdust on the floor and two choices: light or dark.', 'Open since the 1850s; Lincoln is said to have drunk here.', 'Cash only.', '', H(17)),
         S('Veselka', 40.7290, -73.9870, 60, 'Dinner', 'Veselka', 'A Ukrainian diner in the East Village since 1954: pierogi and borscht.', 'An East Village fixture for seventy years.', '', '', H(18, 15)),
         S('Village Vanguard', 40.7360, -74.0016, 100, 'Night', 'Village_Vanguard', 'A tiny red basement jazz club open since 1935.', 'Coltrane, Monk and Bill Evans recorded live albums in this room.', 'Book the 8 PM set online.', '', H(20))
       ] }
   ];
+  /* For the vegetarian in the group (eggs are fine). Where a place has little for him, a nearby alternative so you can eat together. */
+  const VEG = {
+    "Sylvia's": 'Mac and cheese, candied yams, cornbread, and waffles with eggs. Skip the collard greens: they are cooked with meat.',
+    "Serendipity 3": 'Frozen hot chocolate and desserts: all fine.',
+    'Hangawi': 'Everything here is vegetarian, so all three of you eat the same.',
+    "Juliana's Pizza": 'The classic margherita, or the white pie.',
+    'Jacques Torres Chocolate': 'Hot chocolate and pastries: all fine.',
+    'L&B Spumoni Gardens': 'The square slice is just cheese and tomato. Spumoni for dessert.',
+    'Grand Central Oyster Bar': 'Not much for him here. He can get a ‘Shroom Burger (a fried portobello, no meat) at Shake Shack in the Dining Concourse, one floor down, and join you at the counter.',
+    'Chelsea Market': 'Plenty: the nopal (cactus) taco at Los Tacos No. 1, plus falafel, dumplings and pastries.',
+    'Via Carota': 'Lots: cacio e pepe, the big green salad, roasted vegetables.',
+    'Nom Wah Tea Parlor': 'Vegetable dumplings, scallion pancakes and egg rolls marked vegetarian. Most other dumplings have pork or shrimp, so ask.',
+    'Lexington Candy Shop': 'Grilled cheese, pancakes, eggs any style, egg creams.',
+    'Arthur Avenue Retail Market': 'An eggplant parm hero at Mike’s Deli, and fresh mozzarella.',
+    "Dominick's": 'There is no menu: tell the waiter one of you is vegetarian and you get pasta marinara or eggplant parmigiana.',
+    "Minton's Playhouse": 'Only a few sides. Eat properly at Dominick’s first and come here for the music.',
+    'Levain Bakery': 'Cookies: all fine.',
+    'Angelina hot chocolate': 'Hot chocolate and pastries: all fine.',
+    "Joe's Pizza, Broadway": 'A plain cheese slice.',
+    'Russ & Daughters': 'A bagel with scallion cream cheese, or the egg salad.',
+    'Yonah Schimmel Knish Bakery': 'Every knish here is vegetarian.',
+    "Veselka": 'Potato-and-cheese pierogi and the vegetarian borscht.'
+  };
+  days.forEach(d => d.stops.forEach(s => { if (VEG[s.name]) s.veg = VEG[s.name] }));
   /* Small only-in-NYC spots. They show up as dots when a walking route passes within about 150 m. */
   const A = (name, lat, lng, why, wiki = '') => ({ name, lat, lng, why, wiki });
   const along = [
@@ -93,7 +117,6 @@ window.TRIP = (() => {
     A('St. Paul’s Chapel', 40.7114, -74.0093, 'Manhattan’s oldest church; it survived 9/11 a block away.', "St._Paul's_Chapel"),
     A('Stone Street', 40.7042, -74.0105, 'A cobbled 1600s lane of old pubs in the Financial District.', 'Stone_Street_(Manhattan)'),
     A('Fraunces Tavern', 40.7034, -74.0113, 'Where Washington said goodbye to his officers in 1783.', 'Fraunces_Tavern'),
-    A('Delmonico’s', 40.7051, -74.0102, 'Birthplace of the Delmonico steak and eggs Benedict.', "Delmonico's"),
     A('Woolworth Building lobby', 40.7124, -74.0081, 'A gilded “cathedral of commerce” from 1913.', 'Woolworth_Building'),
     A('Ghostbusters firehouse', 40.7196, -74.0066, 'Hook & Ladder 8, the HQ in Ghostbusters. Still a working firehouse.', 'Hook_%26_Ladder_8'),
     A('Irish Hunger Memorial', 40.7145, -74.0160, 'A real Irish hillside and stone cottage on a Battery Park City rooftop.', 'Irish_Hunger_Memorial'),
@@ -123,7 +146,6 @@ window.TRIP = (() => {
     A('Doyers Street', 40.7144, -73.9982, 'Chinatown’s crooked “Bloody Angle” lane.', 'Doyers_Street'),
     A('Mulberry Street', 40.7192, -73.9973, 'What is left of Little Italy, strung with lights.', 'Mulberry_Street'),
     A('Economy Candy', 40.7194, -73.9886, 'A candy store stacked floor to ceiling since 1937.', 'Economy_Candy'),
-    A('Yonah Schimmel Knishery', 40.7223, -73.9905, 'Knishes baked in the same basement oven since 1910.', 'Yonah_Schimmel_Knish_Bakery'),
     A('Essex Market', 40.7186, -73.9878, 'The Lower East Side’s market hall since 1940.', 'Essex_Market'),
     A('New York Earth Room', 40.7262, -73.9985, 'An upstairs SoHo loft filled with 140 tonnes of dirt. It’s art.', 'The_New_York_Earth_Room'),
     A('The Broken Kilometer', 40.7247, -74.0016, '500 brass rods laid out on a gallery floor.', 'The_Broken_Kilometer'),
@@ -154,6 +176,14 @@ window.TRIP = (() => {
       const d = st.stops.findIndex(x => x.name === 'Staten Island Ferry');
       if (d >= 0 && !st.stops.some(x => /Charging Bull/.test(x.name))) { const b = days[1].stops.find(x => /Charging Bull/.test(x.name)); st.stops.splice(d + 1, 0, { id: uid(), day: st.stops[d].day, src: '', ...b }) }
       st.planVer = 3;
+    }
+    if (st.planVer === 3) {
+      // no beef: swap the steakhouse, the burger tavern and the pastrami deli for places everyone can eat at
+      const swap = { 'Keens Steakhouse': 'Hangawi', 'Minetta Tavern': 'Via Carota', "Katz's Delicatessen": 'Yonah Schimmel Knish Bakery' };
+      const seed = {}; days.forEach(d => d.stops.forEach(s => { seed[s.name] = s }));
+      st.stops = st.stops.map(x => { const n = swap[x.name]; return n && seed[n] ? { ...x, ...seed[n], id: x.id, day: x.day, done: false } : x });
+      st.stops.forEach(x => { if (!x.veg && VEG[x.name]) x.veg = VEG[x.name] });
+      st.planVer = 4;
     }
     return st;
   }
