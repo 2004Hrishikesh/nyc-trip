@@ -113,7 +113,7 @@ window.TRIP = (() => {
   };
   days.forEach(d => d.stops.forEach(s => { if (VEG[s.name]) s.veg = VEG[s.name] }));
   /* Small only-in-NYC spots. They show up as dots when a walking route passes within about 150 m. */
-  const A = (name, lat, lng, why, wiki = '') => ({ name, lat, lng, why, wiki });
+  const A = (name, lat, lng, why, wiki = '', kind = 'nyc', veg = '') => ({ name, lat, lng, why, wiki, kind, veg });
   const along = [
     A('Fearless Girl', 40.7069, -74.0112, 'The bronze girl facing down the New York Stock Exchange.', 'Fearless_Girl'),
     A('Federal Hall', 40.7073, -74.0102, 'George Washington took the oath here; his statue stares down Wall Street.', 'Federal_Hall'),
@@ -169,8 +169,41 @@ window.TRIP = (() => {
     A('Zabar’s', 40.7838, -73.9796, 'The Upper West Side’s food hall since 1934.', "Zabar's"),
     A('Café Sabarsky, Neue Galerie', 40.7813, -73.9603, 'Viennese café with Sachertorte and Klimt upstairs.', 'Neue_Galerie_New_York'),
     A('FAO Schwarz', 40.7590, -73.9786, 'The toy store with the giant floor piano from Big.', 'FAO_Schwarz'),
-    A('Madonia Brothers Bakery', 40.8553, -73.8875, 'Arthur Avenue bread and cannoli since 1918.', ''),
-    A('Casa Della Mozzarella', 40.8548, -73.8878, 'Fresh mozzarella made all morning on Arthur Avenue.', '')
+    A('Madonia Brothers Bakery', 40.8553, -73.8875, 'Arthur Avenue bread and cannoli since 1918.', '', 'sweet'),
+    A('Casa Della Mozzarella', 40.8548, -73.8878, 'Fresh mozzarella made all morning on Arthur Avenue.', '', 'food'),
+    // food, sweets and shops: only shown when a walk passes right by them
+    A("Schott NYC", 40.72318, -73.99383, "The New York leather jacket maker behind the original Perfecto motorcycle jacket.", "Schott_NYC", 'shop', ""),
+    A("Lady M (Bryant Park)", 40.75278, -73.98362, "Mille crêpe cakes: twenty paper-thin crêpes stacked with cream.", "", 'sweet', ""),
+    A("Lady M (Upper East Side)", 40.77556, -73.96221, "The original mille crêpe cake boutique.", "", 'sweet', ""),
+    A("Carlo's Bakery", 40.75708, -73.99021, "The Cake Boss bakery: lobster tails and rainbow cakes.", "Carlo's_Bake_Shop", 'sweet', ""),
+    A("Dominique Ansel Bakery", 40.72517, -74.00295, "Where the Cronut was invented. Go early.", "Dominique_Ansel", 'sweet', ""),
+    A("Veniero's", 40.72947, -73.98448, "Italian pastry shop since 1894: cannoli and cheesecake.", "Veniero's", 'sweet', ""),
+    A("Junior's (Times Square)", 40.75822, -73.98663, "The famous New York cheesecake.", "Junior's", 'sweet', ""),
+    A("Breads Bakery", 40.73681, -73.99168, "Chocolate babka that New Yorkers swear by.", "", 'sweet', ""),
+    A("Doughnut Plant", 40.71634, -73.98854, "Square jelly doughnuts and crème brûlée doughnuts since 1994.", "Doughnut_Plant", 'sweet', ""),
+    A("Sugar Hill Creamery", 40.80407, -73.94786, "Harlem ice cream with flavors named after the neighborhood.", "", 'sweet', ""),
+    A("Mamoun's Falafel", 40.73024, -74.00043, "Falafel on MacDougal St since 1971, open very late.", "Mamoun's", 'food', "All vegetarian falafel and hummus."),
+    A("Joe's Pizza (Carmine St)", 40.73057, -74.00209, "The original Joe’s, since 1975.", "Joe's_Pizza", 'food', "Cheese slice."),
+    A("Murray's Cheese", 40.731, -74.00303, "New York’s oldest cheese shop, since 1940. Free tastes.", "Murray's_Cheese", 'food', ""),
+    A("Xi’an Famous Foods (Chinatown)", 40.71513, -73.99732, "Hand-ripped noodles that started in a Flushing basement.", "Xi'an_Famous_Foods", 'food', "Spicy cold-skin noodles are vegetarian."),
+    A("Di Palo's Fine Foods", 40.7192, -73.99655, "An Italian deli run by the same family since 1925.", "", 'food', ""),
+    A("Kossar's Bagels", 40.71641, -73.98879, "Bialys and bagels since 1936.", "Kossar's_Bagels_%26_Bialys", 'food', "Bagels and bialys with cream cheese."),
+    A("Eataly Flatiron", 40.74221, -73.98958, "An Italian food hall across from the Flatiron Building.", "Eataly", 'food', "Plenty of pasta and pizza."),
+    A("Los Tacos No. 1 (Times Square)", 40.75742, -73.98781, "Tacos New Yorkers queue for.", "", 'food', "The nopal (cactus) taco."),
+    A("Nintendo New York", 40.75798, -73.97941, "Nintendo’s flagship store at Rockefeller Center.", "Nintendo_New_York", 'shop', ""),
+    A("Tiffany & Co. Landmark", 40.76275, -73.97384, "The Breakfast at Tiffany’s store, with its holiday windows.", "Tiffany_%26_Co._Flagship", 'shop', ""),
+    A("Bergdorf Goodman windows", 40.76346, -73.97393, "The most elaborate holiday windows on Fifth Avenue.", "Bergdorf_Goodman", 'shop', ""),
+    A("Books Kinokuniya", 40.75406, -73.98491, "A Japanese bookstore and stationery shop facing Bryant Park.", "", 'shop', ""),
+    A("Midtown Comics", 40.75485, -73.9884, "A huge comic store above Times Square.", "Midtown_Comics", 'shop', ""),
+    A("MoMA Design Store", 40.72292, -73.99798, "Clever design gifts from the Museum of Modern Art.", "", 'shop', ""),
+    A("Kith", 40.72605, -73.99436, "The New York sneaker and streetwear shop with a cereal bar inside.", "Kith_(brand)", 'shop', ""),
+    A("Pearl River Mart", 40.72047, -74.00079, "A Chinese department store that has been a downtown classic since 1971.", "Pearl_River_Mart", 'shop', ""),
+    A("Books of Wonder", 40.73869, -73.99438, "The children’s bookstore that inspired You’ve Got Mail.", "Books_of_Wonder", 'shop', ""),
+    A("Grand Central Market", 40.7523, -73.97596, "A small food market inside Grand Central.", "", 'food', ""),
+    A("Bleecker Street Pizza", 40.73212, -74.00356, "The Nonna Maria slice, a Village late-night favorite.", "", 'food', "Cheese and Nonna Maria slices are vegetarian."),
+    A("The Halal Guys (original cart)", 40.76145, -73.97935, "The famous cart on 53rd and 6th with the white sauce.", "The_Halal_Guys", 'food', "Falafel platter."),
+    A("LEGO Store Fifth Avenue", 40.75866, -73.97764, "Rockefeller Center’s LEGO store with a brick-built city.", "", 'shop', ""),
+    A("Black Tap", 40.72387, -74.00422, "The over-the-top CrazyShake milkshakes, piled with cake and candy.", "", 'sweet', "Get the CrazyShakes; skip the beef burgers.")
   ];
   /* Older saved plans get the newer seed stops without losing anything the travellers added. */
   function migrate(st, uid) {

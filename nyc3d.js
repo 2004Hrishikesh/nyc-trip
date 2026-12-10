@@ -252,6 +252,7 @@ window.NYC3D = (() => {
 @keyframes thop{from{transform:translateY(0)}to{transform:translateY(-3px)}}
 @keyframes tpulse{0%{transform:scale(.6);opacity:1}100%{transform:scale(1.15);opacity:0}}
 .spotpop{z-index:6}
+.spotpop .sveg{color:#8fe3a9 !important;margin-top:6px !important}
 .spotpop .maplibregl-popup-content{background:#0e1424;color:#fff;padding:0;overflow:hidden;width:250px;max-width:none;border:2px solid #f7c948;border-radius:12px;box-shadow:0 10px 30px #000a}
 .spotpop.maplibregl-popup-anchor-bottom .maplibregl-popup-tip{border-top-color:#f7c948}
 .spotpop.maplibregl-popup-anchor-top .maplibregl-popup-tip{border-bottom-color:#f7c948}
@@ -302,7 +303,7 @@ window.NYC3D = (() => {
     const at = t => { let i = 1; while (i < W.length - 1 && W[i] < t) i++; const s = (t - W[i - 1]) / ((W[i] - W[i - 1]) || 1); return { i, p: [P[i - 1][0] + (P[i][0] - P[i - 1][0]) * s, P[i - 1][1] + (P[i][1] - P[i - 1][1]) * s], si: S[i] } };
     const showSpot = s => {
       spotPop = new maplibregl.Popup({ className: 'spotpop', closeButton: false, closeOnClick: false, offset: 16, maxWidth: 'none' }).setLngLat([s.lng, s.lat])
-        .setHTML(`<div class="sth"></div><div class="in"><small>Only in New York · on your walk</small><b>${e2(s.name)}</b><p>${e2(s.why)}</p></div>`).addTo(map);
+        .setHTML(`<div class="sth"></div><div class="in"><small>${({ food: '🍴 Food', sweet: '🧁 Sweets', shop: '🛍️ Shop' })[s.kind] || 'Only in New York'} · on your walk</small><b>${e2(s.name)}</b><p>${e2(s.why)}</p>${s.veg ? `<p class="sveg">🌱 ${e2(s.veg)}</p>` : ''}</div>`).addTo(map);
       const pop = spotPop;
       if (s.wiki) wiki(s.wiki).then(x => { const d = pop.getElement() && pop.getElement().querySelector('.sth'); if (x && x.thumb && d) { d.style.backgroundImage = `url("${x.thumb}")`; d.classList.add('on') } });
     };
@@ -320,7 +321,7 @@ window.NYC3D = (() => {
         if (spotPop) { spotPop.remove(); spotPop = null; el.classList.remove('pause'); curSeg = -1 }
         el0 += dt * PACE; const f = Math.min(1, el0 / dur), e = f < .5 ? 2 * f * f : 1 - (-2 * f + 2) ** 2 / 2;
         let t = e * w;
-        if (k < stops.length && t >= stops[k].t) { t = stops[k].t; const s = stops[k++].s; showSpot(s); el.classList.add('pause'); lab.textContent = '✨ ' + s.name; hold = now + 4500 / PACE }
+        if (k < stops.length && t >= stops[k].t) { t = stops[k].t; const s = stops[k++].s; showSpot(s); el.classList.add('pause'); lab.textContent = (({ food: '🍴 ', sweet: '🧁 ', shop: '🛍️ ' })[s.kind] || '✨ ') + s.name; hold = now + (s.kind && s.kind !== 'nyc' ? 3200 : 4500) / PACE }
         const { i, p, si } = at(t);
         if (!el.classList.contains('pause')) setSeg(si);
         trioMk.setLngLat(p); arrowMk.setLngLat(p);
@@ -347,7 +348,7 @@ window.NYC3D = (() => {
     return spots.filter(s => {
       if ((avoid || []).some(x => hv(x, s) < .09)) return false;
       const p = [s.lng, s.lat];
-      return walks.some(c => { for (let i = 1; i < c.length; i++)if (dseg(p, c[i - 1], c[i]) < .14) return true; return false });
+      return walks.some(c => { const lim = s.kind && s.kind !== 'nyc' ? .1 : .14; for (let i = 1; i < c.length; i++)if (dseg(p, c[i - 1], c[i]) < lim) return true; return false });
     });
   }
   const ROUTE_CSS0 = `.lsteps{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px}.lr,.lw{display:inline-flex;align-items:center;gap:6px}.lb{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 4px;border-radius:11px;font:800 13px/1 Helvetica,Arial,sans-serif;font-style:normal}.la{opacity:.5}`;
