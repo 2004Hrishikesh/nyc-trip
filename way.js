@@ -32,7 +32,12 @@ const WAY_CSS = `.way{width:26px;height:26px;border-radius:50%;background:var(--
 .ways .whid{padding:0 10px 8px;font-size:12.5px;color:#999}.ways .whid button{all:unset;cursor:pointer;color:#f7c948;font-weight:700;text-decoration:underline}
 .ways .none{padding:2px 12px 8px;font-size:13px;color:#999}
 .maplibregl-popup-content .wveg{display:block;margin-top:6px;color:#1f6b3a;font-size:14px}
-.onway a{color:inherit;font-weight:700;text-underline-offset:3px}`;
+.onway a{color:inherit;font-weight:700;text-underline-offset:3px}
+.late{margin:6px 0 10px 38px;padding:8px 12px 10px;border:1px solid #2b2650;border-radius:10px;background:#120f24;color:#e9e6ff}
+.late h4{margin:0 0 4px;font-size:14px;font-weight:800;color:#c4b5fd}
+.late ul{list-style:none;margin:0;padding:0}
+.late li{padding:5px 0;border-top:1px solid #221d40;font-size:13.5px;line-height:1.4;color:#cfcae8}.late li:first-child{border-top:0}
+.late li b{color:#fff}`;
 const WAYK = { nyc: ['✨', 'Only in New York', '#e0a000', '#fff6d6'], food: ['🍴', 'Food on your walk', '#e8590c', '#ffe8d9'], sweet: ['🧁', 'Sweets on your walk', '#d6336c', '#ffe3ee'], shop: ['🛍️', 'Shop on your walk', '#1c7ed6', '#dcecff'], film: ['🎬', 'Film & TV on your walk', '#7048e8', '#ece5ff'] };
 const wayK = w => WAYK[w.kind] || WAYK.nyc;
 const wayEsc = t => String(t ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -68,4 +73,10 @@ function legMini(l) {
 function wayList(l, avoid) {
   const w = NYC3D.onTheWay(l, wayAll(), avoid);
   return w.length ? `<p class="onway"><b>On the way, walking:</b> ${w.map(x => `<span class="wk">${x.kind && x.kind !== 'nyc' ? wayK(x)[0] + ' ' : ''}<a href="https://www.google.com/maps/search/?api=1&query=${wayQ(x)}" target="_blank" rel="noopener" title="${wayEsc(x.why)}">${wayEsc(x.name)}</a></span>`).join(', ')}</p>` : '';
+}
+
+// optional ideas for after the planned day ends at about 9 PM (the city runs until 1 AM)
+function lateBox(d) {
+  const L = (TRIP.days[d] && TRIP.days[d].late) || [];
+  return L.length ? `<div class="late"><h4>🌙 After 9 PM, if you’re up for more</h4><ul>${L.map(([n, t]) => `<li><b>${wayEsc(n)}</b> ${wayEsc(t)}</li>`).join('')}</ul></div>` : '';
 }

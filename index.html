@@ -430,10 +430,10 @@ footer p{color:#bdbdbd;font-size:14px}
 <div class="toast" id="toast" role="status"><span id="tmsg"></span><button id="tundo">Undo</button></div>
 
 <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
-<script src="trip-data.js?v=11"></script>
-<script src="way.js?v=11"></script>
-<script src="routes.js?v=11"></script>
-<script src="nyc3d.js?v=11"></script>
+<script src="trip-data.js?v=12"></script>
+<script src="way.js?v=12"></script>
+<script src="routes.js?v=12"></script>
+<script src="nyc3d.js?v=12"></script>
 <script>if(window.NYC3D){const st=document.createElement('style');st.textContent=NYC3D.PIN_CSS+NYC3D.ROUTE_CSS+WAY_CSS;document.head.appendChild(st)}</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Sortable/1.15.2/Sortable.min.js"></script>
 <script>
@@ -458,7 +458,7 @@ const dayB=(i,cls='')=>bullet(i+1,dc(i),dt(i),cls);
 const HOME={name:'near 125 St station',lat:40.8155,lng:-73.9584};
 function sample(){
   const stops=TRIP.seedStops(uid);
-  return {v:1,planVer:6,start:TRIP.START,days:7,beg:TRIP.BEGIN,mapStyle:'night',people:['You','Friend 2','Friend 3'],filter:'all',stops,
+  return {v:1,planVer:7,start:TRIP.START,days:9,beg:TRIP.BEGIN,mapStyle:'night',people:['You','Friend 2','Friend 3'],filter:'all',stops,
     cands:[{id:uid(),url:'',cap:'Best pastry and coffee near Columbia, students studying for hours',name:'Hungarian Pastry Shop',addr:'1030 Amsterdam Avenue, Morningside Heights, Manhattan',lat:40.8037,lng:-73.9637,status:'pending'}],
     exp:[{id:uid(),d:'Hotel deposit',a:1260,c:'Stay',p:0,s:[0,1,2],sm:1},{id:uid(),d:'Yellow cab from JFK',a:88,c:'Transit',p:1,s:[0,1,2],sm:1},{id:uid(),d:'Momos in Jackson Heights',a:31.5,c:'Food',p:2,s:[0,1,2],sm:1},{id:uid(),d:'Top of the Rock tickets',a:90,c:'Tickets',p:0,s:[0,1],sm:1}],
     spins:[],home:{...HOME},useHome:true};
@@ -588,7 +588,7 @@ function renderSide(){
       <select data-act="mv" data-id="${s.id}" aria-label="Day for ${esc(s.name)}">${Array.from({length:S.days},(_,j)=>`<option value="${j}"${j===d?' selected':''}>Day ${j+1}</option>`).join('')}</select>
       <button class="ib" data-act="del" data-id="${s.id}" aria-label="Remove ${esc(s.name)}">×</button></span>${legMini(p.home?p.legs[i]:p.legs[i-1])}</li>`).join('')}</ol>${p.st.length?'':'<p class="empty">Nothing planned yet. Drag a stop here, add a place above or spin the roulette.</p>'}`;
     if(p.home&&p.st.length)h+=`<div class="hwback"><small style="color:#999;font-size:12px;font-weight:700">Back home</small>${legMini(p.legs[p.legs.length-1])}</div>`;
-    if(p.st.length)h+=waysBox(d,p);
+    if(p.st.length)h+=waysBox(d,p)+lateBox(d);
     h+='</div>';
   }
   $('#daylist').innerHTML=h;

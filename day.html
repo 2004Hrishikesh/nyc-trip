@@ -143,10 +143,10 @@ dialog dd{margin:0}
 <dialog id="sheet" aria-labelledby="shn"></dialog>
 
 <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
-<script src="trip-data.js?v=11"></script>
-<script src="way.js?v=11"></script>
-<script src="routes.js?v=11"></script>
-<script src="nyc3d.js?v=11"></script>
+<script src="trip-data.js?v=12"></script>
+<script src="way.js?v=12"></script>
+<script src="routes.js?v=12"></script>
+<script src="nyc3d.js?v=12"></script>
 <script>
 {
 const KEY='nyc3-trip-v1';
@@ -163,8 +163,8 @@ if(window.NYC3D){const st=document.createElement('style');st.textContent=NYC3D.P
 
 // state: the planner's saved trip, or the built-in week
 let S=null;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
-if(!S||!Array.isArray(S.stops)||(S.planVer||0)<2){let n=0;S={start:TRIP.START,days:7,beg:TRIP.BEGIN,stops:TRIP.seedStops(()=>'s'+(n++)),home:{name:'near 125 St station',lat:40.8155,lng:-73.9584},useHome:true}}
-if((S.planVer||0)<6){TRIP.migrate(S,()=>'m'+Math.random().toString(36).slice(2,9));try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+if(!S||!Array.isArray(S.stops)||(S.planVer||0)<2){let n=0;S={planVer:7,start:TRIP.START,days:9,beg:TRIP.BEGIN,stops:TRIP.seedStops(()=>'s'+(n++)),home:{name:'near 125 St station',lat:40.8155,lng:-73.9584},useHome:true}}
+if((S.planVer||0)<7){TRIP.migrate(S,()=>'m'+Math.random().toString(36).slice(2,9));try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 const qd=+(new URLSearchParams(location.search).get('d'))||1;
 const D=Math.max(0,Math.min(S.days-1,qd-1));
 const meta=TRIP.days[D]||{title:`Day ${D+1}`,blurb:''};
@@ -207,7 +207,7 @@ ST.forEach((s,i)=>{
     <div class="acts"><button class="pill solid" data-open="${s.id}">All about it</button><button class="pill" data-fly="${i}">Show on the map</button><a class="pill" href="${L.dir(f,l&&l.mode)}" target="_blank" rel="noopener">Directions</a><a class="pill" href="${L.photos}" target="_blank" rel="noopener">More photos</a></div></div></article></div>`;
 });
 if(H)h+=`<div class="step"><div class="tm">${clock(P.end)}<small>home</small></div><div style="padding-top:4px;margin-left:26px"><b>Back home.</b> ${mi(P.walk)} miles on foot today.</div></div>`;
-$('#steps').innerHTML=h||'<p>No stops on this day yet. Add some in the planner.</p>';
+$('#steps').innerHTML=(h||'<p>No stops on this day yet. Add some in the planner.</p>')+(ST.length?lateBox(D).replace('class="late"','class="late" style="margin:8px 0 0;font-size:16px;max-width:680px"'):'');
 const fillPhotos=()=>document.querySelectorAll('[data-ph]').forEach(el=>{const s=ST.find(x=>x.id===el.dataset.ph);if(s)photo(s,w=>{if(w&&w.thumb){el.style.backgroundImage=bg(w.thumb);const fb=el.querySelector('.fb');if(fb)fb.remove()}})});
 fillPhotos();
 
