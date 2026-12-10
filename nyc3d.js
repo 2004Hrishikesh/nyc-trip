@@ -147,7 +147,7 @@ window.NYC3D = (() => {
   const toSegs = it => it.legs.map(l => {
     const g = l.legGeometry || {}, c = g.points ? decode(g.points, g.precision) : [[l.from.lon, l.from.lat], [l.to.lon, l.to.lat]];
     const m = MODE[l.mode] || 'subway';
-    return { m, c: c.length > 1 ? c : [[l.from.lon, l.from.lat], [l.to.lon, l.to.lat]], km: cLen(c), t: l.duration / 60, line: l.routeShortName || '', col: l.routeColor ? '#' + l.routeColor : '#7c858c', tc: l.routeTextColor ? '#' + l.routeTextColor : '#fff', from: l.from.name, to: l.to.name, stops: (l.intermediateStops || []).length + 1 };
+    return { m, c: c.length > 1 ? c : [[l.from.lon, l.from.lat], [l.to.lon, l.to.lat]], km: cLen(c), t: l.duration / 60, line: l.routeShortName || '', ag: l.agencyName || '', col: l.routeColor ? '#' + l.routeColor : '#7c858c', tc: l.routeTextColor ? '#' + l.routeTextColor : '#fff', from: l.from.name, to: l.to.name, stops: (l.intermediateStops || []).length + 1 };
   }).filter(x => x.m !== 'walk' || x.km > .02);
   const pack = (segs, t) => ({ mode: 'subway', t, km: segs.reduce((s, x) => s + x.km, 0), walkKm: segs.filter(x => x.m === 'walk').reduce((s, x) => s + x.km, 0), segs });
   async function transitRoute(a, b, when) {
@@ -155,7 +155,7 @@ window.NYC3D = (() => {
     const plan = async (from, to) => {
       const r = await fetch(`https://api.transitous.org/api/v1/plan?fromPlace=${encodeURIComponent(from)}&toPlace=${encodeURIComponent(to)}${when ? '&time=' + encodeURIComponent(when) : ''}&transitModes=SUBWAY&maxPreTransitTime=2400&maxPostTransitTime=2400`);
       if (!r.ok) throw new Error('transit ' + r.status);
-      const its = ((await r.json()).itineraries || []).filter(it => it.legs.some(l => l.mode !== 'WALK') && it.legs.every(l => l.mode === 'WALK' || l.mode === 'SUBWAY'));
+      const its = ((await r.json()).itineraries || []).filter(it => it.legs.some(l => l.mode !== 'WALK') && it.legs.every(l => l.mode === 'WALK' || (l.mode === 'SUBWAY' && !NOTMTA(l.agencyName, l.routeShortName))));
       const score = it => it.duration / 60 + 5 * it.legs.filter(l => l.mode !== 'WALK').length;
       return its.length ? its.reduce((x, y) => score(y) < score(x) ? y : x) : null;
     };
@@ -183,8 +183,10 @@ window.NYC3D = (() => {
     return best;
   }
   const WALK_KM = 1.8;
+  // PATH trains to New Jersey count as SUBWAY in the feed; we only ride the MTA subway
+  function NOTMTA(ag, line) { return /PATH|Port Authority/i.test(ag || '') || ['YEL', 'RED', 'BLU', 'GRN'].includes(line) }
   const longEnds = r => r.mode === 'subway' && [r.segs[0], r.segs[r.segs.length - 1]].some(g => g.m === 'walk' && g.km > 1);
-  const valid = r => r && r.segs && r.segs.every(g => g.m === 'walk' || g.m === 'subway') && !(r.mode === 'walk' && r.km > 6) && (r.v >= 5 || !longEnds(r));
+  const valid = r => r && r.segs && r.segs.every(g => g.m === 'walk' || (g.m === 'subway' && !NOTMTA(g.ag, g.line))) && !(r.mode === 'walk' && r.km > 6) && (r.v >= 5 || !longEnds(r));
   function cached(a, b) { const r = a && b ? RC[rk(a, b)] : null; return valid(r) ? r : null }
   /* one leg between two points: the real route when we have it, otherwise an estimate (and the real one is fetched in the background) */
   function leg(a, b) {

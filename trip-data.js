@@ -19,7 +19,7 @@ window.TRIP = (() => {
       ] },
     { title: 'Harbor, the Bridge, DUMBO and Mulberry St', blurb: 'A free ferry past the Statue, the Charging Bull, a walk over the Brooklyn Bridge to DUMBO, the best hot chocolate in Brooklyn, the skyline lighting up from Pier 1, then the Union Square holiday market and pizza on Mulberry Street.',
       stops: [
-        S('Staten Island Ferry', 40.7014, -74.0131, 70, 'Free ride', 'Staten_Island_Ferry', 'The free orange ferry across the harbor and back, past the Statue of Liberty.', 'A free boat with the best view of the Statue and the skyline.', 'Free and runs around the clock. Get off at St. George and walk straight back on.', 'Right-hand rail going out: Statue of Liberty with the harbor behind.', 0, 1),
+        S('Staten Island Ferry', 40.7014, -74.0131, 95, 'Free ride', 'Staten_Island_Ferry', 'The free orange ferry to Staten Island and back, past the Statue of Liberty, with 20 minutes on Staten Island at St. George.', 'A free boat with the best view of the Statue and the skyline.', 'Free and runs around the clock. At St. George, walk 5 minutes to Postcards, Staten Island’s 9/11 memorial on the water facing Lower Manhattan, then catch the next boat back.', 'Right-hand rail going out: Statue of Liberty with the harbor behind.', 0, 1),
         S('Charging Bull and Fearless Girl', 40.7056, -74.0134, 20, 'Icon', 'Charging_Bull', 'The 3.5-tonne bronze bull at Bowling Green, two blocks from Wall Street, with Fearless Girl now staring down the Stock Exchange around the corner.', 'Arturo Di Modica dropped the bull here overnight in 1989 as a Christmas gift to the city, without permission. It never left.', 'Go straight off the ferry, before 10 AM, or the queue to touch it runs down Broadway. Fearless Girl is a 3-minute walk, outside the NYSE on Broad St.', 'Skip the front-on photo everyone takes: shoot the bull from low down at its side with Broadway behind it.'),
         S('9/11 Memorial', 40.7115, -74.0134, 50, 'Memorial', 'National_September_11_Memorial_%26_Museum', 'Two reflecting pools in the footprints of the Twin Towers, edged with the names of the victims.', 'The quietest place in Lower Manhattan.', 'The pools are free. The museum needs a timed ticket.', ''),
         S('The Oculus', 40.7114, -74.0110, 20, 'Architecture', 'World_Trade_Center_station_(PATH)', 'Calatrava’s white ribbed hall, a station and mall underneath.', 'It looks like a bird about to take off.', 'Free to walk through.', 'From the east end of the hall, pointing straight up along the ribs.'),
@@ -75,13 +75,15 @@ window.TRIP = (() => {
         S('Broadway show', 40.7580, -73.9870, 165, 'Show', 'Broadway_theatre', 'A show in one of the 41 Broadway theatres around Times Square.', 'Nowhere else has this many big musicals within a few blocks.', 'Same-day discounts at the TKTS booth under the red steps, or on TodayTix.', '', H(19)),
         S("Joe's Pizza, Broadway", 40.7546, -73.9871, 20, 'Snack', "Joe's_Pizza", 'The classic New York slice: thin, foldable, a little greasy.', 'The slice your friends will argue about.', 'Open late. Fold it in half to eat it.', '')
       ] },
-    { title: 'Lower East Side to Village jazz', blurb: 'Lox from a 1914 shop, an immigrant tenement, knishes from a 1910 basement oven, SoHo’s cast iron, a beer at the oldest Irish bar in town, pierogi, then jazz at the Village Vanguard.',
+    { title: 'SoHo, then Queens on the 7 train, and jazz', blurb: 'Lox from a 1914 shop and SoHo’s cast iron, then out to Queens on the 7 train: Flushing’s Chinatown, the Unisphere, an Indian lunch in Jackson Heights and the skyline from Gantry Plaza at sunset. Back for a beer at the oldest Irish bar in town, pierogi, then jazz at the Village Vanguard.',
       stops: [
         S('Russ & Daughters', 40.7225, -73.9884, 30, 'Food', 'Russ_%26_Daughters', 'The “appetizing” shop since 1914: bagels, lox, herring, babka.', 'A shop type that barely exists anywhere else.', 'Take a number at the door.', '', H(9, 30)),
-        S('Tenement Museum', 40.7188, -73.9900, 90, 'Museum', 'Tenement_Museum', 'Restored apartments of real immigrant families who lived in one building from the 1860s on.', 'You stand in the actual rooms these families lived in.', 'Guided tours only; book ahead.', '', H(10, 30)),
-        S('Yonah Schimmel Knish Bakery', 40.7223, -73.9905, 45, 'Food', 'Yonah_Schimmel_Knish_Bakery', 'Knishes baked in the same basement oven since 1910: potato, kasha, sweet potato, spinach.', 'A one-room shop that has barely changed in over a century.', 'Order two or three to share and a cup of their borscht if it is the vegetarian one.', 'The old painted sign over the window on Houston St.', 0, 1),
-        S('SoHo cast-iron district', 40.7240, -74.0020, 70, 'Walk', 'SoHo_Cast_Iron_Historic_District', 'Cast-iron buildings and cobbles on Greene and Mercer Streets.', 'The largest collection of cast-iron buildings in the world.', '', ''),
-        S("McSorley's Old Ale House", 40.7287, -73.9897, 40, 'Night', "McSorley's_Old_Ale_House", 'Sawdust on the floor and two choices: light or dark.', 'Open since the 1850s; Lincoln is said to have drunk here.', 'Cash only.', '', H(17)),
+        S('SoHo cast-iron district', 40.7240, -74.0020, 60, 'Walk', 'SoHo_Cast_Iron_Historic_District', 'Cast-iron buildings and cobbles on Greene and Mercer Streets.', 'The largest collection of cast-iron buildings in the world.', '', ''),
+        S('Flushing food crawl, Main St', 40.7594, -73.8302, 50, 'Food', 'Flushing,_Queens', 'New York’s biggest Chinatown, at the end of the 7 train: soup dumplings, hand-pulled noodles, bubble tea and street snacks around Main St.', 'Busier than Manhattan’s Chinatown and full of food you won’t find in the rest of the city.', 'Very crowded and lively by day. Nan Xiang Xiao Long Bao on Prince St is the famous soup-dumpling spot.', 'Main St and Roosevelt Ave, under the signs, looking up from the subway exit.', H(12, 15), 1),
+        S('Unisphere', 40.7464, -73.8451, 20, 'Icon', 'Unisphere', 'The giant steel globe from the 1964 World’s Fair in Flushing Meadows Corona Park.', 'The Men in Black globe, twelve stories tall.', 'One stop back on the 7 to Mets–Willets Point, then a short walk through the park.', 'From the front path with the whole globe and the fountain pool in frame.', 0, 1),
+        S('Jackson Diner, Jackson Heights', 40.7479, -73.8918, 60, 'Lunch', 'Jackson_Heights,_Queens', 'A famous Indian restaurant on 74th St in Little India, with a big lunch buffet.', 'Jackson Heights may be the most varied neighborhood on earth: Indian, Nepali, Tibetan and Colombian food on one block.', 'Walk 74th St after: sari shops, Patel Brothers and Tibetan momos hidden behind a phone shop.', '', H(14, 20)),
+        S('Gantry Plaza State Park at sunset', 40.7464, -73.9580, 35, 'View', 'Gantry_Plaza_State_Park', 'Old railroad gantries on the East River with the Pepsi-Cola sign and Midtown straight across the water.', 'The best view of the UN, the Chrysler and the Empire State Building in one line.', 'Sunset is about 4:35 PM. Busy riverside park, one stop from Grand Central.', 'From the pier with the gantries in front and Midtown lighting up behind.', H(16, 5), 1),
+        S("McSorley's Old Ale House", 40.7287, -73.9897, 40, 'Night', "McSorley's_Old_Ale_House", 'Sawdust on the floor and two choices: light or dark.', 'Open since the 1850s; Lincoln is said to have drunk here.', 'Cash only.', ''),
         S('Veselka', 40.7290, -73.9870, 60, 'Dinner', 'Veselka', 'A Ukrainian diner in the East Village since 1954: pierogi and borscht.', 'An East Village fixture for seventy years.', '', '', H(18, 15)),
         S('Village Vanguard', 40.7360, -74.0016, 100, 'Night', 'Village_Vanguard', 'A tiny red basement jazz club open since 1935.', 'Coltrane, Monk and Bill Evans recorded live albums in this room.', 'Book the 8 PM set online.', '', H(20))
       ] }
@@ -109,6 +111,8 @@ window.TRIP = (() => {
     "Joe's Pizza, Broadway": 'A plain cheese slice.',
     'Russ & Daughters': 'A bagel with scallion cream cheese, or the egg salad.',
     'Yonah Schimmel Knish Bakery': 'Every knish here is vegetarian.',
+    'Flushing food crawl, Main St': 'Scallion pancakes, vegetable buns and dumplings, egg tarts and bubble tea. He eats properly at Jackson Heights next.',
+    'Jackson Diner, Jackson Heights': 'The best vegetarian meal of the week: half the buffet is vegetarian, plus samosas and dosas.',
     "Veselka": 'Potato-and-cheese pierogi and the vegetarian borscht.'
   };
   days.forEach(d => d.stops.forEach(s => { if (VEG[s.name]) s.veg = VEG[s.name] }));
@@ -171,7 +175,13 @@ window.TRIP = (() => {
     A('FAO Schwarz', 40.7590, -73.9786, 'The toy store with the giant floor piano from Big.', 'FAO_Schwarz'),
     A('Madonia Brothers Bakery', 40.8553, -73.8875, 'Arthur Avenue bread and cannoli since 1918.', '', 'sweet'),
     A('Casa Della Mozzarella', 40.8548, -73.8878, 'Fresh mozzarella made all morning on Arthur Avenue.', '', 'food'),
+    A('Pepsi-Cola sign', 40.7475, -73.9577, 'The giant red 1930s sign on the Queens waterfront.', 'Pepsi-Cola_sign'),
+    A('Postcards', 40.6468, -74.0765, 'Staten Island’s 9/11 memorial: two white wings facing the harbor where the towers stood.', 'Postcards_(memorial)'),
     // food, sweets and shops: only shown when a walk passes right by them
+    A('Lhasa Fast Food', 40.7476, -73.8917, 'Tibetan momos in a back room hidden behind a phone shop.', '', 'food', 'Ask for the vegetable momos.'),
+    A('Patel Brothers', 40.7481, -73.8914, 'The famous Indian grocery: spices, snacks and sweets.', '', 'shop'),
+    A('Raja Sweets', 40.7490, -73.8929, 'Indian sweets and chaat: jalebi, gulab jamun, barfi.', '', 'sweet', 'All vegetarian.'),
+    A('Nan Xiang Xiao Long Bao', 40.7595, -73.8324, 'Michelin-listed soup dumplings on Prince St.', '', 'food', 'Ask for the vegetable dumplings.'),
     A("Schott NYC", 40.72318, -73.99383, "The New York leather jacket maker behind the original Perfecto motorcycle jacket.", "Schott_NYC", 'shop', ""),
     A("Lady M (Bryant Park)", 40.75278, -73.98362, "Mille crêpe cakes: twenty paper-thin crêpes stacked with cream.", "", 'sweet', ""),
     A("Lady M (Upper East Side)", 40.77556, -73.96221, "The original mille crêpe cake boutique.", "", 'sweet', ""),
@@ -230,6 +240,19 @@ window.TRIP = (() => {
         st.stops.splice(at, 0, ...add.map(x => ({ id: uid(), day, src: '', ...x })));
       }
       st.planVer = 5;
+    }
+    if (st.planVer === 5) {
+      // all five boroughs: Queens on Day 7 in place of the Tenement Museum and Yonah Schimmel; get off the ferry at St. George
+      const seed = {}; days.forEach(d => d.stops.forEach(s => { seed[s.name] = s }));
+      st.stops = st.stops.map(x => x.name === 'Staten Island Ferry' ? { ...x, mins: seed[x.name].mins, desc: seed[x.name].desc, tip: seed[x.name].tip } : x.name === "McSorley's Old Ale House" ? { ...x, at: 0 } : x.name === 'SoHo cast-iron district' ? { ...x, mins: seed[x.name].mins } : x);
+      const r = st.stops.find(x => x.name === 'SoHo cast-iron district') || st.stops.find(x => x.name === 'Russ & Daughters');
+      if (r) {
+        const day = r.day;
+        st.stops = st.stops.filter(x => !(x.day === day && ['Tenement Museum', 'Yonah Schimmel Knish Bakery'].includes(x.name)));
+        const add = days[6].stops.filter(x => ['Flushing food crawl, Main St', 'Unisphere', 'Jackson Diner, Jackson Heights', 'Gantry Plaza State Park at sunset'].includes(x.name) && !st.stops.some(y => y.name === x.name));
+        st.stops.splice(st.stops.indexOf(r) + 1, 0, ...add.map(x => ({ id: uid(), day, src: '', ...x })));
+      }
+      st.planVer = 6;
     }
     return st;
   }

@@ -140,10 +140,10 @@ dialog dd{margin:0}
 <dialog id="sheet" aria-labelledby="shn"></dialog>
 
 <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
-<script src="trip-data.js?v=6"></script>
-<script src="way.js?v=6"></script>
-<script src="routes.js?v=6"></script>
-<script src="nyc3d.js?v=6"></script>
+<script src="trip-data.js?v=8"></script>
+<script src="way.js?v=8"></script>
+<script src="routes.js?v=8"></script>
+<script src="nyc3d.js?v=8"></script>
 <script>
 {
 const KEY='nyc3-trip-v1';
@@ -161,7 +161,7 @@ if(window.NYC3D){const st=document.createElement('style');st.textContent=NYC3D.P
 // state: the planner's saved trip, or the built-in week
 let S=null;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
 if(!S||!Array.isArray(S.stops)||(S.planVer||0)<2){let n=0;S={start:TRIP.START,days:7,beg:TRIP.BEGIN,stops:TRIP.seedStops(()=>'s'+(n++)),home:{name:'near 125 St station',lat:40.8155,lng:-73.9584},useHome:true}}
-if((S.planVer||0)<5){TRIP.migrate(S,()=>'m'+Math.random().toString(36).slice(2,9));try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+if((S.planVer||0)<6){TRIP.migrate(S,()=>'m'+Math.random().toString(36).slice(2,9));try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 const qd=+(new URLSearchParams(location.search).get('d'))||1;
 const D=Math.max(0,Math.min(S.days-1,qd-1));
 const meta=TRIP.days[D]||{title:`Day ${D+1}`,blurb:''};
