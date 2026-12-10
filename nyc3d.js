@@ -193,30 +193,101 @@ window.NYC3D = (() => {
     const st = legSteps(l); if (!st) return '';
     return '<span class="lsteps">' + st.map(x => x.m === 'walk' ? `<span class="lw">🚶 ${esc(x.txt)}</span>` : `<span class="lr"><i class="lb" style="background:${x.col};color:${x.tc}">${esc(x.line || (x.m === 'ferry' ? '⛴' : 'M'))}</i>${esc(x.txt)}</span>`).join('<span class="la" aria-hidden="true">›</span>') + '</span>';
   }
-  /* camera follows the route instead of flying over it: frame the leg, run a dot along the real path, then settle on the stop */
-  let tok = 0;
-  function travel(map, l, dest, cb) {
+  /* The three of you, walking the real streets and riding the real train. The camera rides along at street level. */
+  const JACKET = ['#f7c948', '#ee352e', '#2f6fdb'], HAT = ['#ee352e', '#ffffff', '#f7c948'];
+  const person = (i) => `<svg class="pp" style="--d:${-i * .17}s" width="34" height="62" viewBox="0 0 24 44" aria-hidden="true">
+    <g class="lg a"><path d="M12 27 L12 39" stroke="#1d2233" stroke-width="3.6" stroke-linecap="round"/><path d="M12 39 L15 39.5" stroke="#111" stroke-width="3.6" stroke-linecap="round"/></g>
+    <g class="lg b"><path d="M12 27 L12 39" stroke="#2a3047" stroke-width="3.6" stroke-linecap="round"/><path d="M12 39 L15 39.5" stroke="#111" stroke-width="3.6" stroke-linecap="round"/></g>
+    <g class="ar b"><path d="M12 16 L12 25" stroke="${JACKET[i]}" stroke-width="3.4" stroke-linecap="round" filter="brightness(.8)"/></g>
+    <rect x="7" y="14" width="10" height="15" rx="4" fill="${JACKET[i]}" stroke="rgba(0,0,0,.35)" stroke-width=".8"/>
+    <rect x="7.5" y="14.5" width="9" height="2.6" rx="1.2" fill="${HAT[i]}"/>
+    <g class="ar a"><path d="M12 16 L12 25" stroke="${JACKET[i]}" stroke-width="3.4" stroke-linecap="round"/><circle cx="12" cy="25.5" r="1.6" fill="#3a2a1f"/></g>
+    <circle cx="12" cy="9" r="4.6" fill="#c99a74"/>
+    <path d="M7.2 8.4 A4.8 4.8 0 0 1 16.8 8.4 Z" fill="${HAT[i]}"/><circle cx="12" cy="3.3" r="1.5" fill="${HAT[i]}"/>
+  </svg>`;
+  const car = `<svg class="car" width="138" height="51" viewBox="0 0 92 34" aria-hidden="true">
+    <rect x="2" y="3" width="88" height="25" rx="6" fill="#c9ced8" stroke="#5c6475" stroke-width="1.4"/>
+    <rect x="2" y="20" width="88" height="3.4" fill="var(--lc,#7c858c)"/>
+    ${[8, 24, 40, 56, 72].map((x, k) => `<rect x="${x}" y="7" width="12" height="9" rx="1.5" fill="#20283c"/>${k >= 1 && k <= 3 ? `<circle cx="${x + 6}" cy="13" r="2.6" fill="${JACKET[k - 1]}"/>` : ''}`).join('')}
+    <circle cx="16" cy="30" r="3" fill="#2a3047"/><circle cx="28" cy="30" r="3" fill="#2a3047"/><circle cx="64" cy="30" r="3" fill="#2a3047"/><circle cx="76" cy="30" r="3" fill="#2a3047"/>
+  </svg>`;
+  const boat = `<svg class="car" width="138" height="51" viewBox="0 0 92 34" aria-hidden="true"><path d="M4 18 H88 L80 30 H12 Z" fill="#f26722" stroke="#8a3410" stroke-width="1.2"/><rect x="20" y="7" width="52" height="11" rx="2" fill="#f7f3ea" stroke="#8a3410" stroke-width="1"/>${[26, 38, 50, 62].map((x, k) => `<rect x="${x}" y="9.5" width="7" height="5.5" rx="1" fill="#20283c"/>${k < 3 ? `<circle cx="${x + 3.5}" cy="12.5" r="2" fill="${JACKET[k]}"/>` : ''}`).join('')}</svg>`;
+  const TRIO_CSS = `.trio{position:relative;width:140px;height:84px;pointer-events:none;z-index:5}
+.trio .tlab{position:absolute;left:50%;bottom:100%;transform:translateX(-50%);margin-bottom:4px;white-space:nowrap;background:#111a;backdrop-filter:blur(4px);color:#fff;font:700 13px/1 Helvetica,Arial,sans-serif;padding:7px 10px;border-radius:99px;border:1px solid #f7c94877;display:flex;gap:6px;align-items:center}
+.trio .tlab i{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 4px;border-radius:10px;font-style:normal;font-size:12px}
+.trio .ppl,.trio .veh{position:absolute;left:0;right:0;bottom:6px;display:flex;justify-content:center;align-items:flex-end;transition:opacity .25s,transform .25s}
+.trio .ppl{gap:1px}.trio .pp:nth-child(2){margin-bottom:8px}.trio .pp{filter:drop-shadow(0 0 3px #000c)}
+.trio .veh{opacity:0;transform:translateY(6px)}
+.trio.ride .ppl{opacity:0;transform:translateY(6px)}.trio.ride .veh{opacity:1;transform:none}
+.trio .shadow{position:absolute;left:24px;right:24px;bottom:0;height:14px;border-radius:50%;background:radial-gradient(#000a,#0000 70%)}
+.trio .glow{position:absolute;left:-10px;right:-10px;bottom:-14px;height:34px;border-radius:50%;background:radial-gradient(#ffcc3366,#0000 70%)}
+.trio.left .ppl,.trio.left .veh{transform:scaleX(-1)}
+.trio .lg,.trio .ar{transform-box:view-box;transform-origin:12px 27px}.trio .ar{transform-origin:12px 16px}
+.trio.walk .lg.a,.trio.walk .ar.b{animation:tsw .52s ease-in-out infinite alternate;animation-delay:var(--d)}
+.trio.walk .lg.b,.trio.walk .ar.a{animation:tsw .52s ease-in-out infinite alternate-reverse;animation-delay:var(--d)}
+.trio.walk .pp{animation:tbob .26s ease-in-out infinite alternate;animation-delay:var(--d)}
+.trio.ride .car{animation:tsway .35s ease-in-out infinite alternate}
+@keyframes tsw{from{transform:rotate(-24deg)}to{transform:rotate(24deg)}}
+@keyframes tbob{from{transform:translateY(0)}to{transform:translateY(-2px)}}
+@keyframes tsway{from{transform:translateY(0) rotate(-.6deg)}to{transform:translateY(-1.5px) rotate(.6deg)}}
+@media(prefers-reduced-motion:reduce){.trio *{animation:none!important}}`;
+  const brg = (a, b) => { const k = Math.cos(a[1] * Math.PI / 180); return Math.atan2((b[0] - a[0]) * k, b[1] - a[1]) * 180 / Math.PI };
+  const angLerp = (a, b, k) => a + ((((b - a) % 360) + 540) % 360 - 180) * k;
+  let tok = 0, trioMk = null;
+  const dropTrio = () => { if (trioMk) { trioMk.remove(); trioMk = null } };
+  function travel(map, l, dest, cb, opts) {
     const my = ++tok, reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const c = legCoords(l), src = map.getSource('nyc-dot');
-    const finish = () => { if (my !== tok) return; if (src) src.setData(EMPTY); if (reduce) map.jumpTo(dest); else map.easeTo({ ...dest, duration: 1300 }); cb && cb() };
-    if (!l || c.length < 2 || reduce) { finish(); return }
-    const b = c.reduce((b, p) => b.extend(p), new maplibregl.LngLatBounds(c[0], c[0]));
-    map.fitBounds(b, { padding: dest.padding ? { top: (dest.padding.top || 0) + 50, bottom: (dest.padding.bottom || 0) + 50, left: (dest.padding.left || 0) + 50, right: (dest.padding.right || 0) + 50 } : 60, pitch: 45, bearing: dest.bearing || BEARING, maxZoom: 16, duration: 1100 });
-    const cum = [0]; for (let i = 1; i < c.length; i++)cum.push(cum[i - 1] + Math.hypot(c[i][0] - c[i - 1][0], (c[i][1] - c[i - 1][1]) * 1.3));
-    const tot = cum[cum.length - 1] || 1, dur = Math.min(3200, 1300 + tot * 9000);
+    dropTrio(); const src = map.getSource('nyc-dot'); if (src) src.setData(EMPTY);
+    const finish = () => { if (my !== tok) return; if (cb) map.once('moveend', () => { if (my === tok) cb() }); if (reduce) map.jumpTo(dest); else map.easeTo({ ...dest, duration: 1400 }); setTimeout(() => { if (my === tok) dropTrio() }, 1500) };
+    if (!l || reduce) { finish(); return }
+    const segs = l.r ? l.r.segs : [{ m: l.mode === 'walk' ? 'walk' : 'subway', c: [[l.a.lng, l.a.lat], [l.b.lng, l.b.lat]], line: '', col: '#7c858c', tc: '#fff', to: '' }];
+    // one path of vertices; rides are sped up so a long train ride does not drag
+    const P = [], W = [0], S = []; let w = 0;
+    segs.forEach((g, si) => g.c.forEach((p, j) => {
+      if (P.length) { const q = P[P.length - 1], km = hv({ lng: q[0], lat: q[1] }, { lng: p[0], lat: p[1] }); if (km < .002 && !(j === 0)) return; w += km * (g.m === 'walk' ? 1 : .2); W.push(w) }
+      P.push(p); S.push(si);
+    }));
+    if (P.length < 2 || w <= 0) { finish(); return }
+    const dur = Math.max(3500, Math.min(10000, 2200 + w * 4200)), who = (opts && opts.to) || '';
+    const el = document.createElement('div'); el.className = 'trio walk';
+    el.innerHTML = `<div class="glow"></div><div class="shadow"></div><div class="tlab"></div><div class="ppl">${[0, 1, 2].map(person).join('')}</div><div class="veh"></div>`;
+    trioMk = new maplibregl.Marker({ element: el, anchor: 'bottom' }).setLngLat(P[0]).addTo(map);
+    const lab = el.querySelector('.tlab'), veh = el.querySelector('.veh');
+    let curSeg = -1;
+    const setSeg = si => {
+      if (si === curSeg) return; curSeg = si; const g = segs[si], ride = g.m !== 'walk';
+      el.className = 'trio ' + (ride ? 'ride' : 'walk');
+      if (ride) { veh.innerHTML = g.m === 'ferry' ? boat : car; veh.style.setProperty('--lc', g.col || '#7c858c') }
+      const mins = Math.max(1, Math.round(g.t || g.km / 4.8 * 60));
+      lab.innerHTML = ride ? `<i style="background:${g.col};color:${g.tc || '#fff'}">${g.line || (g.m === 'ferry' ? '⛴' : 'M')}</i>${g.m === 'ferry' ? 'Ferry' : g.m === 'bus' ? 'Bus' : 'Train'} to ${String(g.to || who).replace(/</g, '')}${g.stops ? `, ${g.stops} stops` : ''}`
+        : `🚶 Walking ${mins} min${si === segs.length - 1 && who ? ' to ' + who.replace(/</g, '') : ''}`;
+    };
+    const at = t => { let i = 1; while (i < W.length - 1 && W[i] < t) i++; const s = (t - W[i - 1]) / ((W[i] - W[i - 1]) || 1); return { p: [P[i - 1][0] + (P[i][0] - P[i - 1][0]) * s, P[i - 1][1] + (P[i][1] - P[i - 1][1]) * s], si: S[i] } };
+    const head = t => { const a = at(t).p, b = at(Math.min(w, t + Math.max(.04, w * .03))).p; return a[0] === b[0] && a[1] === b[1] ? null : brg(a, b) };
+    setSeg(S[1] ?? 0);
+    // camera sits behind and to the side, so the three of you walk up and to the right across the screen
+    const SIDE = 55, h0 = head(0) ?? map.getBearing() + SIDE;
+    let bear = h0 - SIDE, zoom = segs[0].m === 'walk' ? 17.2 : 15;
+    const pad = dest.padding || 0;
+    map.easeTo({ center: P[0], zoom, bearing: bear, pitch: 62, padding: pad, duration: 1100 });
     map.once('moveend', () => {
       if (my !== tok) return; const t0 = performance.now();
       const tick = now => {
-        if (my !== tok) return; const f = Math.min(1, (now - t0) / dur), e = f < .5 ? 2 * f * f : 1 - (-2 * f + 2) ** 2 / 2, d = e * tot;
-        let i = 1; while (i < cum.length - 1 && cum[i] < d) i++;
-        const s = (d - cum[i - 1]) / ((cum[i] - cum[i - 1]) || 1), p = [c[i - 1][0] + (c[i][0] - c[i - 1][0]) * s, c[i - 1][1] + (c[i][1] - c[i - 1][1]) * s];
-        if (src) src.setData({ type: 'FeatureCollection', features: [{ type: 'Feature', properties: {}, geometry: { type: 'Point', coordinates: p } }] });
-        if (f < 1) requestAnimationFrame(tick); else setTimeout(finish, 250);
+        if (my !== tok) return;
+        const f = Math.min(1, (now - t0) / dur), e = f < .5 ? 2 * f * f : 1 - (-2 * f + 2) ** 2 / 2, t = e * w, { p, si } = at(t);
+        setSeg(si); trioMk.setLngLat(p);
+        const ride = segs[si].m !== 'walk', hd = head(t);
+        if (hd != null) bear = angLerp(bear, hd - SIDE, .035);
+        zoom += ((ride ? 14.8 : 17.2) - zoom) * .04;
+        const rel = hd == null ? SIDE : ((hd - bear) % 360 + 360) % 360;
+        el.classList.toggle('left', rel > 180);
+        map.jumpTo({ center: p, zoom, bearing: bear, pitch: 62, padding: pad });
+        if (f < 1) requestAnimationFrame(tick); else setTimeout(finish, 350);
       };
       requestAnimationFrame(tick);
     });
   }
-  const stopTravel = () => { tok++ };
+  const stopTravel = () => { tok++; dropTrio() };
   /* small only-in-NYC spots that sit right on a walking route */
   function onTheWay(l, spots, avoid) {
     if (!l || !spots) return [];
@@ -230,6 +301,7 @@ window.NYC3D = (() => {
       return walks.some(c => { for (let i = 1; i < c.length; i++)if (dseg(p, c[i - 1], c[i]) < .14) return true; return false });
     });
   }
-  const ROUTE_CSS = `.lsteps{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px}.lr,.lw{display:inline-flex;align-items:center;gap:6px}.lb{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 4px;border-radius:11px;font:800 13px/1 Helvetica,Arial,sans-serif;font-style:normal}.la{opacity:.5}`;
+  const ROUTE_CSS0 = `.lsteps{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px}.lr,.lw{display:inline-flex;align-items:center;gap:6px}.lb{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 4px;border-radius:11px;font:800 13px/1 Helvetica,Arial,sans-serif;font-style:normal}.la{opacity:.5}`;
+  const ROUTE_CSS = ROUTE_CSS0 + TRIO_CSS;
   return { style, prep, routeLayers, line, setData, pin, PIN_CSS, HOUSE, wiki, links, EMPTY, BOUNDS, BEARING, leg, want, cached, onRoutes, pending, dump: () => { const o = {}; for (const k in RC) if (valid(RC[k])) o[k] = RC[k]; return o }, nyTime, legFeats, legCoords, legSteps, stepsHTML, travel, stopTravel, onTheWay, ROUTE_CSS };
 })();

@@ -221,7 +221,7 @@ function openSheet(id){
 sheet.addEventListener('click',e=>{if(e.target===sheet)sheet.close()});
 
 // 3D map with the reel-style callout
-let map=null,cur=-1,timer=null,mks=[];
+let map=null,cur=-1,timer=null,mks=[],mvGen=0;
 const steps=ST.map((s,i)=>({s,i}));
 function callout(){
   const c=$('#callout');
@@ -255,12 +255,14 @@ function step(i){
   if(cur<0){NYC3D.stopTravel();overview(1400);return}
   const s=ST[cur],wide=innerWidth>600;
   const o={center:[s.lng,s.lat],zoom:16.4,pitch:62,bearing:NYC3D.BEARING+((cur%3)-1)*16,padding:wide?{left:400,top:20,right:20,bottom:60}:{top:20,bottom:20,left:20,right:20},duration:2200,essential:true};
-  if(matchMedia('(prefers-reduced-motion: reduce)').matches){NYC3D.stopTravel();map.jumpTo(o)}
-  else if(was===cur-1&&legOf(cur))NYC3D.travel(map,legOf(cur),o);
-  else{NYC3D.stopTravel();map.flyTo(o)}
+  const g=++mvGen,done=()=>{if(g===mvGen)after()};
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){NYC3D.stopTravel();map.jumpTo(o);setTimeout(done,1500)}
+  else if(was===cur-1&&legOf(cur))NYC3D.travel(map,legOf(cur),o,done,{to:s.name});
+  else{NYC3D.stopTravel();map.once('moveend',done);map.flyTo(o)}
 }
-function stopPlay(){clearInterval(timer);timer=null;$('#play').innerHTML='<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor"/></svg>';$('#play').setAttribute('aria-label','Play the whole day')}
-$('#play').onclick=()=>{if(timer){stopPlay();return}$('#play').innerHTML='<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="4.5" width="4" height="15" rx="1" fill="currentColor"/><rect x="14" y="4.5" width="4" height="15" rx="1" fill="currentColor"/></svg>';$('#play').setAttribute('aria-label','Pause');if(cur>=ST.length-1)cur=-1;step(cur+1);timer=setInterval(()=>{if(cur>=ST.length-1){stopPlay();return}step(cur+1)},5200)};
+function stopPlay(){clearTimeout(timer);timer=null;$('#play').innerHTML='<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor"/></svg>';$('#play').setAttribute('aria-label','Play the whole day')}
+$('#play').onclick=()=>{if(timer){stopPlay();return}$('#play').innerHTML='<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="4.5" width="4" height="15" rx="1" fill="currentColor"/><rect x="14" y="4.5" width="4" height="15" rx="1" fill="currentColor"/></svg>';$('#play').setAttribute('aria-label','Pause');if(cur>=ST.length-1)cur=-1;step(cur+1);timer=-1};
+function after(){if(timer){clearTimeout(timer);timer=setTimeout(()=>{if(!timer)return;if(cur>=ST.length-1){stopPlay();return}step(cur+1)},2200)}}
 $('#next').onclick=()=>{stopPlay();step(cur+1)};
 $('#prev').onclick=()=>{stopPlay();step(cur-1)};
 document.addEventListener('keydown',e=>{if(sheet.open||/INPUT|TEXTAREA/.test(e.target.tagName))return;if(e.key==='ArrowRight'){stopPlay();step(cur+1)}else if(e.key==='ArrowLeft'){stopPlay();step(cur-1)}});
@@ -279,7 +281,7 @@ if(window.maplibregl&&window.NYC3D&&ST.length){
   ST.forEach((s,i)=>{const el=NYC3D.pin(i+1,{title:s.name});el.onclick=()=>{stopPlay();step(i)};mks.push(new maplibregl.Marker({element:el,anchor:'bottom'}).setLngLat([s.lng,s.lat]).addTo(map))});
   if(H)new maplibregl.Marker({element:NYC3D.pin(NYC3D.HOUSE,{cls:'home',title:'Home'}),anchor:'bottom'}).setLngLat([H.lng,H.lat]).addTo(map);
   {const seen=new Set();P.legs.forEach(l=>NYC3D.onTheWay(l,TRIP.along,ST).forEach(w=>{if(!seen.has(w.name)){seen.add(w.name);wayMarker(map,w)}}))}
-  map.once('load',()=>{if(cur<0)overview(0);else step(cur)});
+  map.once('load',()=>{if(cur<0)overview(0)});
 }else if(!ST.length){$('.hero').style.display='none'}
 callout();ui();
 P.legs.forEach(l=>{if(!l.r)NYC3D.want(l.a,l.b,NYC3D.nyTime(date,l.dep||S.beg))});

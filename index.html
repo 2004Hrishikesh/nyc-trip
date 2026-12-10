@@ -847,10 +847,12 @@ function startTour(id){
     i=Q.findIndex(q=>q.d>=d&&(td<0||q.k!=='stop'||!q.s.done)&&(td<0||q.k==='stop'));if(i<0)i=0}
   T.on=true;T.i=i;$('#tour').classList.add('on');renderTour(true);
 }
-function stopTour(){pause();T.on=false;legFeat=null;$('#tour').classList.remove('on');renderSide();drawMap(true)}
+function stopTour(){pause();if(window.NYC3D)NYC3D.stopTravel();T.on=false;legFeat=null;$('#tour').classList.remove('on');renderSide();drawMap(true)}
 function go(n){const Q=seq();const i=Math.max(0,Math.min(Q.length-1,T.i+n));if(i===T.i)return false;T.i=i;renderTour(true);return true}
-function pause(){clearInterval(T.timer);T.timer=null;const b=$('#tplay');if(b){b.innerHTML=ICON.play;b.setAttribute('aria-label','Play through the stops')}}
-function play(){if(T.timer){pause();return}const b=$('#tplay');b.innerHTML=ICON.pause;b.setAttribute('aria-label','Pause');T.timer=setInterval(()=>{if(!go(1))pause()},7000)}
+function advance(){if(!T.timer)return;if(!go(1))pause()}
+function afterMove(){if(T.timer){clearTimeout(T.timer);T.timer=setTimeout(advance,2200)}}
+function pause(){clearTimeout(T.timer);T.timer=null;const b=$('#tplay');if(b){b.innerHTML=ICON.play;b.setAttribute('aria-label','Play through the stops')}}
+function play(){if(T.timer){pause();return}const b=$('#tplay');b.innerHTML=ICON.pause;b.setAttribute('aria-label','Pause');T.timer=-1;advance()}
 function renderTour(fly){
   const Q=seq();if(!Q.length){stopTour();return}
   T.i=Math.max(0,Math.min(T.i,Q.length-1));const x=Q[T.i],v=stepView(x),dayQ=Q.filter(q=>q.d===x.d),pos=dayQ.indexOf(x);
@@ -881,9 +883,10 @@ function renderTour(fly){
     const card=$('#tour').getBoundingClientRect(),box=map.getContainer().getBoundingClientRect(),phone=card.width>box.width*.7,night=S.mapStyle==='night';
     const pad=phone?{top:30,bottom:Math.min(card.height,box.height*.62)+10,left:20,right:20}:{left:card.width+30,top:40,bottom:40,right:30};
     const o={center:[v.lng,v.lat],zoom:night?16.3:16,pitch:night?62:45,bearing:night?NYC3D.BEARING+(x.k==='stop'?((x.j%3)-1)*14:0):0,padding:pad,duration:changedDay?2600:1800,essential:true};
-    if(matchMedia('(prefers-reduced-motion: reduce)').matches){NYC3D.stopTravel();map.jumpTo(o)}
-    else if(!changedDay&&v.leg&&v.from)NYC3D.travel(map,v.leg,o);
-    else{NYC3D.stopTravel();map.flyTo(o)}
+    const g=T.mv=(T.mv||0)+1,done=()=>{if(g===T.mv)afterMove()};
+    if(matchMedia('(prefers-reduced-motion: reduce)').matches){NYC3D.stopTravel();map.jumpTo(o);setTimeout(done,1500)}
+    else if(!changedDay&&v.leg&&v.from)NYC3D.travel(map,v.leg,o,done,{to:v.title});
+    else{NYC3D.stopTravel();map.once('moveend',done);map.flyTo(o)}
   }
 }
 // tour controls
