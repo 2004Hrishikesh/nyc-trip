@@ -143,6 +143,7 @@ h3{font-size:19px;margin:0;line-height:1.25}
 .dayh{display:flex;align-items:center;gap:10px;margin-bottom:6px}
 .dayh .meta{margin-left:auto;color:var(--mute);font-size:14px;white-space:nowrap}
 .stops{list-style:none;margin:0;padding:0}
+.stops li>.hw{grid-column:3/-1;margin:-8px 0 4px}
 .stops li{display:grid;grid-template-columns:18px 20px minmax(0,1fr) auto;gap:8px;align-items:center;padding:4px 0}
 .stops .n{color:var(--mute);font-weight:700;font-size:14px;text-align:right}
 .stops small{display:block;color:var(--mute);font-size:13px}
@@ -427,10 +428,10 @@ footer p{color:#bdbdbd;font-size:14px}
 <div class="toast" id="toast" role="status"><span id="tmsg"></span><button id="tundo">Undo</button></div>
 
 <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
-<script src="trip-data.js?v=8"></script>
-<script src="way.js?v=8"></script>
-<script src="routes.js?v=8"></script>
-<script src="nyc3d.js?v=8"></script>
+<script src="trip-data.js?v=10"></script>
+<script src="way.js?v=10"></script>
+<script src="routes.js?v=10"></script>
+<script src="nyc3d.js?v=10"></script>
 <script>if(window.NYC3D){const st=document.createElement('style');st.textContent=NYC3D.PIN_CSS+NYC3D.ROUTE_CSS+WAY_CSS;document.head.appendChild(st)}</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Sortable/1.15.2/Sortable.min.js"></script>
 <script>
@@ -550,7 +551,7 @@ function drawMap(fit){
     if(F!=='all'&&F!==d)continue;
     const st=dayStops(d),c=dc(d),one=F!=='all'?1:0;
     const p=plan(d);p.legs.forEach((l,li)=>{const hl=p.home&&(li===0||li===p.legs.length-1);feats.push(...NYC3D.legFeats(l,hl?{c,one,k:'home',h:1}:{c,one,k:'day'}))});
-    if(F!=='all')p.legs.forEach(l=>NYC3D.onTheWay(l,TRIP.along,st).forEach(w=>{if(ways.has(w.name))return;ways.add(w.name);mk.push(wayMarker(map,w))}));
+    if(F!=='all')p.legs.forEach(l=>NYC3D.onTheWay(l,wayAll(),st).forEach(w=>{if(ways.has(w.name))return;ways.add(w.name);mk.push(wayMarker(map,w))}));
     st.forEach((s,i)=>{pts.push([s.lng,s.lat]);
       const isCur=cur&&cur.k==='stop'&&cur.s.id===s.id;
       const el=NYC3D.pin(F==='all'?d+1:i+1,{bg:F==='all'||!night?dc(d):null,fg:dt(d),cls:(isCur?'cur':'')+(s.done?' done':''),title:`${s.name}, day ${d+1}, stop ${i+1}`});
@@ -583,13 +584,62 @@ function renderSide(){
     h+=`<ol class="stops" data-day="${d}">${p.st.map((s,i)=>`<li data-id="${s.id}" class="${s.id===curId?'on':''}${s.done?' done':''}"><span class="grip" title="Drag to reorder"><svg width="10" height="16" viewBox="0 0 10 16" aria-hidden="true"><g fill="currentColor"><circle cx="2" cy="2" r="1.6"/><circle cx="8" cy="2" r="1.6"/><circle cx="2" cy="8" r="1.6"/><circle cx="8" cy="8" r="1.6"/><circle cx="2" cy="14" r="1.6"/><circle cx="8" cy="14" r="1.6"/></g></svg></span><span class="n">${i+1}</span><span><button class="go" data-act="go" data-id="${s.id}">${esc(s.name)}${s.src?`<small>${esc(s.src)}</small>`:''}</button></span><span class="ctl">
       <button class="ib" data-act="up" data-id="${s.id}" aria-label="Move ${esc(s.name)} earlier">↑</button><button class="ib" data-act="dn" data-id="${s.id}" aria-label="Move ${esc(s.name)} later">↓</button>
       <select data-act="mv" data-id="${s.id}" aria-label="Day for ${esc(s.name)}">${Array.from({length:S.days},(_,j)=>`<option value="${j}"${j===d?' selected':''}>Day ${j+1}</option>`).join('')}</select>
-      <button class="ib" data-act="del" data-id="${s.id}" aria-label="Remove ${esc(s.name)}">×</button></span></li>`).join('')}</ol>${p.st.length?'':'<p class="empty">Nothing planned yet. Drag a stop here, add a place above or spin the roulette.</p>'}`;
+      <button class="ib" data-act="del" data-id="${s.id}" aria-label="Remove ${esc(s.name)}">×</button></span>${legMini(p.home?p.legs[i]:p.legs[i-1])}</li>`).join('')}</ol>${p.st.length?'':'<p class="empty">Nothing planned yet. Drag a stop here, add a place above or spin the roulette.</p>'}`;
+    if(p.home&&p.st.length)h+=`<div class="hwback"><small style="color:#999;font-size:12px;font-weight:700">Back home</small>${legMini(p.legs[p.legs.length-1])}</div>`;
+    if(p.st.length)h+=waysBox(d,p);
     h+='</div>';
   }
   $('#daylist').innerHTML=h;
   if(window.Sortable)document.querySelectorAll('#daylist ol.stops').forEach(ol=>Sortable.create(ol,{group:'stops',handle:'.grip',animation:160,ghostClass:'ghost',onEnd:fromDom}));
   renderTourGo();
 }
+// ---------- on your walks: see, add, hide, or add your own ----------
+const WOPEN={},WMSG={};
+const WKIND={nyc:['✨','Only in NYC',15],food:['🍴','Food',25],sweet:['🧁','Sweets',20],shop:['🛍️','Shop',25]};
+function dayWays(d,p){
+  const out=[],seen=new Set(),all=wayAll();
+  p.legs.forEach((l,li)=>NYC3D.onTheWay(l,all,p.st).forEach(w=>{if(seen.has(w.name))return;seen.add(w.name);out.push({w,li})}));
+  (S.myWay||[]).filter(w=>w.day===d&&!seen.has(w.name)).forEach(w=>out.push({w:{...w,mine:1},li:-1}));
+  return out;
+}
+function waysBox(d,p){
+  const L=dayWays(d,p),open=WOPEN[d]??(S.filter!=='all'),hid=(S.wayHide||[]).length,inStops=new Set(p.st.map(s=>s.name));
+  const row=({w,li})=>{const k=WKIND[w.kind]||WKIND.nyc,added=inStops.has(w.name);
+    return `<li><span class="ic" aria-hidden="true">${k[0]}</span><span><button class="nm" data-act="wfly" data-lat="${w.lat}" data-lng="${w.lng}">${esc(w.name)}</button><small>${esc(w.why||'')}${w.veg?` 🌱 ${esc(w.veg)}`:''}${w.mine&&li<0?' · not on a walk yet':''}</small></span><span class="acts">${added?'<small>In your day</small>':`<button class="add" data-act="wadd" data-d="${d}" data-li="${li}" data-n="${esc(w.name)}" aria-label="Add ${esc(w.name)} as a stop">+ Add</button>`}${w.mine?`<button data-act="wdel" data-n="${esc(w.name)}" aria-label="Delete ${esc(w.name)}">Delete</button>`:`<button data-act="whide" data-n="${esc(w.name)}" aria-label="Hide ${esc(w.name)}">Hide</button>`}</span></li>`};
+  return `<details class="ways" data-d="${d}"${open?' open':''}><summary>✨ On your walks <span style="color:#999;font-weight:500">· ${L.length}</span></summary>
+   ${L.length?`<ul>${L.map(row).join('')}</ul>`:'<p class="none">Nothing special right on today’s walks.</p>'}
+   ${hid?`<p class="whid">${hid} hidden · <button data-act="wunhide">Show them again</button></p>`:''}
+   <form class="wform" data-d="${d}" autocomplete="off"><input name="q" placeholder="Add a shop or food spot, e.g. Black Tap" aria-label="Place to add to your walks"><select name="k" aria-label="Kind">${Object.entries(WKIND).map(([v,k])=>`<option value="${v}"${v==='food'?' selected':''}>${k[0]} ${k[1]}</option>`).join('')}</select><button>Add</button></form>
+   ${WMSG[d]?`<p class="wmsg">${WMSG[d]}</p>`:''}</details>`;
+}
+function wayAdd(d,li,name){
+  const p=plan(d),w=wayAll().find(x=>x.name===name);if(!w)return;
+  const k=WKIND[w.kind]||WKIND.nyc;
+  let at=li<0?p.st.length:(p.home?li:li+1);
+  const before=p.st[at],stop={id:uid(),day:d,src:'On the way',name:w.name,lat:w.lat,lng:w.lng,mins:k[2],kind:k[1],wiki:w.wiki||'',desc:w.why||'',veg:w.veg||''};
+  if(before)S.stops.splice(S.stops.indexOf(before),0,stop);else{const last=p.st[p.st.length-1];S.stops.splice(last?S.stops.indexOf(last)+1:S.stops.length,0,stop)}
+  save();renderAll();
+}
+document.addEventListener('toggle',e=>{const t=e.target;if(t.classList&&t.classList.contains('ways'))WOPEN[+t.dataset.d]=t.open},true);
+document.addEventListener('submit',async e=>{
+  const f=e.target;if(!f.classList.contains('wform'))return;e.preventDefault();
+  const d=+f.dataset.d,q=f.q.value.trim(),kind=f.k.value;if(!q)return;
+  WOPEN[d]=true;WMSG[d]='Looking it up…';renderSide();
+  try{
+    const r=(await geocode(q))[0];
+    if(!r){WMSG[d]=`Couldn’t find “${esc(q)}”. Try adding the street, e.g. “Black Tap Broome St”.`}
+    else{
+      S.myWay=S.myWay||[];const name=r.name||q;
+      if(S.myWay.some(x=>x.name===name&&x.day===d)){WMSG[d]=`${esc(name)} is already in your list.`}
+      else{
+        S.myWay.push({name,lat:r.lat,lng:r.lng,why:r.addr,kind,day:d,wiki:''});save();
+        const on=dayWays(d,plan(d)).find(x=>x.w.name===name);
+        WMSG[d]=on&&on.li>=0?`Added ${esc(name)}. It’s right on one of today’s walks.`:`Added ${esc(name)} (${esc(r.addr)}). It isn’t on today’s walks, so tap “+ Add” to make it a stop.`;
+      }
+    }
+  }catch(err){WMSG[d]='Search didn’t work just now. Try again in a moment.'}
+  renderAll();
+});
 function fromDom(){const seen=new Set(),out=[];document.querySelectorAll('#daylist ol.stops').forEach(ol=>{const d=+ol.dataset.day;ol.querySelectorAll('li[data-id]').forEach(li=>{const s=S.stops.find(x=>x.id===li.dataset.id);if(s){s.day=d;out.push(s);seen.add(s.id)}})});S.stops.forEach(s=>{if(!seen.has(s.id))out.push(s)});S.stops=out;save();renderAll()}
 
 // ---------- geocoding (Nominatim) ----------
@@ -887,12 +937,17 @@ function renderTour(fly){
     const o={center:[v.lng,v.lat],zoom:night?16.3:16,pitch:night?62:45,bearing:night?NYC3D.BEARING+(x.k==='stop'?((x.j%3)-1)*14:0):0,padding:pad,duration:changedDay?2600:1800,essential:true};
     const g=T.mv=(T.mv||0)+1,done=()=>{if(g===T.mv)afterMove()};
     if(matchMedia('(prefers-reduced-motion: reduce)').matches){NYC3D.stopTravel();map.jumpTo(o);setTimeout(done,1500)}
-    else if(!changedDay&&v.leg&&v.from)NYC3D.travel(map,v.leg,o,done,{to:v.title,people:S.people,spots:NYC3D.onTheWay(v.leg,TRIP.along,x.p.st)});
+    else if(!changedDay&&v.leg&&v.from)NYC3D.travel(map,v.leg,o,done,{to:v.title,people:S.people,spots:NYC3D.onTheWay(v.leg,wayAll(),x.p.st)});
     else{NYC3D.stopTravel();map.once('moveend',done);map.flyTo(o)}
   }
 }
 // tour controls
 document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act;
+  if(a==='wfly'){if(map)map.flyTo({center:[+b.dataset.lng,+b.dataset.lat],zoom:17,pitch:50,duration:1200});return}
+  if(a==='wadd'){wayAdd(+b.dataset.d,+b.dataset.li,b.dataset.n);return}
+  if(a==='whide'){S.wayHide=[...new Set([...(S.wayHide||[]),b.dataset.n])];save();renderAll();return}
+  if(a==='wunhide'){S.wayHide=[];save();renderAll();return}
+  if(a==='wdel'){S.myWay=(S.myWay||[]).filter(x=>x.name!==b.dataset.n);save();renderAll();return}
   if(a==='tour')startTour();
   else if(a==='go')startTour(b.dataset.id);
   else if(a==='tclose')stopTour();

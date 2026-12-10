@@ -140,10 +140,10 @@ dialog dd{margin:0}
 <dialog id="sheet" aria-labelledby="shn"></dialog>
 
 <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
-<script src="trip-data.js?v=8"></script>
-<script src="way.js?v=8"></script>
-<script src="routes.js?v=8"></script>
-<script src="nyc3d.js?v=8"></script>
+<script src="trip-data.js?v=10"></script>
+<script src="way.js?v=10"></script>
+<script src="routes.js?v=10"></script>
+<script src="nyc3d.js?v=10"></script>
 <script>
 {
 const KEY='nyc3-trip-v1';
@@ -261,7 +261,7 @@ function step(i){
   const o={center:[s.lng,s.lat],zoom:16.4,pitch:62,bearing:NYC3D.BEARING+((cur%3)-1)*16,padding:wide?{left:400,top:20,right:20,bottom:60}:{top:20,bottom:20,left:20,right:20},duration:2200,essential:true};
   const g=++mvGen,done=()=>{if(g===mvGen)after()};
   if(matchMedia('(prefers-reduced-motion: reduce)').matches){NYC3D.stopTravel();map.jumpTo(o);setTimeout(done,1500)}
-  else if(was===cur-1&&legOf(cur))NYC3D.travel(map,legOf(cur),o,done,{to:s.name,people:S.people,spots:NYC3D.onTheWay(legOf(cur),TRIP.along,ST)});
+  else if(was===cur-1&&legOf(cur))NYC3D.travel(map,legOf(cur),o,done,{to:s.name,people:S.people,spots:NYC3D.onTheWay(legOf(cur),wayAll(),ST)});
   else{NYC3D.stopTravel();map.once('moveend',done);map.flyTo(o)}
 }
 function stopPlay(){clearTimeout(timer);timer=null;$('#play').innerHTML='<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor"/></svg>';$('#play').setAttribute('aria-label','Play the whole day')}
@@ -286,7 +286,7 @@ if(window.maplibregl&&window.NYC3D&&ST.length){
   });
   ST.forEach((s,i)=>{const el=NYC3D.pin(i+1,{title:s.name});el.onclick=()=>{stopPlay();step(i)};mks.push(new maplibregl.Marker({element:el,anchor:'bottom'}).setLngLat([s.lng,s.lat]).addTo(map))});
   if(H)new maplibregl.Marker({element:NYC3D.pin(NYC3D.HOUSE,{cls:'home',title:'Home'}),anchor:'bottom'}).setLngLat([H.lng,H.lat]).addTo(map);
-  {const seen=new Set();P.legs.forEach(l=>NYC3D.onTheWay(l,TRIP.along,ST).forEach(w=>{if(!seen.has(w.name)){seen.add(w.name);wayMarker(map,w)}}))}
+  {const seen=new Set();P.legs.forEach(l=>NYC3D.onTheWay(l,wayAll(),ST).forEach(w=>{if(!seen.has(w.name)){seen.add(w.name);wayMarker(map,w)}}))}
   map.once('load',()=>{if(cur<0)overview(0);const q=new URLSearchParams(location.search);if(q.get('from')!=null){cur=+q.get('from')-1;step(cur);if(q.get('play'))setTimeout(()=>$('#play').click(),2500)}else if(q.get('play'))setTimeout(()=>$('#play').click(),1500)});
 }else if(!ST.length){$('.hero').style.display='none'}
 callout();ui();
