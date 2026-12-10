@@ -116,6 +116,24 @@ window.TRIP = (() => {
     "Veselka": 'Potato-and-cheese pierogi and the vegetarian borscht.'
   };
   days.forEach(d => d.stops.forEach(s => { if (VEG[s.name]) s.veg = VEG[s.name] }));
+  const FILM = {
+    'Grand Central whispering gallery': 'Carlito’s Way (1993): Pacino’s final shootout runs up the Park Avenue escalators in this terminal. Cary Grant also flees through here in North by Northwest.',
+    'Washington St and the Manhattan Bridge': 'Once Upon a Time in America (1984): the boys walking under the bridge, the famous poster shot, was filmed at this exact corner, Water and Washington St.',
+    '187th St and Belmont Ave': 'A Bronx Tale (1993) is set on these blocks. Most street scenes were actually shot on 30th Ave in Astoria, Queens, because it looked like Belmont used to.',
+    'Friends apartment building': 'Friends: the outside of Monica and Rachel’s building. The show itself was shot on a set in Los Angeles.',
+    'Carols at the Washington Square Arch': 'When Harry Met Sally (1989): Sally drops Harry off right under this arch at the very start.',
+    'The Plaza': 'Home Alone 2 (1992): Kevin checks in here with his dad’s credit card.',
+    'Rockefeller Center tree': 'Home Alone 2 ends at this tree, and Elf’s big finale is right here too.',
+    'Wollman Rink': 'Serendipity (2001) and Love Story (1970) both skate on this rink.',
+    'Serendipity 3': 'Serendipity (2001): John Cusack and Kate Beckinsale share the frozen hot chocolate here.',
+    'American Museum of Natural History': 'Night at the Museum (2006): the T. rex skeleton in the lobby is the one that comes to life.',
+    'The Met': 'Gossip Girl: Blair and her friends hold court on these front steps.',
+    'Empire State Building at night': 'Sleepless in Seattle, An Affair to Remember and Elf all end up at the top.',
+    'Radio City Christmas Spectacular': 'Mad Men: the Time-Life Building, home of Sterling Cooper Draper Pryce from season 4, is directly across Sixth Avenue at No. 1271.',
+    'Staten Island Ferry': 'Working Girl (1988) opens with Melanie Griffith riding this ferry to work.',
+    'Unisphere': 'Men in Black (1997): the finale happens in this park, with the old World’s Fair towers as the hidden flying saucers.'
+  };
+
   /* Small only-in-NYC spots. They show up as dots when a walking route passes within about 150 m. */
   const A = (name, lat, lng, why, wiki = '', kind = 'nyc', veg = '') => ({ name, lat, lng, why, wiki, kind, veg });
   const along = [
@@ -131,7 +149,7 @@ window.TRIP = (() => {
     A('Time Out Market rooftop', 40.7036, -73.9915, 'Free rooftop in DUMBO with a Brooklyn Bridge view.', 'Empire_Stores'),
     A('Grimaldi’s', 40.7026, -73.9934, 'Coal-oven pizza under the Brooklyn Bridge.', "Grimaldi's_Pizzeria"),
     A('Campbell bar', 40.7527, -73.9776, 'A 1920s tycoon’s office hidden inside Grand Central, now a cocktail bar.', 'The_Campbell'),
-    A('Library lions, Patience and Fortitude', 40.7532, -73.9822, 'The marble lions guarding the main New York Public Library.', 'Patience_and_Fortitude'),
+    A('Library lions, Patience and Fortitude', 40.7532, -73.9822, 'The marble lions guarding the main New York Public Library, where Ghostbusters opens.', 'Patience_and_Fortitude'),
     A('Chrysler Building lobby', 40.7516, -73.9755, 'Art deco lobby of red marble and a ceiling mural. Free on weekdays.', 'Chrysler_Building'),
     A('Tudor City overlook', 40.7490, -73.9712, 'A bridge over 42nd St with a straight view down to the UN.', 'Tudor_City'),
     A('St. Patrick’s Cathedral', 40.7585, -73.9760, 'Neo-Gothic cathedral right across from Rockefeller Center.', "St._Patrick's_Cathedral_(Manhattan)"),
@@ -177,6 +195,14 @@ window.TRIP = (() => {
     A('Casa Della Mozzarella', 40.8548, -73.8878, 'Fresh mozzarella made all morning on Arthur Avenue.', '', 'food'),
     A('Pepsi-Cola sign', 40.7475, -73.9577, 'The giant red 1930s sign on the Queens waterfront.', 'Pepsi-Cola_sign'),
     A('Postcards', 40.6468, -74.0765, 'Staten Island’s 9/11 memorial: two white wings facing the harbor where the towers stood.', 'Postcards_(memorial)'),
+    // film and TV spots
+    A('Time-Life Building (Mad Men)', 40.7607, -73.9812, 'Sterling Cooper Draper Pryce’s home from season 4: 1271 Sixth Avenue. Its lobby is a landmark.', 'Time-Life_Building', 'film'),
+    A('McGee’s Pub (How I Met Your Mother)', 40.7649, -73.9829, 'The real Irish pub the writers drank in, which became MacLaren’s.', '', 'film', 'Pub food with veggie burgers and fries.'),
+    A('Gray’s Papaya (How I Met Your Mother)', 40.7784, -73.9816, 'The hot dog stand Marshall and Ted swear by.', 'Gray%27s_Papaya', 'film', 'The hot dogs are beef. The papaya drink is fine.'),
+    A('Madison Square Garden (How to Lose a Guy in 10 Days)', 40.7505, -73.9935, 'Ben takes Andie to a Knicks game at the Garden.', 'Madison_Square_Garden', 'film'),
+    A('Ghostbusters firehouse', 40.7197, -74.0066, 'Hook & Ladder 8 in Tribeca, still a working firehouse with the Ghostbusters sign inside.', 'Hook_%26_Ladder_8', 'film'),
+    A('Carrie Bradshaw’s stoop (Sex and the City)', 40.7353, -74.0038, '66 Perry St: Carrie’s front steps. It’s a private home, so look from the sidewalk.', '', 'film'),
+    A('Tom’s Restaurant (Seinfeld)', 40.8055, -73.9654, 'The diner whose sign opens every Seinfeld coffee-shop scene, on Broadway at 112th.', 'Tom%27s_Restaurant', 'film', 'Grilled cheese, eggs and pancakes.'),
     // food, sweets and shops: only shown when a walk passes right by them
     A('Lhasa Fast Food', 40.7476, -73.8917, 'Tibetan momos in a back room hidden behind a phone shop.', '', 'food', 'Ask for the vegetable momos.'),
     A('Patel Brothers', 40.7481, -73.8914, 'The famous Indian grocery: spices, snacks and sweets.', '', 'shop'),
@@ -268,5 +294,5 @@ window.TRIP = (() => {
     return { st, legs, arr, home, end: st.length ? t : state.beg, walk: legs.reduce((a, l) => a + l.w, 0) };
   }
   function seedStops(uid) { const out = []; days.forEach((d, i) => d.stops.forEach(s => out.push({ id: uid(), day: i, src: '', ...s }))); return out }
-  return { days, seedStops, computeDay, hav, along, migrate, START: '2026-12-22', BEGIN: H(9) };
+  return { days, seedStops, computeDay, hav, along, migrate, FILM, START: '2026-12-22', BEGIN: H(9) };
 })();

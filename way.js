@@ -33,7 +33,7 @@ const WAY_CSS = `.way{width:26px;height:26px;border-radius:50%;background:var(--
 .ways .none{padding:2px 12px 8px;font-size:13px;color:#999}
 .maplibregl-popup-content .wveg{display:block;margin-top:6px;color:#1f6b3a;font-size:14px}
 .onway a{color:inherit;font-weight:700;text-underline-offset:3px}`;
-const WAYK = { nyc: ['✨', 'Only in New York', '#e0a000', '#fff6d6'], food: ['🍴', 'Food on your walk', '#e8590c', '#ffe8d9'], sweet: ['🧁', 'Sweets on your walk', '#d6336c', '#ffe3ee'], shop: ['🛍️', 'Shop on your walk', '#1c7ed6', '#dcecff'] };
+const WAYK = { nyc: ['✨', 'Only in New York', '#e0a000', '#fff6d6'], food: ['🍴', 'Food on your walk', '#e8590c', '#ffe8d9'], sweet: ['🧁', 'Sweets on your walk', '#d6336c', '#ffe3ee'], shop: ['🛍️', 'Shop on your walk', '#1c7ed6', '#dcecff'], film: ['🎬', 'Film & TV on your walk', '#7048e8', '#ece5ff'] };
 const wayK = w => WAYK[w.kind] || WAYK.nyc;
 const wayEsc = t => String(t ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const wayQ = w => encodeURIComponent(w.name + ' New York');

@@ -98,6 +98,7 @@ h3{font-size:19px;margin:0;line-height:1.25}
 .tour .how a{color:#fff;font-weight:700;text-underline-offset:3px}
 .tour .vegt{margin:10px 0 0;padding:8px 10px;border-radius:8px;background:#123b24;border:1px solid #2e7d4f;font-size:14px;line-height:1.35;color:#e6f5ea}
 .tour .vegt b{color:#8fe3a9}
+.tour .filmt{background:#221a3d;border-color:#5f4bb6;color:#ede9fe}.tour .filmt b{color:#c4b5fd}
 .tour .how2{margin:12px 0 0;font-size:14px;color:#e8e8e8}
 .tour .onway{color:#cfcfcf}
 .tour .meta2{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0}
@@ -428,10 +429,10 @@ footer p{color:#bdbdbd;font-size:14px}
 <div class="toast" id="toast" role="status"><span id="tmsg"></span><button id="tundo">Undo</button></div>
 
 <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
-<script src="trip-data.js?v=10"></script>
-<script src="way.js?v=10"></script>
-<script src="routes.js?v=10"></script>
-<script src="nyc3d.js?v=10"></script>
+<script src="trip-data.js?v=11"></script>
+<script src="way.js?v=11"></script>
+<script src="routes.js?v=11"></script>
+<script src="nyc3d.js?v=11"></script>
 <script>if(window.NYC3D){const st=document.createElement('style');st.textContent=NYC3D.PIN_CSS+NYC3D.ROUTE_CSS+WAY_CSS;document.head.appendChild(st)}</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Sortable/1.15.2/Sortable.min.js"></script>
 <script>
@@ -595,27 +596,29 @@ function renderSide(){
 }
 // ---------- on your walks: see, add, hide, or add your own ----------
 const WOPEN={},WMSG={};
-const WKIND={nyc:['✨','Only in NYC',15],food:['🍴','Food',25],sweet:['🧁','Sweets',20],shop:['🛍️','Shop',25]};
+const WKIND={nyc:['✨','Only in NYC',15],food:['🍴','Food',25],sweet:['🧁','Sweets',20],shop:['🛍️','Shop',25],film:['🎬','Film & TV',15]};
 function dayWays(d,p){
   const out=[],seen=new Set(),all=wayAll();
   p.legs.forEach((l,li)=>NYC3D.onTheWay(l,all,p.st).forEach(w=>{if(seen.has(w.name))return;seen.add(w.name);out.push({w,li})}));
+  // film and TV spots a short detour from one of the day's stops
+  all.filter(w=>w.kind==='film'&&!seen.has(w.name)).forEach(w=>{let bi=-1,bd=.8;p.st.forEach((s,i)=>{const k=TRIP.hav(s,w);if(k<bd){bd=k;bi=i}});if(bi>=0){seen.add(w.name);out.push({w,li:-1,near:bi,km:bd})}});
   (S.myWay||[]).filter(w=>w.day===d&&!seen.has(w.name)).forEach(w=>out.push({w:{...w,mine:1},li:-1}));
   return out;
 }
 function waysBox(d,p){
   const L=dayWays(d,p),open=WOPEN[d]??(S.filter!=='all'),hid=(S.wayHide||[]).length,inStops=new Set(p.st.map(s=>s.name));
-  const row=({w,li})=>{const k=WKIND[w.kind]||WKIND.nyc,added=inStops.has(w.name);
-    return `<li><span class="ic" aria-hidden="true">${k[0]}</span><span><button class="nm" data-act="wfly" data-lat="${w.lat}" data-lng="${w.lng}">${esc(w.name)}</button><small>${esc(w.why||'')}${w.veg?` 🌱 ${esc(w.veg)}`:''}${w.mine&&li<0?' · not on a walk yet':''}</small></span><span class="acts">${added?'<small>In your day</small>':`<button class="add" data-act="wadd" data-d="${d}" data-li="${li}" data-n="${esc(w.name)}" aria-label="Add ${esc(w.name)} as a stop">+ Add</button>`}${w.mine?`<button data-act="wdel" data-n="${esc(w.name)}" aria-label="Delete ${esc(w.name)}">Delete</button>`:`<button data-act="whide" data-n="${esc(w.name)}" aria-label="Hide ${esc(w.name)}">Hide</button>`}</span></li>`};
-  return `<details class="ways" data-d="${d}"${open?' open':''}><summary>✨ On your walks <span style="color:#999;font-weight:500">· ${L.length}</span></summary>
+  const row=({w,li,near,km})=>{const k=WKIND[w.kind]||WKIND.nyc,added=inStops.has(w.name);
+    return `<li><span class="ic" aria-hidden="true">${k[0]}</span><span><button class="nm" data-act="wfly" data-lat="${w.lat}" data-lng="${w.lng}">${esc(w.name)}</button><small>${esc(w.why||'')}${w.veg?` 🌱 ${esc(w.veg)}`:''}${near!=null?` · ${Math.max(2,Math.round(km*1.3/4.8*60))} min walk from ${esc(p.st[near].name)}`:w.mine&&li<0?' · not on a walk yet':''}</small></span><span class="acts">${added?'<small>In your day</small>':`<button class="add" data-act="wadd" data-d="${d}" data-li="${li}"${near!=null?` data-near="${near}"`:''} data-n="${esc(w.name)}" aria-label="Add ${esc(w.name)} as a stop">+ Add</button>`}${w.mine?`<button data-act="wdel" data-n="${esc(w.name)}" aria-label="Delete ${esc(w.name)}">Delete</button>`:`<button data-act="whide" data-n="${esc(w.name)}" aria-label="Hide ${esc(w.name)}">Hide</button>`}</span></li>`};
+  return `<details class="ways" data-d="${d}"${open?' open':''}><summary>✨ On your walks and nearby <span style="color:#999;font-weight:500">· ${L.length}</span></summary>
    ${L.length?`<ul>${L.map(row).join('')}</ul>`:'<p class="none">Nothing special right on today’s walks.</p>'}
    ${hid?`<p class="whid">${hid} hidden · <button data-act="wunhide">Show them again</button></p>`:''}
    <form class="wform" data-d="${d}" autocomplete="off"><input name="q" placeholder="Add a shop or food spot, e.g. Black Tap" aria-label="Place to add to your walks"><select name="k" aria-label="Kind">${Object.entries(WKIND).map(([v,k])=>`<option value="${v}"${v==='food'?' selected':''}>${k[0]} ${k[1]}</option>`).join('')}</select><button>Add</button></form>
    ${WMSG[d]?`<p class="wmsg">${WMSG[d]}</p>`:''}</details>`;
 }
-function wayAdd(d,li,name){
+function wayAdd(d,li,name,near){
   const p=plan(d),w=wayAll().find(x=>x.name===name);if(!w)return;
   const k=WKIND[w.kind]||WKIND.nyc;
-  let at=li<0?p.st.length:(p.home?li:li+1);
+  let at=near!=null&&near>=0?near+1:li<0?p.st.length:(p.home?li:li+1);
   const before=p.st[at],stop={id:uid(),day:d,src:'On the way',name:w.name,lat:w.lat,lng:w.lng,mins:k[2],kind:k[1],wiki:w.wiki||'',desc:w.why||'',veg:w.veg||''};
   if(before)S.stops.splice(S.stops.indexOf(before),0,stop);else{const last=p.st[p.st.length-1];S.stops.splice(last?S.stops.indexOf(last)+1:S.stops.length,0,stop)}
   save();renderAll();
@@ -918,7 +921,7 @@ function renderTour(fly){
    ${v.s?`<div class="tph" data-id="${v.s.id}"></div>`:''}<div class="bd anim">
     <h3>${esc(v.title)}</h3><p class="when">${esc(v.when)}</p>
     ${v.see?`<p class="see">${esc(v.see)}</p>`:''}${v.uniq?`<p class="uniq">Only in New York: ${esc(v.uniq)}</p>`:''}
-    ${v.tip?`<div class="gtk"><b>Good to know</b>${esc(v.tip)}</div>`:''}${v.s&&v.s.veg?`<p class="vegt"><b>🌱 Veg:</b> ${esc(v.s.veg)}</p>`:''}
+    ${v.tip?`<div class="gtk"><b>Good to know</b>${esc(v.tip)}</div>`:''}${v.s&&v.s.veg?`<p class="vegt"><b>🌱 Veg:</b> ${esc(v.s.veg)}</p>`:''}${v.s&&TRIP.FILM[v.s.name]?`<p class="vegt filmt"><b>🎬 On screen:</b> ${esc(TRIP.FILM[v.s.name])}</p>`:''}
     <div class="meta2">${v.src?`<span class="chipd">${esc(v.src)}</span>`:''}${wx?`<span class="chipd">${Math.round(wx.hi)}° / ${Math.round(wx.lo)}°F, ${wx.src==='fc'?esc(wcode(wx.code)[0].toLowerCase()):'typical'}</span>`:''}${v.s?`<button class="vis" data-act="tvis" aria-pressed="${!!v.s.done}">${v.s.done?'✓ Visited':'Mark visited'}</button>`:''}</div>
     ${v.leg&&v.leg.r?`<div class="how2">${NYC3D.stepsHTML(v.leg,esc)}</div>`:''}${v.leg?wayList(v.leg,x.p.st,esc):''}
     <p class="how">${legTxt?`<span>${esc(legTxt)}</span>`:''}<a href="${dirUrl(v.from,v,v.leg)}" target="_blank" rel="noopener">Directions in Google Maps</a>${v.from?`<a href="https://citymapper.com/directions?startcoord=${v.from.lat},${v.from.lng}&endcoord=${v.lat},${v.lng}" target="_blank" rel="noopener">Citymapper</a>`:''}</p>
@@ -944,7 +947,7 @@ function renderTour(fly){
 // tour controls
 document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act;
   if(a==='wfly'){if(map)map.flyTo({center:[+b.dataset.lng,+b.dataset.lat],zoom:17,pitch:50,duration:1200});return}
-  if(a==='wadd'){wayAdd(+b.dataset.d,+b.dataset.li,b.dataset.n);return}
+  if(a==='wadd'){wayAdd(+b.dataset.d,+b.dataset.li,b.dataset.n,b.dataset.near!=null?+b.dataset.near:null);return}
   if(a==='whide'){S.wayHide=[...new Set([...(S.wayHide||[]),b.dataset.n])];save();renderAll();return}
   if(a==='wunhide'){S.wayHide=[];save();renderAll();return}
   if(a==='wdel'){S.myWay=(S.myWay||[]).filter(x=>x.name!==b.dataset.n);save();renderAll();return}

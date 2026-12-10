@@ -63,6 +63,8 @@ h1{margin:0;font-size:clamp(30px,4.6vw,48px);line-height:1.05;letter-spacing:-.0
 .ctrl button.pace{width:auto;min-width:52px;padding:0 12px;border-radius:99px;color:#fff;font-weight:800;font-size:15px}
 .veg{margin:10px 0 0;padding:8px 10px;border-radius:8px;background:#123b24;border:1px solid #2e7d4f;font-size:15px;line-height:1.35}
 .veg b{color:#8fe3a9}
+.film{margin:10px 0 0;padding:8px 10px;border-radius:8px;background:#221a3d;border:1px solid #5f4bb6;font-size:15px;line-height:1.35}
+.film b{color:#c4b5fd}
 .ctrl .pos{padding:0 10px;font-weight:700;font-size:14px;color:#ddd;white-space:nowrap}
 .prog{position:absolute;left:0;right:0;top:0;height:4px;z-index:6;display:flex;gap:2px}
 .prog i{flex:1;background:rgba(255,255,255,.15)}
@@ -140,10 +142,10 @@ dialog dd{margin:0}
 <dialog id="sheet" aria-labelledby="shn"></dialog>
 
 <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
-<script src="trip-data.js?v=10"></script>
-<script src="way.js?v=10"></script>
-<script src="routes.js?v=10"></script>
-<script src="nyc3d.js?v=10"></script>
+<script src="trip-data.js?v=11"></script>
+<script src="way.js?v=11"></script>
+<script src="routes.js?v=11"></script>
+<script src="nyc3d.js?v=11"></script>
 <script>
 {
 const KEY='nyc3-trip-v1';
@@ -199,7 +201,7 @@ ST.forEach((s,i)=>{
    <div class="in"><h3><span class="num">${i+1}</span>${esc(s.name)}</h3>
     ${s.desc?`<p>${esc(s.desc)}</p>`:''}${s.uniq?`<p class="u">Only in New York: ${esc(s.uniq)}</p>`:''}
     ${s.tip?`<div class="gtk"><b>Good to know</b>${esc(s.tip)}</div>`:''}
-    ${s.veg?`<p class="veg"><b>🌱 Veg:</b> ${esc(s.veg)}</p>`:''}
+    ${s.veg?`<p class="veg"><b>🌱 Veg:</b> ${esc(s.veg)}</p>`:''}${TRIP.FILM[s.name]?`<p class="film"><b>🎬 On screen:</b> ${esc(TRIP.FILM[s.name])}</p>`:''}
     <p class="ps">${s.photo?`Best photo: ${esc(s.photo)}`:'No photo needed here. Phone away.'}</p>
     <div class="acts"><button class="pill solid" data-open="${s.id}">All about it</button><button class="pill" data-fly="${i}">Show on the map</button><a class="pill" href="${L.dir(f,l&&l.mode)}" target="_blank" rel="noopener">Directions</a><a class="pill" href="${L.photos}" target="_blank" rel="noopener">More photos</a></div></div></article></div>`;
 });
@@ -216,7 +218,7 @@ const sheet=$('#sheet');
 function openSheet(id){
   const s=ST.find(x=>x.id===id);if(!s)return;const L=NYC3D.links(s),i=ST.indexOf(s);
   sheet.innerHTML=`<div class="big" id="shimg"><button class="x" id="shx" aria-label="Close">×</button></div><div class="in"><h2 id="shn">${esc(s.name)}</h2><p class="src">${clock(P.arr[i])}, stop ${i+1} of ${ST.length}, ${hm(+s.mins||0)} here</p><p class="ex" id="shex">${esc(s.desc||'')}</p>
-   <dl>${s.uniq?`<dt>Only in New York</dt><dd>${esc(s.uniq)}</dd>`:''}${s.tip?`<dt>Good to know</dt><dd>${esc(s.tip)}</dd>`:''}${s.veg?`<dt>Vegetarian</dt><dd>${esc(s.veg)}</dd>`:''}<dt>Best photo</dt><dd>${s.photo?esc(s.photo):'None needed. Phone away.'}</dd></dl>
+   <dl>${s.uniq?`<dt>Only in New York</dt><dd>${esc(s.uniq)}</dd>`:''}${s.tip?`<dt>Good to know</dt><dd>${esc(s.tip)}</dd>`:''}${s.veg?`<dt>Vegetarian</dt><dd>${esc(s.veg)}</dd>`:''}${TRIP.FILM[s.name]?`<dt>On screen</dt><dd>${esc(TRIP.FILM[s.name])}</dd>`:''}<dt>Best photo</dt><dd>${s.photo?esc(s.photo):'None needed. Phone away.'}</dd></dl>
    <div class="acts" style="display:flex;flex-wrap:wrap;gap:8px;margin-top:16px"><a class="pill solid" href="${L.maps}" target="_blank" rel="noopener">Google Maps</a><a class="pill" href="${L.photos}" target="_blank" rel="noopener">More photos</a><span id="shw"></span><button class="pill" data-fly="${i}">Show on the map</button></div></div>`;
   sheet.showModal();
   $('#shx').onclick=()=>sheet.close();
