@@ -914,7 +914,7 @@ function movieData(d){
     make:(n,peek)=>movieData(n)};
 }
 let movieLoading=null;
-function loadMovie(){return window.NYCMovie?Promise.resolve():movieLoading||(movieLoading=new Promise((ok,no)=>{const s=document.createElement('script');s.src='movie.js?v=1';s.onload=ok;s.onerror=()=>{movieLoading=null;no()};document.head.appendChild(s)}))}
+function loadMovie(){return window.NYCMovie?Promise.resolve():movieLoading||(movieLoading=new Promise((ok,no)=>{const s=document.createElement('script');s.src='movie.js?v=2';s.onload=ok;s.onerror=()=>{movieLoading=null;no()};document.head.appendChild(s)}))}
 function playMovie(d){
   const b=$('#tourgo');if(b)b.classList.add('loading');
   loadMovie().then(()=>{const D=movieData(d);if(D)NYCMovie.open(D)}).catch(()=>alert('The movie did not load. Check your connection and try again.')).finally(()=>b&&b.classList.remove('loading'));

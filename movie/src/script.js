@@ -11,7 +11,7 @@ const MANH = [[-74.019, 40.7], [-74.001, 40.708], [-73.976, 40.711], [-73.971, 4
 const inManhattan = p => { let inside = false; for (let i = 0, j = MANH.length - 1; i < MANH.length; j = i++) { const [xi, yi] = MANH[i], [xj, yj] = MANH[j]; if ((yi > p.lat) !== (yj > p.lat) && p.lng < (xj - xi) * (p.lat - yi) / (yj - yi) + xi) inside = !inside } return inside };
 // avenue offsets east of Fifth (metres) and their names in Midtown, on the Upper West Side, and in Harlem
 const AVES = [[-1680, '11 Av', 'West End Av', 'Broadway'], [-1400, '10 Av', 'Amsterdam Av', 'Amsterdam Av'], [-1120, '9 Av', 'Columbus Av', 'Morningside Av'], [-840, '8 Av', 'Central Park W', 'Frederick Douglass Blvd'], [-560, '7 Av', 'Central Park', 'Adam C Powell Blvd'], [-280, '6 Av', 'Central Park', 'Lenox Av'], [0, '5 Av', '5 Av', '5 Av'], [128, 'Madison Av', 'Madison Av', 'Madison Av'], [256, 'Park Av', 'Park Av', 'Park Av'], [384, 'Lexington Av', 'Lexington Av', 'Lexington Av'], [512, '3 Av', '3 Av', '3 Av'], [730, '2 Av', '2 Av', '2 Av'], [950, '1 Av', '1 Av', '1 Av'], [1170, 'York Av', 'York Av', 'Pleasant Av']];
-export { MANH, grid };
+export { MANH, grid, inManhattan, first };
 export function streetNames(p) {
   if (!inManhattan(p)) return areaNames(p);
   const g = grid(p), n = Math.round(59 + g.along / (g.along > 0 ? 84 : 80));

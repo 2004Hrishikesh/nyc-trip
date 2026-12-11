@@ -12,11 +12,11 @@ import { ShaderPass } from 'three/examples/jsm/postprocessing/ShaderPass.js';
 import { OutputPass } from 'three/examples/jsm/postprocessing/OutputPass.js';
 import { CSS } from './style.js';
 
-const V = (x, y, z) => new THREE.Vector3(x, y, z);
-const ease = t => t < .5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2;
-const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
-const mix = (a, b, k) => a + (b - a) * k;
-const esc = t => String(t ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+export const V = (x, y, z) => new THREE.Vector3(x, y, z);
+export const ease = t => t < .5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2;
+export const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+export const mix = (a, b, k) => a + (b - a) * k;
+export const esc = t => String(t ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
 /* ---------- the light of a December day in New York (sunset is about 4:30 PM) ---------- */
 const SKY = [ // minute, top, bottom, sun colour, sun, ambient, elevation, night
@@ -30,26 +30,26 @@ const SKY = [ // minute, top, bottom, sun colour, sun, ambient, elevation, night
   [1065, '#0e1838', '#2c3260', '#9fb0ff', .45, .42, 40, 1],
   [1500, '#070d22', '#1c2446', '#9fb0ff', .45, .4, 40, 1],
 ];
-function skyAt(m) {
+export function skyAt(m) {
   let i = 0; while (i < SKY.length - 2 && SKY[i + 1][0] <= m) i++;
   const a = SKY[i], b = SKY[i + 1], k = clamp((m - a[0]) / (b[0] - a[0]), 0, 1), c = (x, y) => new THREE.Color(x).lerp(new THREE.Color(y), k);
   return { top: c(a[1], b[1]), bottom: c(a[2], b[2]), sun: c(a[3], b[3]), sunI: mix(a[4], b[4], k), amb: mix(a[5], b[5], k), el: mix(a[6], b[6], k), night: mix(a[7], b[7], k) };
 }
-function skyTex(s) {
+export function skyTex(s) {
   const c = document.createElement('canvas'); c.width = 4; c.height = 256; const x = c.getContext('2d');
   const g = x.createLinearGradient(0, 0, 0, 256); g.addColorStop(0, '#' + s.top.getHexString()); g.addColorStop(.62, '#' + s.bottom.getHexString()); g.addColorStop(1, '#' + s.bottom.clone().multiplyScalar(.85).getHexString());
   x.fillStyle = g; x.fillRect(0, 0, 4, 256); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
 }
 
 /* ---------- film look: miniature tilt-shift, warm grade, vignette, grain ---------- */
-const FilmShader = {
-  uniforms: { tDiffuse: { value: null }, amount: { value: 1 }, time: { value: 0 }, vign: { value: 1.1 }, res: { value: new THREE.Vector2(1, 1) }, focus: { value: .52 } },
+export const FilmShader = {
+  uniforms: { tDiffuse: { value: null }, amount: { value: 1 }, time: { value: 0 }, vign: { value: 1.1 }, res: { value: new THREE.Vector2(1, 1) }, focus: { value: .52 }, dark: { value: 0 } },
   vertexShader: 'varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
-  fragmentShader: `uniform sampler2D tDiffuse;uniform float amount,time,vign,focus;uniform vec2 res;varying vec2 vUv;
+  fragmentShader: `uniform sampler2D tDiffuse;uniform float amount,time,vign,focus,dark;uniform vec2 res;varying vec2 vUv;
   float rnd(vec2 c){return fract(sin(dot(c,vec2(12.9898,78.233)))*43758.5453);}
   void main(){float d=abs(vUv.y-focus);float b=smoothstep(.16,.55,d)*amount;vec4 col=vec4(0.);
    for(int i=0;i<16;i++){float a=float(i)*2.39996;float r=sqrt(float(i)+.5)/4.;vec2 o=vec2(cos(a)*res.y/res.x,sin(a))*r*b*.011;col+=texture2D(tDiffuse,vUv+o);}col/=16.;
-   vec3 c=col.rgb;float l=dot(c,vec3(.299,.587,.114));c=mix(vec3(l),c,1.12);c+=vec3(.014,.007,0.)*(1.-clamp(l,0.,1.));
+   vec3 c=col.rgb;float l=dot(c,vec3(.299,.587,.114));c=mix(vec3(l),c,1.12);c+=vec3(.014,.007,0.)*(1.-clamp(l,0.,1.));c=mix(c,c*vec3(.38,.44,.68)+vec3(.0,.01,.03),dark);
    vec2 q=vUv-.5;c*=1.-dot(q,q)*vign;c+=(rnd(vUv*res+fract(time))-.5)*.03;gl_FragColor=vec4(c,1.);}`,
 };
 
@@ -67,11 +67,11 @@ function spotifyApi(cb) {
 }
 
 /* ---------- the movie ---------- */
-class Movie {
+export class Movie {
   constructor(D) {
     fonts();
     this.D = D; this.song = SONGS[D.day % SONGS.length]; this.speed = +(localStorage.getItem('nyc-movie-speed') || 1) || 1; this.cc = localStorage.getItem('nyc-movie-cc') !== '0';
-    const { shots, paths } = screenplay(D); this.shots = shots; this.paths = paths;
+    const { shots, paths } = this.script(D); this.shots = shots; this.paths = paths;
     this.timeline(); this.dom(); this.three(); this.photos();
     this.friends = FRIENDS.map(f => person(f));
     this.i = -1; this.t = 0; this.playing = true; this.last = performance.now();
@@ -79,6 +79,7 @@ class Movie {
     this.loop = this.loop.bind(this); this.raf = requestAnimationFrame(this.loop);
     this.music(this.song);
   }
+  script(D) { return screenplay(D) }
   timeline() {
     // make each shot long enough for its lines
     this.shots.forEach(s => {
@@ -116,7 +117,7 @@ class Movie {
       else if (k === 'cc') { this.cc = !this.cc; b.setAttribute('aria-pressed', this.cc); localStorage.setItem('nyc-movie-cc', this.cc ? '1' : '0') }
       else if (k === 'close') this.close();
       else if (k === 'replay') { q('.nm-end').classList.remove('on'); this.go(0); if (!this.playing) this.toggle() }
-      else if (k === 'nextday' && D.make) { const d = D.make(D.day + 1); if (d) { this.close(); open(d) } }
+      else if (k === 'nextday' && D.make) { const d = D.make(D.day + 1); if (d) { this.close(); window.NYCMovie.open(d) } }
     });
     this.key = e => { if (/INPUT|TEXTAREA/.test(e.target.tagName)) return; if (e.key === 'Escape') this.close(); else if (e.key === ' ') { e.preventDefault(); this.toggle() } else if (e.key === 'ArrowRight') this.go(this.i + 1); else if (e.key === 'ArrowLeft') this.go(this.i - 1) };
     document.addEventListener('keydown', this.key);
@@ -128,7 +129,7 @@ class Movie {
   }
   three() {
     const cv = this.$('.nm-cv'), small = Math.min(innerWidth, innerHeight) < 600;
-    const R = this.renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: true, powerPreference: 'high-performance', preserveDrawingBuffer: false });
+    const R = this.renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: true, powerPreference: 'high-performance', preserveDrawingBuffer: false, logarithmicDepthBuffer: !!this.constructor.REAL });
     R.setPixelRatio(Math.min(devicePixelRatio, small ? 1.5 : 1.75)); R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFSoftShadowMap;
     R.toneMapping = THREE.ACESFilmicToneMapping; R.toneMappingExposure = 1.05; R.outputColorSpace = THREE.SRGBColorSpace;
     this.scene = new THREE.Scene(); this.cam = new THREE.PerspectiveCamera(38, 1, .1, 1600);
@@ -175,7 +176,7 @@ class Movie {
   close() {
     this.dead = true; cancelAnimationFrame(this.raf); removeEventListener('resize', this.resize); document.removeEventListener('keydown', this.key); document.removeEventListener('visibilitychange', this.vis);
     try { this.ctl && this.ctl.destroy() } catch (e) { }
-    this.clear(); this.renderer.dispose(); this.root.remove(); document.documentElement.classList.remove('nm-open'); if (M === this) M = null;
+    this.clear(); this.renderer.dispose(); this.root.remove(); document.documentElement.classList.remove('nm-open'); if (ST.M === this) ST.M = null;
     if (this.D.onClose) this.D.onClose();
   }
   clear() {
@@ -444,7 +445,7 @@ class Movie {
   legLabel(s) {
     const el = this.$('.nm-leg');
     if (s.type === 'walk') el.innerHTML = `<span>🚶</span>${esc(s.label)}${s.names.street ? `<small>${esc(s.names.street)}${s.names.avenue ? ' · ' + esc(s.names.avenue) : ''}</small>` : ''}`;
-    else if (s.type === 'platform' || s.type === 'ride') { const g = s.line; el.innerHTML = `<i class="nm-lb" style="background:${g.col};color:${g.tc || '#fff'}">${esc(g.line || 'M')}</i>${esc(g.from)} → ${esc(g.to)}<small>${g.stops ? `${g.stops} ${g.stops === 1 ? 'stop' : 'stops'}` : ''}${s.above ? ' · above ground' : ''}</small>` }
+    else if (s.type === 'platform' || s.type === 'ride') { const g = s.line; el.innerHTML = `<i class="nm-lb" style="background:${g.col};color:${g.tc || '#fff'}">${esc(g.line || 'M')}</i>${g.dir ? `${esc(g.dir)} · ` : ''}${esc(g.from)} → ${esc(g.to)}<small>${g.toward ? `toward ${esc(g.toward)} · ` : ''}${g.stops ? `${g.stops} ${g.stops === 1 ? 'stop' : 'stops'}` : ''}${s.above ? ' · above ground' : ''}</small>` }
     else el.innerHTML = '';
     el.classList.toggle('on', !!el.innerHTML);
   }
@@ -558,6 +559,4 @@ function booth(sc, x, z, N) { const g = grp(sc, x, 0, z); add(g, box(4, 2.6, 3, 
 function trees(sc, r, N, snow, z0 = 0) { for (let i = 0; i < 30; i++) { const x = (r() < .5 ? -1 : 1) * (8 + r() * 30), z = z0 + 20 - r() * 90; SET.tree(sc, x, z, r, r() < .3, N, snow) } }
 function windowsDisplay(sc, N) { [-1, 1].forEach(sd => { for (let i = 0; i < 3; i++) { const g = grp(sc, sd * 9.3, 0, 6 - i * 9); add(g, box(.3, 3.2, 5, .1), clay(N ? '#ffe9c2' : '#f6efe2', { e: N ? 1.4 : .5 }), 0, 1.9, 0, { cast: false }); add(g, cone(.9, 2.2, 10), clay('#1d5a33'), -sd * .6, 1.4, -1); for (let k = 0; k < 3; k++) add(g, box(.6, .6, .6, .05), clay(['#c0392b', '#2980b9', '#f1c40f'][k]), -sd * .7, .6, k - .5) } }) }
 
-let M = null;
-export function open(D) { if (M) M.close(); M = new Movie(D); return M }
-window.NYCMovie = { open, songs: SONGS, openUrl, current: () => M };
+export const ST = { M: null };
