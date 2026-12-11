@@ -75,10 +75,13 @@ h3{font-size:19px;margin:0;line-height:1.25}
 .mstyle button{border:0;background:none;color:#fff;font-weight:700;font-size:14px;min-height:38px;padding:0 14px;border-radius:99px}
 .mstyle button[aria-pressed=true]{background:var(--taxi);color:#111}
 .tourgo{position:absolute;left:12px;bottom:28px;z-index:700;display:flex;align-items:center;gap:12px;border:0;border-radius:99px;background:#0b0b0b;color:#fff;padding:8px 20px 8px 8px;min-height:56px;box-shadow:0 8px 24px rgba(0,0,0,.4);text-align:left}
+.tourgo.loading .pl{animation:tgspin 1s linear infinite}@keyframes tgspin{to{transform:rotate(360deg)}}
 .tourgo .pl{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:var(--taxi)}
 .tourgo b{display:block;font-size:16px}
 .tourgo small{display:block;color:#bbb;font-size:13px}
 .tourgo:hover{background:#1c1c1c}
+.tourstep{position:absolute;left:12px;bottom:92px;z-index:700;border:0;border-radius:99px;background:#0b0b0bcc;color:#fff;padding:0 14px;min-height:36px;font-size:13px;font-weight:700;box-shadow:0 4px 14px rgba(0,0,0,.35)}
+.tourstep:hover{background:#1c1c1c}
 .tour{position:absolute;left:12px;bottom:28px;z-index:800;width:min(430px,calc(100% - 24px));max-height:calc(100% - 70px);overflow-y:auto;background:#0b0b0b;color:#fff;border:2px solid var(--taxi);border-radius:14px;box-shadow:0 14px 40px rgba(0,0,0,.5);display:none;touch-action:pan-y}
 .tour.on{display:block}
 .tour .prog{display:flex;gap:3px;padding:12px 14px 0}
@@ -287,7 +290,7 @@ footer p{color:#bdbdbd;font-size:14px}
 .toast button{background:var(--taxi);color:#111;border:0;border-radius:6px;min-height:40px;padding:0 14px;font-weight:700}
 @media(max-width:1000px){.mapgrid{grid-template-columns:minmax(0,1fr);height:auto;min-height:0}.mapwrap{height:min(58svh,520px);min-height:400px}.side{border-left:0;overflow:visible}.rgrid,.sgrid,.spgrid{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.money .wrap{grid-template-columns:minmax(0,1fr)}.addf{grid-template-columns:minmax(0,1fr) auto}.addf button{grid-column:1/-1}.sched li{grid-template-columns:4.8em minmax(0,1fr) auto}.tbl{font-size:13px}.tbl td,.tbl th{padding:6px 4px}.hide-s{display:none}}
-@media(max-width:600px){.tour{left:8px;right:8px;bottom:8px;width:auto;max-height:calc(100% - 64px)}.tourgo{left:8px;bottom:16px}.mstyle{top:8px;right:8px}.mstyle button{padding:0 10px}}
+@media(max-width:600px){.tour{left:8px;right:8px;bottom:8px;width:auto;max-height:calc(100% - 64px)}.tourgo{left:8px;bottom:16px}.tourstep{left:8px;bottom:80px}.mstyle{top:8px;right:8px}.mstyle button{padding:0 10px}}
 @media(prefers-reduced-motion:reduce){#wheel{transition-duration:.01s}.pulse,.ants,.tour .bd.anim{animation:none}}
 </style>
 </head>
@@ -316,7 +319,7 @@ footer p{color:#bdbdbd;font-size:14px}
     <div class="mapwrap">
       <div id="map" class="map" role="region" aria-label="Map of Manhattan with each day's route"></div>
       <div class="mstyle" role="group" aria-label="Map style"><button data-act="mst" data-m="day">Day map</button><button data-act="mst" data-m="night">Night map</button></div>
-      <button class="tourgo" id="tourgo" data-act="tour"></button>
+      <button class="tourgo" id="tourgo" data-act="movie"></button><button class="tourstep" id="tourstep" data-act="tour">Stop by stop</button>
       <section class="tour" id="tour" aria-live="polite" aria-label="Stop by stop"></section>
     </div>
     <aside class="side">
@@ -893,7 +896,28 @@ const dirUrl=(f,v,l)=>f?`https://www.google.com/maps/dir/?api=1&origin=${f.lat},
 function renderTourGo(){
   const b=$('#tourgo');if(!b)return;b.style.display=T.on?'none':'';
   const td=todayIdx(),d=td>=0?td:(S.filter==='all'?0:S.filter);
-  b.innerHTML=`<span class="pl" style="color:#111">${ICON.play}</span><span><b>${td>=0?'Start today’s plan':`Walk through Day ${d+1}`}</b><small>Then press Next to go stop by stop</small></span>`;
+  const sg=SONGS_LITE[d%SONGS_LITE.length];
+  b.innerHTML=`<span class="pl" style="color:#111">${ICON.play}</span><span><b>Walk through Day ${d+1}</b><small>🎬 The movie, with ♪ ${esc(sg)}</small></span>`;
+  b.dataset.d=d;const st=$('#tourstep');if(st)st.style.display=T.on?'none':'';
+}
+// ---------- the day movie: clay versions of the three of you, the real streets and trains, a New York song per day ----------
+const SONGS_LITE=['Empire State of Mind','No Sleep Till Brooklyn','N.Y. State of Mind','New York, New York','The Message','New York State of Mind','Take the “A” Train','I’ll Be There for You','Empire State of Mind (Part II)'];
+function movieData(d){
+  if(d<0||d>=S.days)return null;const p=plan(d);if(!p.st.length)return null;
+  const wx=WX[iso(dayDate(d))];
+  return {day:d,days:S.days,date:fmtD(dayDate(d),{weekday:'short',month:'short',day:'numeric'}),title:TRIP.days[d]?.title||`Day ${d+1}`,
+    people:S.people.slice(0,3),home:p.home?{name:p.home.name,lat:p.home.lat,lng:p.home.lng}:null,beg:S.beg,end:p.end,arr:p.arr,walkMi:f1(mi(p.walk)),
+    color:dc(d),ink:dt(d),snow:!!(wx&&wx.code!=null&&wcode(wx.code)[1]==='snow'),
+    stops:p.st.map(s=>({name:s.name,kind:s.kind||s.src||'',lat:+s.lat,lng:+s.lng,desc:s.desc||'',uniq:s.uniq||'',tip:s.tip||'',photo:s.photo||'',veg:s.veg||'',film:TRIP.FILM[s.name]||'',wiki:s.wiki||'',mins:+s.mins||0})),
+    legs:p.legs.map(l=>({mode:l.mode,t:l.t,km:l.km,dep:l.dep,r:l.r||null,a:{lat:l.a.lat,lng:l.a.lng},b:{lat:l.b.lat,lng:l.b.lng}})),
+    photo:s=>s.wiki?NYC3D.wiki(s.wiki).then(w=>w&&(w.thumb||w.img)):null,
+    make:(n,peek)=>movieData(n)};
+}
+let movieLoading=null;
+function loadMovie(){return window.NYCMovie?Promise.resolve():movieLoading||(movieLoading=new Promise((ok,no)=>{const s=document.createElement('script');s.src='movie.js?v=1';s.onload=ok;s.onerror=()=>{movieLoading=null;no()};document.head.appendChild(s)}))}
+function playMovie(d){
+  const b=$('#tourgo');if(b)b.classList.add('loading');
+  loadMovie().then(()=>{const D=movieData(d);if(D)NYCMovie.open(D)}).catch(()=>alert('The movie did not load. Check your connection and try again.')).finally(()=>b&&b.classList.remove('loading'));
 }
 function startTour(id){
   const Q=seq();if(!Q.length)return;
@@ -952,6 +976,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(
   if(a==='whide'){S.wayHide=[...new Set([...(S.wayHide||[]),b.dataset.n])];save();renderAll();return}
   if(a==='wunhide'){S.wayHide=[];save();renderAll();return}
   if(a==='wdel'){S.myWay=(S.myWay||[]).filter(x=>x.name!==b.dataset.n);save();renderAll();return}
+  if(a==='movie'){playMovie(+b.dataset.d||0);return}
   if(a==='tour')startTour();
   else if(a==='go')startTour(b.dataset.id);
   else if(a==='tclose')stopTour();
@@ -981,6 +1006,7 @@ window.addEventListener('hashchange',route);
 
 function renderAll(fit){renderHeader();renderSide();drawMap(fit);if(T.on)renderTour(false);renderSpots();renderCheck();renderWx();renderSplit()}
 fillSettings();renderAll();wantRoutes();route();loadWeather(false);
+{const m=new URLSearchParams(location.search).get('movie');if(m)playMovie(Math.max(0,(+m||1)-1))}
 }
 </script>
 </body>

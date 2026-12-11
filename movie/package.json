@@ -1,0 +1,12 @@
+{
+  "name": "nyc-trip-movie",
+  "private": true,
+  "description": "Builds ../movie.js, the claymation-style day movie, from src/. Run: npm install && npm run build",
+  "scripts": {
+    "build": "esbuild src/main.js --bundle --minify --format=iife --target=es2020 --outfile=../movie.js --legal-comments=eof"
+  },
+  "devDependencies": {
+    "esbuild": "^0.24.0",
+    "three": "^0.180.0"
+  }
+}
