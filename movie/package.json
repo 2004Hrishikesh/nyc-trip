@@ -6,8 +6,10 @@
     "build": "esbuild src/entry.js --bundle --minify --format=iife --target=es2020 --outfile=../movie.js --legal-comments=eof"
   },
   "devDependencies": {
-    "3d-tiles-renderer": "^0.5.4",
+    "@mapbox/vector-tile": "^3.0.0",
     "esbuild": "^0.24.0",
+    "pbf": "^5.2.1",
+    "pmtiles": "^4.5.0",
     "three": "^0.180.0"
   }
 }
