@@ -123,6 +123,10 @@ dialog dd{margin:0}
 @media(max-width:760px){.card{grid-template-columns:minmax(0,1fr)}.card .ph{min-height:190px}.step{grid-template-columns:4.6em minmax(0,1fr);gap:10px}.step::before{left:calc(4.6em + 4px)}.card,.leg{margin-left:14px}.step .tm{font-size:15px}.figs{margin-left:0}}
 @media(max-width:600px){.hero{height:auto;min-height:0;display:flex;flex-direction:column}#map{position:relative;height:56svh;min-height:360px;order:1}.callout{position:relative;left:0;top:0;width:auto;border-radius:0;border-width:0 0 2px;order:2;box-shadow:none}.ctrl{position:relative;left:auto;bottom:auto;transform:none;order:3;margin:10px auto 14px;width:max-content}.callout .ph{height:150px}dialog dl{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+.movieb{display:grid;grid-template-columns:auto 1fr;column-gap:12px;align-items:center;margin-top:14px;padding:10px 18px 10px 10px;border-radius:99px;background:#0b0b0b;color:#fff;text-decoration:none;width:max-content;max-width:100%;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.movieb span{grid-row:span 2;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#fccc0a;color:#111}
+.movieb small{color:#bbb;font-size:13px}
+.movieb:hover{background:#1c1c1c}
 </style>
 </head>
 <body>
@@ -178,7 +182,8 @@ const shotsList=ST.filter(s=>s.shot&&s.photo).slice(0,3);
 const extraShots=shotsList.length<3?ST.filter(s=>s.photo&&!s.shot).slice(0,3-shotsList.length):[];
 const SHOTS=[...shotsList,...extraShots];
 $('#top').innerHTML=`<i class="b" style="background:${dc(D)};color:${dt(D)}">${D+1}</i><div><h1>${esc(meta.title)}</h1><p class="date">${esc(date.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric'}))}</p></div>
- <div class="figs"><div><b>${ST.length}</b><span>stops</span></div><div><b>${clock(S.beg)}</b><span>${H?'leave home':'start'}</span></div><div><b>${clock(P.end)}</b><span>${H?'back home':'done'}</span></div><div><b>${mi(P.walk)} mi</b><span>on foot</span></div></div>`;
+ <div class="figs"><div><b>${ST.length}</b><span>stops</span></div><div><b>${clock(S.beg)}</b><span>${H?'leave home':'start'}</span></div><div><b>${clock(P.end)}</b><span>${H?'back home':'done'}</span></div><div><b>${mi(P.walk)} mi</b><span>on foot</span></div></div>
+ <a class="movieb" href="index.html?movie=${D+1}#map"><span aria-hidden="true">▶</span><b>Watch the Day ${D+1} movie</b><small>The three of you, every stop, with a New York song</small></a>`;
 $('#crumbs').innerHTML=`<a class="home" href="index.html#map">All days</a>`+Array.from({length:S.days},(_,i)=>`<a href="day.html?d=${i+1}"${i===D?' aria-current="page"':''}><i class="b" style="background:${dc(i)};color:${dt(i)}">${i+1}</i>${esc(new Date(date.getFullYear(),date.getMonth(),date.getDate()-D+i).toLocaleDateString('en-US',{weekday:'short'}))}</a>`).join('');
 $('#blurb').textContent=meta.blurb;
 
@@ -232,7 +237,7 @@ let map=null,cur=-1,timer=null,mks=[],mvGen=0;
 const steps=ST.map((s,i)=>({s,i}));
 function callout(){
   const c=$('#callout');
-  if(cur<0){c.innerHTML=`<div class="in"><h2>${esc(meta.title)}</h2><p>${esc(meta.blurb)}</p><p class="when" style="margin-top:10px">${ST.length} stops, ${clock(S.beg)} to ${clock(P.end)}</p><div class="acts"><button class="pill solid" id="startb">Fly through the day</button></div></div>`;$('#startb').onclick=()=>step(0);return}
+  if(cur<0){c.innerHTML=`<div class="in"><h2>${esc(meta.title)}</h2><p>${esc(meta.blurb)}</p><p class="when" style="margin-top:10px">${ST.length} stops, ${clock(S.beg)} to ${clock(P.end)}</p><div class="acts"><a class="pill solid" href="index.html?movie=${D+1}#map">▶ Watch the movie</a><button class="pill" id="startb">Fly through the day</button></div></div>`;$('#startb').onclick=()=>step(0);return}
   const s=ST[cur],l=legOf(cur);
   c.innerHTML=`<div class="ph" data-ph="${s.id}"><span>What you'll see</span></div><div class="in"><h2><span class="num">${cur+1}</span>${esc(s.name)}</h2><p class="when">${clock(P.arr[cur])}${l?`, ${l.mode==='walk'?'walk':'subway'} ${hm(l.t)} from ${cur?esc(ST[cur-1].name):'home'}`:''}</p>${l&&l.r?`<p class="how2">${NYC3D.stepsHTML(l,esc)}</p>`:''}<p>${esc(s.desc||'')}</p>${s.tip?`<div class="gtk"><b>Good to know</b>${esc(s.tip)}</div>`:''}<div class="acts"><button class="pill solid" data-open="${s.id}">All about it</button><a class="pill" href="#s-${s.id}">In the timeline</a></div></div>`;
   const ph=c.querySelector('[data-ph]');photo(s,w=>{if(w&&w.thumb&&ph.isConnected)ph.style.backgroundImage=bg(w.thumb)});
