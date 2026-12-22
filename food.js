@@ -628,7 +628,7 @@ const root=document.querySelector('#foodRoot');
 function show(){
  if(!root)return;
  const filtered=list(day).filter(p=>(kind==='All'||kind===p.type)&&(cap===0||p.price<=cap)&&(!veggie||p.veg)&&(!selected||qty(p))&&(!top||p.rating>=4.5));
- root.innerHTML=`<div class="foodBanner"><div class="kicker">NYC · Dec 25 – Jan 2 · ${places.length} places</div><h2>What to eat on the way</h2><p>Pick a day or build a food budget for three.</p></div>
+ root.innerHTML=`<div class="foodBanner"><div class="kicker">NYC · Dec 25 – Jan 2 · ${places.length} places</div><h2>What to eat on the way</h2><p>Pick a day or plan for three. <a href="#split">Personal budget →</a></p></div>
  <div class="controls"><div class="fbar">
  <label>Route<select id="fdDay"><option value="0">All nine days</option>${dates.map((d,i)=>`<option value="${i+1}" ${i+1===day?'selected':''}>${d} · ${areas[i]}</option>`).join('')}</select></label>
  <label>Order<select id="fdKind">${['All','Lunch','Dinner','Cocoa','Ice cream','Bakery'].map(k=>`<option ${kind===k?'selected':''}>${k}</option>`).join('')}</select></label>
