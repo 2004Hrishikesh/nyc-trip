@@ -290,7 +290,38 @@ footer p{color:#bdbdbd;font-size:14px}
 @media(max-width:600px){.tour{left:8px;right:8px;bottom:8px;width:auto;max-height:calc(100% - 64px)}.tourgo{left:8px;bottom:16px}.mstyle{top:8px;right:8px}.mstyle button{padding:0 10px}}
 @media(prefers-reduced-motion:reduce){#wheel{transition-duration:.01s}.pulse,.ants,.tour .bd.anim{animation:none}}
 </style>
-</head>
+<style>
+.dispatch{background:#102641;color:#f6fbff;padding:15px 16px;border-radius:14px;margin:12px 0;font:14px/1.48 Inter,system-ui,sans-serif;text-align:left;overflow-wrap:anywhere}
+.dispatch strong{color:#fcd36b;font-size:11px;letter-spacing:1.3px;text-transform:uppercase}
+.dispatch .forecast{font-weight:750;font-size:17px;margin:4px 0}
+.dispatch small{display:block;color:#bdd1e6;font-size:12px;margin-top:6px}
+.dispatch label,.dispatch summary{display:block;margin:10px 0 0;cursor:pointer;font-weight:650}
+.dispatch summary{display:list-item}
+.dispatch button,.dispatch input{border:0;border-radius:7px;background:#fff;color:#132942;padding:7px;margin:3px;font-size:14px;min-height:36px}
+.dispatch button{background:#fcd36b;font-weight:bold;cursor:pointer}
+.dispatch .line{display:flex;align-items:center;flex-wrap:wrap;gap:4px;border-top:1px solid #ffffff32;padding:7px 0}
+.dispatch .line span{flex:1;min-width:98px}
+.dispatch .alert,.alertTime{color:#ffb699;font-weight:bold;display:block;margin:6px 0}
+.stopNote{display:block;color:#156353;background:#e8f5ee;width:fit-content;font:600 12px/1.6 system-ui;padding:1px 6px;border-radius:5px;margin:3px 0}
+.stopNote.miss{background:#ffe6d7;color:#932b0a}
+</style><style>
+body .onway .wk,body .onway .wk *{white-space:normal;overflow-wrap:anywhere;min-width:0;max-width:100%}
+.dayh{flex-wrap:wrap}.dayh .meta{white-space:normal}
+.stops li>.hw{color:var(--mute);opacity:1}
+.stops li>.hw *{opacity:1}
+.step .leg,.step .leg>*{min-width:0;overflow-wrap:anywhere}
+.step .leg .lr,.step .leg .lw,.step .leg .lsteps{max-width:100%;white-space:normal;min-width:0}
+@media(max-width:720px){
+.hero .ctrl{max-width:calc(100% - 16px);gap:5px;flex-wrap:wrap;justify-content:center}.hero .ctrl button{width:40px;height:40px}.hero .ctrl button.go{width:auto;padding:0 9px}.hero .ctrl .pos{padding:0 4px}
+.stops li{grid-template-columns:15px 19px minmax(0,1fr);padding:10px 0;border-bottom:1px solid var(--line);gap:4px 7px}
+.stops .ctl{grid-column:3;grid-row:3;gap:8px}
+.stops li>.hw{grid-column:3;grid-row:2;margin:1px 0 6px}
+.stops .go{font-weight:700}.stops .ctl select{width:88px}
+.step,.step .card,.step .card .in,.step .leg{min-width:0;overflow-wrap:anywhere}
+.step .leg{display:block}.step .leg .lsteps{display:flex}
+.dispatch .line input{width:116px}
+}
+</style></head>
 <body>
 <header class="sign">
   <div class="rule"></div>
@@ -329,7 +360,7 @@ footer p{color:#bdbdbd;font-size:14px}
       <div id="chips" class="chips" role="group" aria-label="Show days"></div>
       <nav class="dlinks" id="dlinks" aria-label="Day pages"></nav>
       <div id="daylist"></div>
-      <p class="note">The starting itinerary is a sample. Drag stops by the handle to reorder or move them to another day, and tap a name to fly there.</p>
+      <p class="note">Check timed entries against your tickets. Drag stops by the handle to reorder or move them to another day, and tap a name to fly there.</p>
     </aside>
   </div>
 </section>
@@ -408,7 +439,7 @@ footer p{color:#bdbdbd;font-size:14px}
       <div class="sgrid2">
         <label>First day<input type="date" id="sstart"></label>
         <label>Number of days<input type="number" id="sdays" min="1" max="10"></label>
-        <label>Start each day at<input type="time" id="sbeg"></label>
+        <label>Override all departures<input type="time" id="sbeg"></label>
         <label>Traveller 1<input id="sp0"></label>
         <label>Traveller 2<input id="sp1"></label>
         <label>Traveller 3<input id="sp2"></label>
@@ -419,7 +450,7 @@ footer p{color:#bdbdbd;font-size:14px}
       <div class="row">
         <button class="btn y" id="scopy" type="button">Copy share code</button>
         <button class="btn ghost" id="sload" type="button">Load share code</button>
-        <button class="btn ghost" id="sreset" type="button">Reset to sample</button>
+        <button class="btn ghost" id="sreset" type="button">Reset trip and expenses</button>
       </div>
       <textarea id="scode" aria-label="Share code" style="margin-top:10px;display:none" placeholder="Paste a share code here, then press Load share code again"></textarea>
       <p id="smsg"></p>
@@ -430,10 +461,10 @@ footer p{color:#bdbdbd;font-size:14px}
 <div class="toast" id="toast" role="status"><span id="tmsg"></span><button id="tundo">Undo</button></div>
 
 <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
-<script src="trip-data.js?v=12"></script>
-<script src="way.js?v=12"></script>
-<script src="routes.js?v=12"></script>
-<script src="nyc3d.js?v=12"></script>
+<script src="trip-data.js?v=13"></script>
+<script src="way.js?v=13"></script>
+<script src="routes.js?v=13"></script>
+<script src="nyc3d.js?v=13"></script>
 <script>if(window.NYC3D){const st=document.createElement('style');st.textContent=NYC3D.PIN_CSS+NYC3D.ROUTE_CSS+WAY_CSS;document.head.appendChild(st)}</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Sortable/1.15.2/Sortable.min.js"></script>
 <script>
@@ -456,18 +487,41 @@ const dayB=(i,cls='')=>bullet(i+1,dc(i),dt(i),cls);
 
 // ---------- sample data ----------
 const HOME={name:'near 125 St station',lat:40.8155,lng:-73.9584};
+
+const timeVal=n=>[Math.floor(n/60)%24,n%60].map(x=>String(x).padStart(2,'0')).join(':');
+function note(s,t){
+ const a=[clock(t),s.flex?'Optional':'',s.outdoor?'Outdoors':'',s.view?'Check visibility':'',s.lock!=null?'Locked '+clock(s.lock):s.target&&!TRIP.late(s,t)?'Timed':s.target?'Aim for '+clock(s.at):''];
+ if(TRIP.late(s,t))a.push('Late by '+(Math.round(t)-TRIP.deadline(s))+' min');
+ return '<span class="stopNote '+(TRIP.late(s,t)?'miss':'')+'">'+a.filter(Boolean).join(' · ')+'</span>';
+}
+function brief(n,p,wx,edit){
+ if(!edit)try{const cache=JSON.parse(localStorage.getItem('week-weather'));if(cache.start===S.start&&Date.now()-cache.at<3600000)wx=cache.days[n]}catch{}
+ const m=TRIP.days[n],holiday=m&&S.start===TRIP.START&&S.planVer===8;
+ const live=wx?.src==='fc',wet=live&&wx.pp>=45;
+ const temp=f=>Math.round((f-32)*5/9);
+ const alerts=p.st.map((s,j)=>TRIP.late(s,p.arr[j])?'<div class="alert">'+esc(s.name)+' · arrival '+clock(p.arr[j])+' misses '+clock(TRIP.deadline(s))+'. Leave earlier or trim a stop.</div>':'').join('');
+ return `<section class="dispatch"><strong>${holiday?m.crowd+' · crowd estimate':'Day '+(n+1)} </strong>
+ ${live?`<div class="forecast">${temp(wx.lo)}–${temp(wx.hi)}°C · ${wx.pp}% precipitation</div><small>Open-Meteo forecast</small>`:holiday?`<div class="forecast">${m.weather}</div><small>Forecast saved Dec 22 · check again before leaving</small>`:''}
+ ${holiday?'<div style="margin-top:9px">'+m.advice+'</div>':''}
+ ${wet&&p.st.some(s=>s.outdoor)?'<div class="alert">Pack the umbrella and check outdoor openings.</div>':''}
+ ${wet&&p.st.some(s=>s.view)?'<div class="alert">Check skyline visibility before paying.</div>':''}
+ ${alerts}
+ ${edit?`<label>Leave at <input type="time" data-start="${n}" value="${timeVal(TRIP.begin(S,n))}"></label>
+ <details data-book="${n}"><summary>Arrival locks · ${p.st.filter(s=>s.lock!=null).length} set</summary><small>Set the time you need to be there, including early entry. This keeps the target fixed and flags delays. No tickets are purchased.</small>
+ ${p.st.map((s,j)=>`<div class="line"><span>${esc(s.name)}</span><input type="time" aria-label="Arrival for ${esc(s.name)}" data-index="${S.stops.indexOf(s)}" value="${timeVal(s.lock??(s.at||Math.round(p.arr[j])))}"><button data-pin="${S.stops.indexOf(s)}">${s.lock!=null?'Unlock':'Lock'}</button></div>`).join('')}</details>`:''}
+ <small>${S.planVer===8?'Includes a 15% travel buffer. ':''}Times are estimates. Confirm opening hours and tickets.</small></section>`;
+}
 function sample(){
   const stops=TRIP.seedStops(uid);
-  return {v:1,planVer:7,start:TRIP.START,days:9,beg:TRIP.BEGIN,mapStyle:'night',people:['You','Friend 2','Friend 3'],filter:'all',stops,
+  return {v:1,planVer:8,start:TRIP.START,days:9,beg:TRIP.BEGIN,mapStyle:'night',people:['You','Friend 2','Friend 3'],filter:'all',stops,
     cands:[{id:uid(),url:'',cap:'Best pastry and coffee near Columbia, students studying for hours',name:'Hungarian Pastry Shop',addr:'1030 Amsterdam Avenue, Morningside Heights, Manhattan',lat:40.8037,lng:-73.9637,status:'pending'}],
-    exp:[{id:uid(),d:'Hotel deposit',a:1260,c:'Stay',p:0,s:[0,1,2],sm:1},{id:uid(),d:'Yellow cab from JFK',a:88,c:'Transit',p:1,s:[0,1,2],sm:1},{id:uid(),d:'Momos in Jackson Heights',a:31.5,c:'Food',p:2,s:[0,1,2],sm:1},{id:uid(),d:'Top of the Rock tickets',a:90,c:'Tickets',p:0,s:[0,1],sm:1}],
+    exp:[],
     spins:[],home:{...HOME},useHome:true};
 }
 let S;
 try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){S=null}
 if(!S||S.v!==1)S=sample();
 if(!S.home){S.home={...HOME};S.useHome=true}
-if((S.planVer||0)<2){const keep=S.stops.filter(x=>x.src);S.stops=[...TRIP.seedStops(uid),...keep];S.planVer=2;S.beg=TRIP.BEGIN;S.days=Math.max(S.days,7);S.mapStyle='night'}
 TRIP.migrate(S,uid);if(!S.mapStyle)S.mapStyle='night';
 S.cands=S.cands.filter(c=>!(c.status==='pending'&&S.stops.some(x=>x.name===c.name)));if(!S.cands.length)S.cands.push({id:uid(),url:'',cap:'Best pastry and coffee near Columbia, students studying for hours',name:'Hungarian Pastry Shop',addr:'1030 Amsterdam Avenue, Morningside Heights, Manhattan',lat:40.8037,lng:-73.9637,status:'pending'});
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
@@ -488,18 +542,12 @@ const dayOpts=sel=>Array.from({length:S.days},(_,i)=>`<option value="${i}"${i===
 const hav=(a,b)=>{const R=6371,r=x=>x*Math.PI/180,dLa=r(b.lat-a.lat),dLo=r(b.lng-a.lng);const h=Math.sin(dLa/2)**2+Math.cos(r(a.lat))*Math.cos(r(b.lat))*Math.sin(dLo/2)**2;return 2*R*Math.asin(Math.sqrt(h))};
 const dayStops=d=>S.stops.filter(s=>s.day===d);
 function plan(d){
-  const st=dayStops(d),legs=[],home=S.useHome&&S.home&&st.length?S.home:null;let walk=0,travel=0,visit=0,wait=0;
-  const pts=home?[home,...st,home]:st;
-  for(let i=1;i<pts.length;i++){
-    const leg=NYC3D.leg(pts[i-1],pts[i]);
-    legs.push(leg);walk+=leg.w;travel+=leg.t;
-  }
-  const arr=[];let t=S.beg,li=0;
-  st.forEach((s,i)=>{visit+=(+s.mins||0);if(home||i){legs[li].dep=t;t+=legs[li++].t}if(s.at&&t<s.at){wait+=s.at-t;t=s.at}arr.push(t);t+=(+s.mins||0)});
-  if(home&&st.length){legs[li].dep=t;t+=legs[li].t}
-  const end=st.length?t:S.beg,total=end-S.beg,wx=WX[iso(dayDate(d))];
+  const {st,legs,arr,home,end,walk}=TRIP.computeDay(S,d);
+  const travel=legs.reduce((a,l)=>a+l.t,0),visit=st.reduce((a,s)=>a+(+s.mins||0),0);
+  const total=end-TRIP.begin(S,d),wait=total-travel-visit,wx=WX[iso(dayDate(d))];
   const warns=[];let level='ok';
   const bump=l=>{if(l==='over'||(l==='full'&&level==='ok'))level=l};
+  st.forEach((s,i)=>{if(TRIP.late(s,arr[i])){warns.push(s.name+" misses "+clock(TRIP.deadline(s))+". Adjust departure or remove an earlier stop.");bump("over")}});
   if(end>23.5*60){warns.push(`Back home at ${clock(end)}. Cut a stop or shorten visits.`);bump('over')}
   else if(end>22.5*60){warns.push(`Late one: back around ${clock(end)}.`);bump('full')}
   if(mi(walk)>9){warns.push(`${f1(mi(walk))} miles on foot is a lot in winter.`);bump('over')}
@@ -572,6 +620,7 @@ function drawMap(fit){
     const b=pts.reduce((b,p)=>b.extend(p),new maplibregl.LngLatBounds(pts[0],pts[0]));
     map.fitBounds(b,{padding:{top:70,bottom:100,left:50,right:50},maxZoom:15.5,pitch:night?50:0,bearing:night?NYC3D.BEARING:0,duration:shownMap?900:0});lastFit=key}
 }
+function hasBackup(){try{return !!localStorage.getItem(KEY+'-previous')}catch{return false}}
 function renderSide(){
   {const v=$('#addday').value;$('#addday').innerHTML='<option value="auto">Best day</option>'+dayOpts(-1);if(v)$('#addday').value=v}
   $('#dlinks').innerHTML='<span>Day pages</span>'+Array.from({length:S.days},(_,i)=>`<a href="day.html?d=${i+1}" title="${esc(TRIP.days[i]?.title||'Day '+(i+1))}">${dayB(i)}</a>`).join('');
@@ -581,9 +630,10 @@ function renderSide(){
   for(let d=0;d<S.days;d++){
     if(S.filter!=='all'&&S.filter!==d)continue;
     const p=plan(d);
-    h+=`<div class="day"><div class="dayh">${dayB(d)}<h3>${esc(fmtD(dayDate(d)))}</h3><a class="dpl" href="day.html?d=${d+1}">Day page</a><span class="meta">${p.st.length} stops, home ${clock(p.end)}</span></div>${TRIP.days[d]?`<span class="dtitle">${esc(TRIP.days[d].title)}</span>`:''}`;
+    h+=`<div class="day"><div class="dayh">${dayB(d)}<h3>${esc(fmtD(dayDate(d)))}</h3><a class="dpl" href="day.html?d=${d+1}">Day page</a><span class="meta">${p.st.length} stops, home ${clock(p.end)}</span></div>${S.planVer===8&&TRIP.days[d]?`<span class="dtitle">${esc(TRIP.days[d].title)}</span>`:''}`;
+    h+=brief(d,p,WX[iso(dayDate(d))],true);
     const curId=T.on?curStep()?.s?.id:null;
-    h+=`<ol class="stops" data-day="${d}">${p.st.map((s,i)=>`<li data-id="${s.id}" class="${s.id===curId?'on':''}${s.done?' done':''}"><span class="grip" title="Drag to reorder"><svg width="10" height="16" viewBox="0 0 10 16" aria-hidden="true"><g fill="currentColor"><circle cx="2" cy="2" r="1.6"/><circle cx="8" cy="2" r="1.6"/><circle cx="2" cy="8" r="1.6"/><circle cx="8" cy="8" r="1.6"/><circle cx="2" cy="14" r="1.6"/><circle cx="8" cy="14" r="1.6"/></g></svg></span><span class="n">${i+1}</span><span><button class="go" data-act="go" data-id="${s.id}">${esc(s.name)}${s.src?`<small>${esc(s.src)}</small>`:''}</button></span><span class="ctl">
+    h+=`<ol class="stops" data-day="${d}">${p.st.map((s,i)=>`<li data-id="${s.id}" class="${s.lock!=null?'pinned ':''}${s.id===curId?'on':''}${s.done?' done':''}"><span class="grip" title="Drag to reorder"><svg width="10" height="16" viewBox="0 0 10 16" aria-hidden="true"><g fill="currentColor"><circle cx="2" cy="2" r="1.6"/><circle cx="8" cy="2" r="1.6"/><circle cx="2" cy="8" r="1.6"/><circle cx="8" cy="8" r="1.6"/><circle cx="2" cy="14" r="1.6"/><circle cx="8" cy="14" r="1.6"/></g></svg></span><span class="n">${i+1}</span><span><button class="go" data-act="go" data-id="${s.id}">${esc(s.name)}${note(s,p.arr[i])}${s.src?`<small>${esc(s.src)}</small>`:''}</button></span><span class="ctl">
       <button class="ib" data-act="up" data-id="${s.id}" aria-label="Move ${esc(s.name)} earlier">↑</button><button class="ib" data-act="dn" data-id="${s.id}" aria-label="Move ${esc(s.name)} later">↓</button>
       <select data-act="mv" data-id="${s.id}" aria-label="Day for ${esc(s.name)}">${Array.from({length:S.days},(_,j)=>`<option value="${j}"${j===d?' selected':''}>Day ${j+1}</option>`).join('')}</select>
       <button class="ib" data-act="del" data-id="${s.id}" aria-label="Remove ${esc(s.name)}">×</button></span>${legMini(p.home?p.legs[i]:p.legs[i-1])}</li>`).join('')}</ol>${p.st.length?'':'<p class="empty">Nothing planned yet. Drag a stop here, add a place above or spin the roulette.</p>'}`;
@@ -591,8 +641,8 @@ function renderSide(){
     if(p.st.length)h+=waysBox(d,p)+lateBox(d);
     h+='</div>';
   }
-  $('#daylist').innerHTML=h;
-  if(window.Sortable)document.querySelectorAll('#daylist ol.stops').forEach(ol=>Sortable.create(ol,{group:'stops',handle:'.grip',animation:160,ghostClass:'ghost',onEnd:fromDom}));
+  $('#daylist').innerHTML=(S.planVer!==8?'<section class="dispatch">Your previous itinerary is open. Switching replaces the stops, keeps expenses and people, and saves the original plan on this device. <button data-switch>Use revised week</button></section>':hasBackup()?'<section class="dispatch"><button data-restore>Restore previous itinerary</button></section>':'')+h;
+  if(window.Sortable)document.querySelectorAll('#daylist ol.stops').forEach(ol=>Sortable.create(ol,{group:'stops',handle:'.grip',filter:'.pinned',preventOnFilter:false,animation:160,ghostClass:'ghost',onEnd:fromDom}));
   renderTourGo();
 }
 // ---------- on your walks: see, add, hide, or add your own ----------
@@ -644,7 +694,7 @@ document.addEventListener('submit',async e=>{
   }catch(err){WMSG[d]='Search didn’t work just now. Try again in a moment.'}
   renderAll();
 });
-function fromDom(){const seen=new Set(),out=[];document.querySelectorAll('#daylist ol.stops').forEach(ol=>{const d=+ol.dataset.day;ol.querySelectorAll('li[data-id]').forEach(li=>{const s=S.stops.find(x=>x.id===li.dataset.id);if(s){s.day=d;out.push(s);seen.add(s.id)}})});S.stops.forEach(s=>{if(!seen.has(s.id))out.push(s)});S.stops=out;save();renderAll()}
+function fromDom(){const seen=new Set(),out=[];document.querySelectorAll('#daylist ol.stops').forEach(ol=>{const d=+ol.dataset.day;ol.querySelectorAll('li[data-id]').forEach(li=>{const s=S.stops.find(x=>x.id===li.dataset.id);if(s){if(s.lock==null)s.day=d;out.push(s);seen.add(s.id)}})});S.stops.forEach(s=>{if(!seen.has(s.id))out.push(s)});S.stops=out;save();renderAll()}
 
 // ---------- geocoding (Nominatim) ----------
 async function geocode(q){
@@ -712,17 +762,17 @@ function renderSpots(){
 
 // ---------- day check ----------
 function renderCheck(){
-  const A=8*60,Z=24*60,pc=m=>Math.max(0,Math.min(100,(m-A)/(Z-A)*100));
+  const A=6*60,Z=24*60,pc=m=>Math.max(0,Math.min(100,(m-A)/(Z-A)*100));
   let over=0,full=0,rows='',cards='';
   for(let d=0;d<S.days;d++){
     const p=plan(d);if(p.level==='over')over++;if(p.level==='full')full++;
-    const lab={ok:'Doable',full:'Late night',over:'Overloaded'}[p.level],tl=TRIP.days[d]?.title||'';
-    let t=S.beg,segs='',trs='',li=0;
+    const lab={ok:'Doable',full:'Late night',over:'Overloaded'}[p.level],tl=(S.planVer===8?TRIP.days[d]?.title:'')||'';
+    let t=TRIP.begin(S,d),segs='',trs='',li=0;
     const leg=()=>{const l=p.legs[li++];segs+=`<i class="sg ${l.mode==='walk'?'wk':'sb'}" style="left:${pc(t)}%;width:${pc(t+l.t)-pc(t)}%"></i>`;t+=l.t;return l.r?`${hm(l.t)}: ${NYC3D.stepsHTML(l,esc)}`:`${l.mode==='walk'?'Walk':'Subway'} ${f1(mi(l.km))} mi, about ${hm(l.t)} (estimate)`};
     if(p.home)trs+=`<tr class="mt"><td class="t">${clock(t)}</td><td class="d"></td><td>Leave home</td><td class="m"></td></tr>`;
     p.st.forEach((s,i)=>{
       const how=p.home||i?leg():'';
-      if(s.at&&t<s.at){segs+=`<i class="sg fr" style="left:${pc(t)}%;width:${pc(s.at)-pc(t)}%"></i>`;trs+=`<tr class="fr"><td class="t">${clock(t)}</td><td class="d"></td><td>${hm(s.at-t)} free to explore nearby</td><td class="m"></td></tr>`;t=s.at}
+      const goal=s.lock??s.at;if(goal&&t<goal){segs+=`<i class="sg fr" style="left:${pc(t)}%;width:${pc(goal)-pc(t)}%"></i>`;trs+=`<tr class="fr"><td class="t">${clock(t)}</td><td class="d"></td><td>${hm(goal-t)} free to explore nearby</td><td class="m"></td></tr>`;t=goal}
       segs+=`<i class="sg" style="left:${pc(t)}%;width:${pc(t+(+s.mins||0))-pc(t)}%;background:${dc(d)}" title="${esc(s.name)}, ${clock(t)}"></i>`;
       trs+=`<tr><td class="t">${clock(t)}</td><td class="d"><i style="background:${dc(d)}"></i></td><td><b>${esc(s.name)}</b>${how?`<small>${how}${i?'':' from home'}</small>`:''}</td><td class="m"><input type="number" min="0" step="15" value="${+s.mins||0}" data-act="mins" data-id="${s.id}" aria-label="Minutes at ${esc(s.name)}"> <span class="hide-s">min</span></td></tr>`;
       t+=(+s.mins||0);
@@ -735,7 +785,7 @@ function renderCheck(){
       ${p.warns.length?`<ul class="warn">${p.warns.map(w=>typeof w==='string'?`<li>${esc(w)}</li>`:`<li class="info">${esc(w.t)}</li>`).join('')}</ul>`:''}
       <table class="sch">${trs}</table>`:'<p class="empty">No stops yet.</p>'}</article>`;
   }
-  const ax=[9,12,15,18,21].map(h=>`<span style="left:${pc(h*60)}%">${h>12?h-12:h} ${h>=12?'PM':'AM'}</span>`).join('')+`<span class="sl" style="left:${pc(16.5*60)}%;top:-16px">sunset</span>`;
+  const ax=[6,9,12,15,18,21].map(h=>`<span style="left:${pc(h*60)}%">${h>12?h-12:h} ${h>=12?'PM':'AM'}</span>`).join('')+`<span class="sl" style="left:${pc(16.5*60)}%;top:-16px">sunset</span>`;
   $('#chkh').textContent=over?`${over} ${over===1?'day is':'days are'} overloaded`:full?`Packed week: ${full} late ${full===1?'night':'nights'}, nothing overloaded`:'Packed week, every day doable';
   $('#chk').innerHTML=`<div class="week"><div class="wrow ax" aria-hidden="true"><span class="wl"></span><span class="wt axis">${ax}</span><span class="we" style="font-weight:500;color:var(--mute);font-size:13px">Home</span><span></span></div>${rows}</div>
     <p class="key"><span><i style="background:${dc(0)}"></i>At a stop (day colour)</span><span><i style="background:var(--ink);height:6px"></i>Subway</span><span><i style="background:var(--mute);height:4px"></i>Walk</span><span><i style="background:repeating-linear-gradient(135deg,var(--mute) 0 2px,transparent 2px 6px)"></i>Free time</span><span>Tap a day for its schedule</span></p>${cards}`;
@@ -776,7 +826,8 @@ async function loadWeather(force){
     else{const c=clim&&clim.by[k.slice(5)];WX[k]=c?{hi:c.hi,lo:c.lo,pp:c.pp,snowP:Math.round(c.snow*100),code:null,src:'ty'}:{hi:44,lo:32,pp:33,snowP:8,code:null,src:'ty',fallback:true}}
   });
   wxState=fcOk?'ok':'offline';WX._at=new Date();WX._yrs=clim?.yrs;
-  renderWx();renderCheck();
+  if(fcOk)try{localStorage.setItem('week-weather',JSON.stringify({at:Date.now(),start:S.start,days:days.map(k=>fc[k])}))}catch{}
+  renderWx();renderCheck();if(!document.querySelector("[data-book][open],.dispatch :focus"))renderSide();
 }
 function renderWx(){
   const el=$('#wx');
@@ -837,6 +888,7 @@ $('#exa').addEventListener('input',()=>$('#exa').setCustomValidity(''));
 document.addEventListener('click',async e=>{
   const b=e.target.closest('[data-act]');if(!b||b.tagName==='SELECT'||b.tagName==='INPUT')return;
   const act=b.dataset.act,id=b.dataset.id,s=S.stops.find(x=>x.id===id);
+  if(s?.lock!=null&&['up','dn','del'].includes(act))return alert('Unlock the arrival first.');
   if(act==='flt'){preview=null;S.filter=b.dataset.d==='all'?'all':+b.dataset.d;save();renderSide();drawMap(true)}
   else if((act==='up'||act==='dn')&&s){const st=dayStops(s.day),i=st.indexOf(s),j=act==='up'?i-1:i+1;if(j<0||j>=st.length)return;
     const a=S.stops.indexOf(st[i]),c=S.stops.indexOf(st[j]);[S.stops[a],S.stops[c]]=[S.stops[c],S.stops[a]];save();renderAll()}
@@ -853,7 +905,7 @@ document.addEventListener('click',async e=>{
 });
 document.addEventListener('change',e=>{
   const t=e.target;if(!t.dataset||!t.dataset.act)return;const s=S.stops.find(x=>x.id===t.dataset.id);if(!s)return;
-  if(t.dataset.act==='mv'){s.day=+t.value;const i=S.stops.indexOf(s);S.stops.splice(i,1);S.stops.push(s);save();renderAll()}
+  if(t.dataset.act==='mv'){if(s.lock!=null){t.value=s.day;return alert('Unlock the arrival first.')}s.day=+t.value;const i=S.stops.indexOf(s);S.stops.splice(i,1);S.stops.push(s);save();renderAll()}
   if(t.dataset.act==='mins'){s.mins=Math.max(0,Math.min(600,Math.round(+t.value||0)));save();renderCheck();renderSide()}
 });
 
@@ -862,16 +914,16 @@ const toMin=v=>{const [h,m]=String(v).split(':').map(Number);return isFinite(h)?
 function fillSettings(){$('#sstart').value=S.start;$('#sdays').value=S.days;$('#sbeg').value=`${String(Math.floor(S.beg/60)).padStart(2,'0')}:${String(S.beg%60).padStart(2,'0')}`;S.people.forEach((p,i)=>$('#sp'+i).value=p);$('#shaddr').value=S.home?.name||'';$('#shome').checked=!!S.useHome}
 $('#shaddr').oninput=e=>{if(S.home){S.home.name=e.target.value.trim()||HOME.name;save();renderSide()}};
 $('#shome').onchange=e=>{S.useHome=e.target.checked;save();renderAll()};
-$('#sstart').onchange=e=>{if(/^\d{4}-\d{2}-\d{2}$/.test(e.target.value)){S.start=e.target.value;save();renderAll();loadWeather(false)}};
-$('#sdays').onchange=e=>{const n=Math.max(1,Math.min(10,Math.round(+e.target.value||1)));S.days=n;S.stops.forEach(s=>{if(s.day>=n)s.day=n-1});if(S.filter!=='all'&&S.filter>=n)S.filter='all';save();renderAll();loadWeather(false)};
-$('#sbeg').onchange=e=>{S.beg=toMin(e.target.value);save();renderCheck()};
+$('#sstart').onchange=e=>{if(S.stops.some(s=>s.lock!=null)){e.target.value=S.start;return alert('Unlock arrivals before changing dates.')}if(/^\d{4}-\d{2}-\d{2}$/.test(e.target.value)){S.start=e.target.value;save();renderAll();loadWeather(false)}};
+$('#sdays').onchange=e=>{const n=Math.max(1,Math.min(10,Math.round(+e.target.value||1)));if(S.stops.some(s=>s.lock!=null&&s.day>=n)){e.target.value=S.days;return alert('Unlock the affected arrivals first.')}S.days=n;S.stops.forEach(s=>{if(s.day>=n)s.day=n-1});if(S.filter!=='all'&&S.filter>=n)S.filter='all';save();renderAll();loadWeather(false)};
+$('#sbeg').onchange=e=>{if(!e.target.value)return;S.beg=toMin(e.target.value);S.starts=Array(S.days).fill(S.beg);save();renderAll()};
 [0,1,2].forEach(i=>$('#sp'+i).oninput=e=>{S.people[i]=e.target.value.trim()||`Friend ${i+1}`;save();renderHeader();renderSplit()});
 const enc=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o))));
 $('#scopy').onclick=async()=>{const code='NYC3:'+enc(S);try{await navigator.clipboard.writeText(code);$('#smsg').textContent='Share code copied. Paste it into Load on another device.'}catch(err){const t=$('#scode');t.style.display='block';t.value=code;t.select();$('#smsg').textContent='Copy the code from the box above.'}};
 $('#sload').onclick=()=>{const t=$('#scode');if(t.style.display!=='block'||!t.value.trim()){t.style.display='block';t.value='';t.focus();$('#smsg').textContent='Paste a share code, then press Load share code again.';return}
   try{const o=JSON.parse(decodeURIComponent(escape(atob(t.value.trim().replace(/^NYC3:/,'')))));if(o.v!==1||!Array.isArray(o.stops))throw 0;snap('Loaded a shared plan');S=o;save();t.value='';t.style.display='none';fillSettings();renderAll(true);loadWeather(false);$('#smsg').textContent='Plan loaded.'}
   catch(err){$('#smsg').textContent="That code didn't work. Copy it again in full."}};
-$('#sreset').onclick=()=>{snap('Reset to the sample plan');S=sample();save();fillSettings();renderAll(true);loadWeather(false)};
+$('#sreset').onclick=()=>{if(!confirm('Reset the itinerary, people and expenses?'))return;snap('Reset trip');S=sample();save();fillSettings();renderAll(true);loadWeather(false)};
 
 // ---------- tour: click Next to move stop to stop ----------
 let T={on:false,i:0,day:0,timer:null};
@@ -884,7 +936,7 @@ const curStep=()=>T.on?seq()[T.i]:null;
 function todayIdx(){const t=new Date();const td=iso(new Date(t.getFullYear(),t.getMonth(),t.getDate()));for(let d=0;d<S.days;d++)if(iso(dayDate(d))===td)return d;return -1}
 function stepView(x){
   const p=x.p,H=S.home;
-  if(x.k==='out')return {lat:H.lat,lng:H.lng,title:'Leave home',when:`${clock(S.beg)} from ${H.name}`,see:`First up: ${p.st[0].name}. ${p.st.length} ${p.st.length===1?'stop':'stops'} today, back around ${clock(p.end)}.`,tag:'Start of the day'};
+  if(x.k==='out')return {lat:H.lat,lng:H.lng,title:'Leave home',when:`${clock(TRIP.begin(S,x.d))} from ${H.name}`,see:`First up: ${p.st[0].name}. ${p.st.length} ${p.st.length===1?'stop':'stops'} today, back around ${clock(p.end)}.`,tag:'Start of the day'};
   if(x.k==='back'){const l=p.legs[p.legs.length-1],f=p.st[p.st.length-1];return {lat:H.lat,lng:H.lng,title:'Back home',when:`About ${clock(p.end)}`,see:`${f1(mi(p.walk))} miles on foot today across ${p.st.length} ${p.st.length===1?'stop':'stops'}.`,leg:l,from:f,tag:'End of the day'}}
   const s=x.s,j=x.j,l=p.home?p.legs[j]:(j?p.legs[j-1]:null),f=j?p.st[j-1]:(p.home?{...H,name:'home'}:null);
   return {lat:s.lat,lng:s.lng,title:s.name,when:`Arrive ${clock(p.arr[j])}, about ${hm(+s.mins||0)} here`,see:s.desc||'',tip:s.tip||'',src:s.src||s.kind||'',uniq:s.uniq||'',shot:s.photo||'',leg:l,from:f,s,tag:`Stop ${j+1} of ${p.st.length}`};
@@ -980,6 +1032,29 @@ function route(){
 window.addEventListener('hashchange',route);
 
 function renderAll(fit){renderHeader();renderSide();drawMap(fit);if(T.on)renderTour(false);renderSpots();renderCheck();renderWx();renderSplit()}
+document.addEventListener('change',e=>{
+ const el=e.target;
+ if(el.matches('[data-start]')&&el.value){(S.starts??={})[el.dataset.start]=toMin(el.value);save();renderAll()}
+ if(el.matches('[data-index]')&&el.value&&S.stops[el.dataset.index].lock!=null){S.stops[el.dataset.index].lock=toMin(el.value);save();renderAll();document.querySelector('[data-book="'+S.stops[el.dataset.index].day+'"]').open=true}
+});
+document.addEventListener('click',e=>{
+ const el=e.target;
+ if(el.matches('[data-pin]')){
+   const stop=S.stops[el.dataset.pin],field=el.previousElementSibling;
+   if(stop.lock!=null) delete stop.lock;
+   else if(field.value)stop.lock=toMin(field.value);else return;
+   save();renderAll();document.querySelector('[data-book="'+stop.day+'"]').open=true;
+ }
+ if(el.matches('[data-switch]')){
+   try{localStorage.setItem(KEY+'-previous',JSON.stringify(S))}catch{return alert('No space for a backup. Your plan is unchanged.')}
+   S={...S,...Object.fromEntries(Object.entries(sample()).filter(([k])=>['stops','planVer','days','start','beg','filter'].includes(k))),starts:{}};
+   save();location.reload();
+ }
+ if(el.matches('[data-restore]')&&confirm('Restore the prior stops? Current route edits will be replaced.')){
+   const old=JSON.parse(localStorage.getItem(KEY+'-previous'));
+   S={...old,exp:S.exp,people:S.people};save();location.reload();
+ }
+});
 fillSettings();renderAll();wantRoutes();route();loadWeather(false);
 }
 </script>

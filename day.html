@@ -124,7 +124,38 @@ dialog dd{margin:0}
 @media(max-width:600px){.hero{height:auto;min-height:0;display:flex;flex-direction:column}#map{position:relative;height:56svh;min-height:360px;order:1}.callout{position:relative;left:0;top:0;width:auto;border-radius:0;border-width:0 0 2px;order:2;box-shadow:none}.ctrl{position:relative;left:auto;bottom:auto;transform:none;order:3;margin:10px auto 14px;width:max-content}.callout .ph{height:150px}dialog dl{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 </style>
-</head>
+<style>
+.dispatch{background:#102641;color:#f6fbff;padding:15px 16px;border-radius:14px;margin:12px 0;font:14px/1.48 Inter,system-ui,sans-serif;text-align:left;overflow-wrap:anywhere}
+.dispatch strong{color:#fcd36b;font-size:11px;letter-spacing:1.3px;text-transform:uppercase}
+.dispatch .forecast{font-weight:750;font-size:17px;margin:4px 0}
+.dispatch small{display:block;color:#bdd1e6;font-size:12px;margin-top:6px}
+.dispatch label,.dispatch summary{display:block;margin:10px 0 0;cursor:pointer;font-weight:650}
+.dispatch summary{display:list-item}
+.dispatch button,.dispatch input{border:0;border-radius:7px;background:#fff;color:#132942;padding:7px;margin:3px;font-size:14px;min-height:36px}
+.dispatch button{background:#fcd36b;font-weight:bold;cursor:pointer}
+.dispatch .line{display:flex;align-items:center;flex-wrap:wrap;gap:4px;border-top:1px solid #ffffff32;padding:7px 0}
+.dispatch .line span{flex:1;min-width:98px}
+.dispatch .alert,.alertTime{color:#ffb699;font-weight:bold;display:block;margin:6px 0}
+.stopNote{display:block;color:#156353;background:#e8f5ee;width:fit-content;font:600 12px/1.6 system-ui;padding:1px 6px;border-radius:5px;margin:3px 0}
+.stopNote.miss{background:#ffe6d7;color:#932b0a}
+</style><style>
+body .onway .wk,body .onway .wk *{white-space:normal;overflow-wrap:anywhere;min-width:0;max-width:100%}
+.dayh{flex-wrap:wrap}.dayh .meta{white-space:normal}
+.stops li>.hw{color:var(--mute);opacity:1}
+.stops li>.hw *{opacity:1}
+.step .leg,.step .leg>*{min-width:0;overflow-wrap:anywhere}
+.step .leg .lr,.step .leg .lw,.step .leg .lsteps{max-width:100%;white-space:normal;min-width:0}
+@media(max-width:720px){
+.hero .ctrl{max-width:calc(100% - 16px);gap:5px;flex-wrap:wrap;justify-content:center}.hero .ctrl button{width:40px;height:40px}.hero .ctrl button.go{width:auto;padding:0 9px}.hero .ctrl .pos{padding:0 4px}
+.stops li{grid-template-columns:15px 19px minmax(0,1fr);padding:10px 0;border-bottom:1px solid var(--line);gap:4px 7px}
+.stops .ctl{grid-column:3;grid-row:3;gap:8px}
+.stops li>.hw{grid-column:3;grid-row:2;margin:1px 0 6px}
+.stops .go{font-weight:700}.stops .ctl select{width:88px}
+.step,.step .card,.step .card .in,.step .leg{min-width:0;overflow-wrap:anywhere}
+.step .leg{display:block}.step .leg .lsteps{display:flex}
+.dispatch .line input{width:116px}
+}
+</style></head>
 <body>
 <header>
   <div class="rule"></div>
@@ -143,12 +174,37 @@ dialog dd{margin:0}
 <dialog id="sheet" aria-labelledby="shn"></dialog>
 
 <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
-<script src="trip-data.js?v=12"></script>
-<script src="way.js?v=12"></script>
-<script src="routes.js?v=12"></script>
-<script src="nyc3d.js?v=12"></script>
+<script src="trip-data.js?v=13"></script>
+<script src="way.js?v=13"></script>
+<script src="routes.js?v=13"></script>
+<script src="nyc3d.js?v=13"></script>
 <script>
 {
+
+const timeVal=n=>[Math.floor(n/60)%24,n%60].map(x=>String(x).padStart(2,'0')).join(':');
+function note(s,t){
+ const a=[clock(t),s.flex?'Optional':'',s.outdoor?'Outdoors':'',s.view?'Check visibility':'',s.lock!=null?'Locked '+clock(s.lock):s.target&&!TRIP.late(s,t)?'Timed':s.target?'Aim for '+clock(s.at):''];
+ if(TRIP.late(s,t))a.push('Late by '+(Math.round(t)-TRIP.deadline(s))+' min');
+ return '<span class="stopNote '+(TRIP.late(s,t)?'miss':'')+'">'+a.filter(Boolean).join(' · ')+'</span>';
+}
+function brief(n,p,wx,edit){
+ if(!edit)try{const cache=JSON.parse(localStorage.getItem('week-weather'));if(cache.start===S.start&&Date.now()-cache.at<3600000)wx=cache.days[n]}catch{}
+ const m=TRIP.days[n],holiday=m&&S.start===TRIP.START&&S.planVer===8;
+ const live=wx?.src==='fc',wet=live&&wx.pp>=45;
+ const temp=f=>Math.round((f-32)*5/9);
+ const alerts=p.st.map((s,j)=>TRIP.late(s,p.arr[j])?'<div class="alert">'+esc(s.name)+' · arrival '+clock(p.arr[j])+' misses '+clock(TRIP.deadline(s))+'. Leave earlier or trim a stop.</div>':'').join('');
+ return `<section class="dispatch"><strong>${holiday?m.crowd+' · crowd estimate':'Day '+(n+1)} </strong>
+ ${live?`<div class="forecast">${temp(wx.lo)}–${temp(wx.hi)}°C · ${wx.pp}% precipitation</div><small>Open-Meteo forecast</small>`:holiday?`<div class="forecast">${m.weather}</div><small>Forecast saved Dec 22 · check again before leaving</small>`:''}
+ ${holiday?'<div style="margin-top:9px">'+m.advice+'</div>':''}
+ ${wet&&p.st.some(s=>s.outdoor)?'<div class="alert">Pack the umbrella and check outdoor openings.</div>':''}
+ ${wet&&p.st.some(s=>s.view)?'<div class="alert">Check skyline visibility before paying.</div>':''}
+ ${alerts}
+ ${edit?`<label>Leave at <input type="time" data-start="${n}" value="${timeVal(TRIP.begin(S,n))}"></label>
+ <details data-book="${n}"><summary>Arrival locks · ${p.st.filter(s=>s.lock!=null).length} set</summary><small>Set the time you need to be there, including early entry. This keeps the target fixed and flags delays. No tickets are purchased.</small>
+ ${p.st.map((s,j)=>`<div class="line"><span>${esc(s.name)}</span><input type="time" aria-label="Arrival for ${esc(s.name)}" data-index="${S.stops.indexOf(s)}" value="${timeVal(s.lock??(s.at||Math.round(p.arr[j])))}"><button data-pin="${S.stops.indexOf(s)}">${s.lock!=null?'Unlock':'Lock'}</button></div>`).join('')}</details>`:''}
+ <small>${S.planVer===8?'Includes a 15% travel buffer. ':''}Times are estimates. Confirm opening hours and tickets.</small></section>`;
+}
+
 const KEY='nyc3-trip-v1';
 const DAYC=['#EE352E','#00933C','#B933AD','#0039A6','#FF6319','#6CBE45','#996633','#00ADD0','#A7A9AC','#FCCC0A'];
 const DARKT=['#6CBE45','#A7A9AC','#FCCC0A','#00ADD0'];
@@ -163,11 +219,11 @@ if(window.NYC3D){const st=document.createElement('style');st.textContent=NYC3D.P
 
 // state: the planner's saved trip, or the built-in week
 let S=null;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
-if(!S||!Array.isArray(S.stops)||(S.planVer||0)<2){let n=0;S={planVer:7,start:TRIP.START,days:9,beg:TRIP.BEGIN,stops:TRIP.seedStops(()=>'s'+(n++)),home:{name:'near 125 St station',lat:40.8155,lng:-73.9584},useHome:true}}
+if(!S||!Array.isArray(S.stops)||(S.planVer||0)<2){let n=0;S={planVer:8,start:TRIP.START,days:9,beg:TRIP.BEGIN,stops:TRIP.seedStops(()=>'s'+(n++)),home:{name:'near 125 St station',lat:40.8155,lng:-73.9584},useHome:true}}
 if((S.planVer||0)<7){TRIP.migrate(S,()=>'m'+Math.random().toString(36).slice(2,9));try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 const qd=+(new URLSearchParams(location.search).get('d'))||1;
 const D=Math.max(0,Math.min(S.days-1,qd-1));
-const meta=TRIP.days[D]||{title:`Day ${D+1}`,blurb:''};
+const meta=(S.planVer===8&&TRIP.days[D])||{title:`Day ${D+1}`,blurb:''};
 const date=(()=>{const [y,m,d]=S.start.split('-').map(Number);return new Date(y,m-1,d+D)})();
 const P=TRIP.computeDay(S,D),ST=P.st,H=P.home;
 document.documentElement.style.setProperty('--day',dc(D));
@@ -178,7 +234,7 @@ const shotsList=ST.filter(s=>s.shot&&s.photo).slice(0,3);
 const extraShots=shotsList.length<3?ST.filter(s=>s.photo&&!s.shot).slice(0,3-shotsList.length):[];
 const SHOTS=[...shotsList,...extraShots];
 $('#top').innerHTML=`<i class="b" style="background:${dc(D)};color:${dt(D)}">${D+1}</i><div><h1>${esc(meta.title)}</h1><p class="date">${esc(date.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric'}))}</p></div>
- <div class="figs"><div><b>${ST.length}</b><span>stops</span></div><div><b>${clock(S.beg)}</b><span>${H?'leave home':'start'}</span></div><div><b>${clock(P.end)}</b><span>${H?'back home':'done'}</span></div><div><b>${mi(P.walk)} mi</b><span>on foot</span></div></div>`;
+ <div class="figs"><div><b>${ST.length}</b><span>stops</span></div><div><b>${clock(TRIP.begin(S,D))}</b><span>${H?'leave home':'start'}</span></div><div><b>${clock(P.end)}</b><span>${H?'back home':'done'}</span></div><div><b>${mi(P.walk)} mi</b><span>on foot</span></div></div>`;
 $('#crumbs').innerHTML=`<a class="home" href="index.html#map">All days</a>`+Array.from({length:S.days},(_,i)=>`<a href="day.html?d=${i+1}"${i===D?' aria-current="page"':''}><i class="b" style="background:${dc(i)};color:${dt(i)}">${i+1}</i>${esc(new Date(date.getFullYear(),date.getMonth(),date.getDate()-D+i).toLocaleDateString('en-US',{weekday:'short'}))}</a>`).join('');
 $('#blurb').textContent=meta.blurb;
 
@@ -188,18 +244,18 @@ const photo=(s,cb)=>{if(!s.wiki)return cb(null);if(W[s.id])return cb(W[s.id]);NY
 
 // photo plan
 $('#shoth').textContent=SHOTS.length?`Today's ${SHOTS.length===1?'one photo':SHOTS.length+' photos'}`:'No photos needed today';
-$('#shots').innerHTML=SHOTS.map(s=>{const i=ST.indexOf(s);return `<article class="shot"><div class="ph" data-ph="${s.id}"></div><div class="in"><span class="t">${clock(P.arr[i])}, stop ${i+1}</span><h3>${esc(s.name)}</h3><p>${esc(s.photo)}</p></div></article>`}).join('');
+$('#shots').innerHTML=SHOTS.map(s=>{const i=ST.indexOf(s);return `<article class="shot"><div class="ph" data-ph="${s.id}"></div><div class="in"><span class="t">${clock(P.arr[i])}, stop ${i+1}</span><h3>${esc(s.name)}</h3>${note(s,P.arr[i])}<p>${esc(s.photo)}</p></div></article>`}).join('');
 
 // timeline
 const legOf=i=>H?P.legs[i]:(i?P.legs[i-1]:null);
 const fromOf=i=>i?ST[i-1]:(H?H:null);
-let h='';
-if(H)h+=`<div class="step"><div class="tm">${clock(S.beg)}<small>leave</small></div><div style="padding-top:4px;margin-left:26px"><b>Leave home</b>, ${esc(H.name)}</div></div>`;
+let h=brief(D,P,null,false);
+if(H)h+=`<div class="step"><div class="tm">${clock(TRIP.begin(S,D))}<small>leave</small></div><div style="padding-top:4px;margin-left:26px"><b>Leave home</b>, ${esc(H.name)}</div></div>`;
 ST.forEach((s,i)=>{
   const l=legOf(i),f=fromOf(i),L=NYC3D.links(s);
   h+=`<div class="step">${l?`<div class="leg">${l.r?`<b>${hm(l.t)}</b> ${NYC3D.stepsHTML(l,esc)}`:`${l.mode==='walk'?'Walk':'Subway'} ${mi(l.km)} mi, about ${hm(l.t)}`}${wayList(l,ST)}</div>`:''}<div class="tm">${clock(P.arr[i])}<small>${hm(+s.mins||0)}</small></div>
   <article class="card" id="s-${s.id}"><button class="ph" data-open="${s.id}" data-ph="${s.id}" aria-label="All about ${esc(s.name)}"><span class="fb">${esc((s.name||'?')[0])}</span><span class="k">${esc(s.kind||s.src||'Stop')}</span></button>
-   <div class="in"><h3><span class="num">${i+1}</span>${esc(s.name)}</h3>
+   <div class="in"><h3><span class="num">${i+1}</span>${esc(s.name)}</h3>${note(s,P.arr[i])}
     ${s.desc?`<p>${esc(s.desc)}</p>`:''}${s.uniq?`<p class="u">Only in New York: ${esc(s.uniq)}</p>`:''}
     ${s.tip?`<div class="gtk"><b>Good to know</b>${esc(s.tip)}</div>`:''}
     ${s.veg?`<p class="veg"><b>🌱 Veg:</b> ${esc(s.veg)}</p>`:''}${TRIP.FILM[s.name]?`<p class="film"><b>🎬 On screen:</b> ${esc(TRIP.FILM[s.name])}</p>`:''}
@@ -232,7 +288,7 @@ let map=null,cur=-1,timer=null,mks=[],mvGen=0;
 const steps=ST.map((s,i)=>({s,i}));
 function callout(){
   const c=$('#callout');
-  if(cur<0){c.innerHTML=`<div class="in"><h2>${esc(meta.title)}</h2><p>${esc(meta.blurb)}</p><p class="when" style="margin-top:10px">${ST.length} stops, ${clock(S.beg)} to ${clock(P.end)}</p><div class="acts"><button class="pill solid" id="startb">Fly through the day</button></div></div>`;$('#startb').onclick=()=>step(0);return}
+  if(cur<0){c.innerHTML=`<div class="in"><h2>${esc(meta.title)}</h2><p>${esc(meta.blurb)}</p><p class="when" style="margin-top:10px">${ST.length} stops, ${clock(TRIP.begin(S,D))} to ${clock(P.end)}</p><div class="acts"><button class="pill solid" id="startb">Fly through the day</button></div></div>`;$('#startb').onclick=()=>step(0);return}
   const s=ST[cur],l=legOf(cur);
   c.innerHTML=`<div class="ph" data-ph="${s.id}"><span>What you'll see</span></div><div class="in"><h2><span class="num">${cur+1}</span>${esc(s.name)}</h2><p class="when">${clock(P.arr[cur])}${l?`, ${l.mode==='walk'?'walk':'subway'} ${hm(l.t)} from ${cur?esc(ST[cur-1].name):'home'}`:''}</p>${l&&l.r?`<p class="how2">${NYC3D.stepsHTML(l,esc)}</p>`:''}<p>${esc(s.desc||'')}</p>${s.tip?`<div class="gtk"><b>Good to know</b>${esc(s.tip)}</div>`:''}<div class="acts"><button class="pill solid" data-open="${s.id}">All about it</button><a class="pill" href="#s-${s.id}">In the timeline</a></div></div>`;
   const ph=c.querySelector('[data-ph]');photo(s,w=>{if(w&&w.thumb&&ph.isConnected)ph.style.backgroundImage=bg(w.thumb)});
@@ -293,7 +349,7 @@ if(window.maplibregl&&window.NYC3D&&ST.length){
   map.once('load',()=>{if(cur<0)overview(0);const q=new URLSearchParams(location.search);if(q.get('from')!=null){cur=+q.get('from')-1;step(cur);if(q.get('play'))setTimeout(()=>$('#play').click(),2500)}else if(q.get('play'))setTimeout(()=>$('#play').click(),1500)});
 }else if(!ST.length){$('.hero').style.display='none'}
 callout();ui();
-P.legs.forEach(l=>{if(!l.r)NYC3D.want(l.a,l.b,NYC3D.nyTime(date,l.dep||S.beg))});
+P.legs.forEach(l=>{if(!l.r)NYC3D.want(l.a,l.b,NYC3D.nyTime(date,l.dep||TRIP.begin(S,D)))});
 NYC3D.onRoutes(()=>{if(NYC3D.pending()===0&&cur<0&&!sheet.open&&scrollY<200)location.reload()});
 
 // arriving from the planner's "All about it"
