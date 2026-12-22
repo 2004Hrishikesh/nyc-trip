@@ -4,96 +4,10 @@ window.TRIP = (() => {
   const START="2026-12-25";
   const days = [
   {
-    "title": "Christmas in Midtown",
-    "blurb": "Start at the rink if conditions allow. Warm up over lunch, see the windows and get to Radio City by 3 PM for a proposed 4 PM show. Finish above the city.",
+    "title": "Christmas arrival and Midtown lights",
+    "blurb": "Peter Pan arrives at Port Authority at 10:50 AM. Go home to unpack, rest and have lunch before the 2 PM sightseeing route. All ticketed stops are optional.",
     "late": [],
     "stops": [
-      {
-        "name": "Wollman Rink",
-        "lat": 40.7678,
-        "lng": -73.9742,
-        "mins": 80,
-        "kind": "Holiday",
-        "wiki": "Wollman_Rink",
-        "desc": "Skating in Central Park with the Midtown towers rising over the trees.",
-        "uniq": "Skating on Christmas morning in Central Park.",
-        "tip": "Book a timed slot online; Christmas sells out. Morning slots are the quietest.",
-        "photo": "",
-        "at": 600,
-        "shot": 0,
-        "flex": false,
-        "outdoor": true,
-        "view": false,
-        "target": true
-      },
-      {
-        "name": "Gapstow Bridge",
-        "lat": 40.7667,
-        "lng": -73.974,
-        "mins": 15,
-        "kind": "Photo stop",
-        "wiki": "Gapstow_Bridge",
-        "desc": "A little stone bridge over the Pond, with the skyline behind it.",
-        "uniq": "The view from Home Alone 2 and a hundred other films.",
-        "tip": "",
-        "photo": "From the north side of the Pond: bridge, water and Midtown towers.",
-        "at": 0,
-        "shot": 1,
-        "flex": false,
-        "outdoor": true,
-        "view": false,
-        "target": false
-      },
-      {
-        "name": "The Plaza",
-        "lat": 40.7646,
-        "lng": -73.9744,
-        "mins": 20,
-        "kind": "Film",
-        "wiki": "Plaza_Hotel",
-        "desc": "The lobby and the Pulitzer Fountain out front.",
-        "uniq": "Eloise lives here and Kevin checked in here in Home Alone 2.",
-        "tip": "See the fountain and exterior. Lobby access may be restricted.",
-        "photo": "",
-        "at": 0,
-        "shot": 0,
-        "flex": false,
-        "outdoor": true,
-        "view": false,
-        "target": false
-      },
-      {
-        "name": "Lunch near The Plaza",
-        "lat": 40.764,
-        "lng": -73.974,
-        "at": 720,
-        "mins": 65,
-        "kind": "Break",
-        "desc": "Choose a nearby open café and dry off.",
-        "tip": "Pick somewhere with seats and a vegetarian option. Check holiday hours.",
-        "flex": false,
-        "outdoor": true,
-        "view": false,
-        "target": false
-      },
-      {
-        "name": "Fifth Avenue holiday windows",
-        "lat": 40.7634,
-        "lng": -73.9739,
-        "mins": 40,
-        "kind": "Holiday",
-        "wiki": "Fifth_Avenue",
-        "desc": "Bergdorf Goodman’s windows, the Tiffany landmark store and the big department-store displays, walking down Fifth Avenue toward Rockefeller Center.",
-        "uniq": "Each store spends all year on one set of windows.",
-        "tip": "On Christmas Day many lunch places are closed. Eat a big breakfast, and grab a slice or a hot pretzel from a cart.",
-        "photo": "",
-        "at": 0,
-        "shot": 0,
-        "flex": false,
-        "outdoor": true,
-        "view": false,
-        "target": false
-      },
       {
         "name": "Radio City Christmas Spectacular",
         "lat": 40.76,
@@ -101,16 +15,34 @@ window.TRIP = (() => {
         "mins": 150,
         "kind": "Show",
         "wiki": "Radio_City_Christmas_Spectacular",
-        "desc": "The Rockettes’ kick line in the Art Deco music hall.",
+        "desc": "The Rockettes at Radio City. The arrival target includes an hour before curtain. No reservation is assumed.",
         "uniq": "Running since 1933.",
-        "tip": "Arrive at 3 PM for the 4 PM performance. Christmas shows start at 10 AM, 1, 4, 7 and 10 PM. Match this plan to your ticket.",
+        "tip": "Optional 4 PM show. Buy only if you can get here by 3 PM. Otherwise see the marquee for free and spend the afternoon at Central Park and the Plaza.",
         "photo": "",
         "at": 900,
         "shot": 0,
-        "flex": false,
+        "flex": true,
         "outdoor": false,
         "view": false,
         "target": true
+      },
+      {
+        "name": "Fifth Avenue holiday windows",
+        "lat": 40.7634,
+        "lng": -73.9739,
+        "mins": 35,
+        "kind": "Holiday",
+        "wiki": "Fifth_Avenue",
+        "desc": "Bergdorf Goodman’s windows, the Tiffany landmark store and the big department-store displays, walking down Fifth Avenue toward Rockefeller Center.",
+        "uniq": "Each store spends all year on one set of windows.",
+        "tip": "Enjoy the windows after the show. If crowded, keep moving toward Fifth Avenue and 57th Street.",
+        "photo": "",
+        "at": 0,
+        "shot": 0,
+        "flex": false,
+        "outdoor": true,
+        "view": false,
+        "target": false
       },
       {
         "name": "Dinner near Herald Square",
@@ -119,8 +51,8 @@ window.TRIP = (() => {
         "at": 0,
         "mins": 65,
         "kind": "Break",
-        "desc": "Stay in Midtown to leave time for security at the observatory.",
-        "tip": "Pick somewhere with seats and a vegetarian option. Check holiday hours.",
+        "desc": "Walk south toward 37th Street. For a lighter dinner, continue to Koreatown.",
+        "tip": "Call Tengri Tagh for beef lagman or Woorijip for quick kimbap. Check Christmas hours first.",
         "flex": false,
         "outdoor": false,
         "view": false,
@@ -130,19 +62,19 @@ window.TRIP = (() => {
         "name": "Empire State Building at night",
         "lat": 40.7484,
         "lng": -73.9857,
-        "mins": 90,
+        "mins": 75,
         "kind": "Night",
         "wiki": "Empire_State_Building",
         "desc": "The Art Deco lobby and the open-air deck on the 86th floor, lit up for Christmas.",
         "uniq": "Open on Christmas night until late.",
-        "tip": "Buy a timed ticket online.",
+        "tip": "Optional paid deck. Save the ticket price and just enjoy the lit tower from street level if you are doing SUMMIT. Confirm visibility first.",
         "photo": "From the 86th floor, north up Fifth Avenue to the Chrysler Building.",
         "at": 1200,
         "shot": 0,
-        "flex": false,
+        "flex": true,
         "outdoor": false,
         "view": true,
-        "target": true
+        "target": false
       },
       {
         "name": "Rockefeller Center tree",
@@ -153,9 +85,9 @@ window.TRIP = (() => {
         "wiki": "Rockefeller_Center_Christmas_Tree",
         "desc": "The giant Norway spruce above the skating rink, with the Channel Gardens angels leading up to it.",
         "uniq": "The tree every Christmas movie cuts to.",
-        "tip": "Lit all night on Christmas. Skip if tired and visit on December 30.",
+        "tip": "Optional late visit. Go straight home if you are tired. You have another chance on Dec 30 and a 6:45 AM departure tomorrow.",
         "photo": "From the Channel Gardens on Fifth Avenue: angels in front, tree behind.",
-        "at": 1320,
+        "at": 1305,
         "shot": 1,
         "flex": true,
         "outdoor": true,
@@ -165,8 +97,8 @@ window.TRIP = (() => {
     ],
     "crowd": "Very busy",
     "weather": "Morning showers · 2–8°C",
-    "advice": "If Wollman closes, sleep in and start at The Plaza. Save Bethesda Terrace for the last morning.",
-    "beg": 525
+    "advice": "The schedule below starts from home after lunch. Without Rockettes tickets, see the Radio City marquee, Gapstow Bridge and the Plaza for free. Save skating for Jan 2 instead of the Frick.",
+    "beg": 840
   },
   {
     "title": "Brooklyn at first light",
@@ -351,7 +283,7 @@ window.TRIP = (() => {
         "wiki": "Nom_Wah_Tea_Parlor",
         "desc": "Dim sum on Doyers Street since 1920.",
         "uniq": "Chinatown on Christmas is a New York tradition, and this is its oldest dim sum room.",
-        "tip": "Check the wait before joining. Walk to Little Italy for a backup if the queue is long.",
+        "tip": "If the queue looks long, walk to 295 Grand Street for peanut noodles. Bring cash.",
         "photo": "The bend in Doyers Street at dusk, under the lanterns.",
         "at": 1080,
         "shot": 1,
@@ -464,7 +396,7 @@ window.TRIP = (() => {
         "wiki": "Jackson_Heights,_Queens",
         "desc": "A famous Indian restaurant on 74th St in Little India, with a big lunch buffet.",
         "uniq": "Jackson Heights may be the most varied neighborhood on earth: Indian, Nepali, Tibetan and Colombian food on one block.",
-        "tip": "Walk 74th St after: sari shops, Patel Brothers, kulfi and barfi at Raja Sweets, and Tibetan momos hidden behind a phone shop.",
+        "tip": "For a smaller lunch try a sweet-corn arepa at Arepa Lady or share momos at Lhasa Fast Food.",
         "photo": "",
         "at": 810,
         "shot": 0,
@@ -665,7 +597,7 @@ window.TRIP = (() => {
         "wiki": "",
         "desc": "The Paris tearoom’s famously thick “L’Africain” hot chocolate, by Bryant Park.",
         "uniq": "Thick enough to stand a spoon in. The Paris original opened in 1903.",
-        "tip": "Check it’s open before you go.",
+        "tip": "Pick one cocoa. For a truffle cup stay at Bryant Park and try No Chewing Allowed instead.",
         "photo": "",
         "at": 0,
         "shot": 0,
@@ -689,7 +621,7 @@ window.TRIP = (() => {
         "at": 1140,
         "shot": 0,
         "veg": "Everything here is vegetarian, so all three of you eat the same.",
-        "flex": false,
+        "flex": true,
         "outdoor": false,
         "view": false,
         "target": false
@@ -834,7 +766,7 @@ window.TRIP = (() => {
         "at": 1050,
         "shot": 0,
         "veg": "Ask for meat-free pasta and confirm the sauce.",
-        "flex": false,
+        "flex": true,
         "outdoor": false,
         "view": false,
         "target": false
@@ -846,8 +778,8 @@ window.TRIP = (() => {
         "mins": 30,
         "kind": "Ice cream",
         "wiki": "",
-        "desc": "Small-batch ice cream made in Harlem, with flavours named after the neighborhood.",
-        "uniq": "A family-run Harlem creamery, ten minutes from your house.",
+        "desc": "Ask for Chairperson of the Board at 184 Lenox Avenue, near 119th Street.",
+        "uniq": "A Harlem creamery with a blueberry cheesecake flavour called Chairperson of the Board.",
         "tip": "Getting here from Arthur Ave: walk 20 minutes west to the B/D at Fordham Rd, ride to 125 St, then walk east. Check its winter hours before you go.",
         "photo": "",
         "at": 0,
@@ -1150,7 +1082,7 @@ window.TRIP = (() => {
         "at": 990,
         "shot": 0,
         "veg": "Grilled cheese, eggs, pancakes and fries.",
-        "flex": false,
+        "flex": true,
         "outdoor": false,
         "view": false,
         "target": false
@@ -1311,7 +1243,7 @@ window.TRIP = (() => {
         "wiki": "West_Village",
         "desc": "A candlelit West Village trattoria with ivy outside: cacio e pepe, green salad with 20 leaves, roasted vegetables.",
         "uniq": "The restaurant New Yorkers queue for on a quiet Grove St corner.",
-        "tip": "Confirm holiday opening and book if possible. Have a nearby alternative for a long wait.",
+        "tip": "Confirm holiday opening. For a less expensive option, eat fish tacos in Chelsea and try a small hot chocolate at MarieBelle before closing.",
         "photo": "",
         "at": 1035,
         "shot": 0,
@@ -1335,7 +1267,7 @@ window.TRIP = (() => {
         "at": 0,
         "shot": 0,
         "veg": "Ice cream: all fine.",
-        "flex": false,
+        "flex": true,
         "outdoor": false,
         "view": false,
         "target": false
@@ -1465,7 +1397,7 @@ window.TRIP = (() => {
         "at": 1080,
         "shot": 0,
         "veg": "Cheesecake, blintzes, grilled cheese and egg dishes.",
-        "flex": false,
+        "flex": true,
         "outdoor": false,
         "view": false,
         "target": false
@@ -1473,7 +1405,7 @@ window.TRIP = (() => {
     ],
     "crowd": "Busy",
     "weather": "Partly sunny · 3–6°C",
-    "advice": "Pick one museum if tired. Allow time to collect bags and reach your departure station.",
+    "advice": "If you want to skate, substitute Wollman Rink for the Frick. Skip Serendipity if there is a line and get a black sesame puff near MoMA instead.",
     "beg": 570
   }
 ];
@@ -1608,7 +1540,7 @@ window.TRIP = (() => {
   ];
   // Never rewrite a saved itinerary without an explicit choice.
   function migrate(st) { return st }
-  const begin=(state,d)=>state.starts?.[d] ?? (state.planVer===8?days[d]?.beg:null) ?? state.beg;
+  const begin=(state,d)=>state.starts?.[d] ?? (state.planVer===9?days[d]?.beg:state.planVer===8?(d===0?525:days[d]?.beg):null) ?? state.beg;
   const deadline=s=>s.lock ?? (s.target?s.at:null);
   const late=(s,t)=>deadline(s)!=null && Math.round(t)>deadline(s);
   /* Same rules as the main page's day check. */
@@ -1617,7 +1549,7 @@ window.TRIP = (() => {
     const st = state.stops.filter(s => s.day === d), home = state.useHome && state.home && st.length ? state.home : null;
     const pts = home ? [home, ...st, home] : st, legs = [];
     for (let i = 1; i < pts.length; i++) { const km = hav(pts[i - 1], pts[i]) * 1.3; legs.push(window.NYC3D ? NYC3D.leg(pts[i - 1], pts[i]) : km <= 1.8 ? { km, mode: 'walk', t: km / 4.8 * 60, w: km } : { km, mode: 'subway', t: 16 + km / 25 * 60, w: .8 }) }
-    if(state.planVer===8) for(const leg of legs) leg.t=Math.ceil(leg.t*1.15);
+    if(state.planVer>=8) for(const leg of legs) leg.t=Math.ceil(leg.t*1.15);
     const arr = []; let t = begin(state,d), li = 0;
     st.forEach((s, i) => { if (home || i) { legs[li].dep = t; t += legs[li++].t } t=Math.max(t,s.lock ?? s.at ?? 0); arr.push(t); t += (+s.mins || 0) });
     if (home && st.length) { legs[li].dep = t; t += legs[li].t }

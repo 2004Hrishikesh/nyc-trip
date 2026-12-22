@@ -321,7 +321,7 @@ body .onway .wk,body .onway .wk *{white-space:normal;overflow-wrap:anywhere;min-
 .step .leg{display:block}.step .leg .lsteps{display:flex}
 .dispatch .line input{width:116px}
 }
-</style></head>
+</style><style>.foodJump{display:block;margin:8px 0;padding:10px 12px;background:#ffeaaf;border-radius:10px;font-weight:700;color:#143b31}</style></head>
 <body>
 <header class="sign">
   <div class="rule"></div>
@@ -334,6 +334,7 @@ body .onway .wk,body .onway .wk *{white-space:normal;overflow-wrap:anywhere;min-
   </div>
   <nav class="wrap tabs" id="tabs" aria-label="Sections">
     <a href="#map"><i class="b" style="background:#0039A6">M</i>Map</a>
+    <a href="#food"><i class="b" style="background:#ffca4a;color:#111">F</i>Food</a>
     <a href="#spots"><i class="b" style="background:#B933AD">S</i>Spot collector</a>
     <a href="#check"><i class="b" style="background:#00933C">C</i>Day check</a>
     <a href="#weather"><i class="b" style="background:#A7A9AC;color:#111">W</i>Weather</a>
@@ -342,6 +343,7 @@ body .onway .wk,body .onway .wk *{white-space:normal;overflow-wrap:anywhere;min-
 </header>
 
 <main>
+<section id="v-food" class="view"><div class="wrap"><div id="foodRoot" class="eats panel"></div></div></section>
 <section id="v-map" class="view">
   <div class="mapgrid">
     <div class="mapwrap">
@@ -461,10 +463,11 @@ body .onway .wk,body .onway .wk *{white-space:normal;overflow-wrap:anywhere;min-
 <div class="toast" id="toast" role="status"><span id="tmsg"></span><button id="tundo">Undo</button></div>
 
 <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
-<script src="trip-data.js?v=13"></script>
-<script src="way.js?v=13"></script>
-<script src="routes.js?v=13"></script>
-<script src="nyc3d.js?v=13"></script>
+<script src="trip-data.js?v=14"></script>
+<script src="food.js?v=14"></script>
+<script src="way.js?v=14"></script>
+<script src="routes.js?v=14"></script>
+<script src="nyc3d.js?v=14"></script>
 <script>if(window.NYC3D){const st=document.createElement('style');st.textContent=NYC3D.PIN_CSS+NYC3D.ROUTE_CSS+WAY_CSS;document.head.appendChild(st)}</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Sortable/1.15.2/Sortable.min.js"></script>
 <script>
@@ -496,7 +499,7 @@ function note(s,t){
 }
 function brief(n,p,wx,edit){
  if(!edit)try{const cache=JSON.parse(localStorage.getItem('week-weather'));if(cache.start===S.start&&Date.now()-cache.at<3600000)wx=cache.days[n]}catch{}
- const m=TRIP.days[n],holiday=m&&S.start===TRIP.START&&S.planVer===8;
+ const m=TRIP.days[n],holiday=m&&S.start===TRIP.START&&S.planVer===9;
  const live=wx?.src==='fc',wet=live&&wx.pp>=45;
  const temp=f=>Math.round((f-32)*5/9);
  const alerts=p.st.map((s,j)=>TRIP.late(s,p.arr[j])?'<div class="alert">'+esc(s.name)+' · arrival '+clock(p.arr[j])+' misses '+clock(TRIP.deadline(s))+'. Leave earlier or trim a stop.</div>':'').join('');
@@ -509,11 +512,11 @@ function brief(n,p,wx,edit){
  ${edit?`<label>Leave at <input type="time" data-start="${n}" value="${timeVal(TRIP.begin(S,n))}"></label>
  <details data-book="${n}"><summary>Arrival locks · ${p.st.filter(s=>s.lock!=null).length} set</summary><small>Set the time you need to be there, including early entry. This keeps the target fixed and flags delays. No tickets are purchased.</small>
  ${p.st.map((s,j)=>`<div class="line"><span>${esc(s.name)}</span><input type="time" aria-label="Arrival for ${esc(s.name)}" data-index="${S.stops.indexOf(s)}" value="${timeVal(s.lock??(s.at||Math.round(p.arr[j])))}"><button data-pin="${S.stops.indexOf(s)}">${s.lock!=null?'Unlock':'Lock'}</button></div>`).join('')}</details>`:''}
- <small>${S.planVer===8?'Includes a 15% travel buffer. ':''}Times are estimates. Confirm opening hours and tickets.</small></section>`;
+ <small>${S.planVer===9?'Includes a 15% travel buffer. ':''}Times are estimates. Confirm opening hours and tickets.</small></section>`;
 }
 function sample(){
   const stops=TRIP.seedStops(uid);
-  return {v:1,planVer:8,start:TRIP.START,days:9,beg:TRIP.BEGIN,mapStyle:'night',people:['You','Friend 2','Friend 3'],filter:'all',stops,
+  return {v:1,planVer:9,start:TRIP.START,days:9,beg:TRIP.BEGIN,mapStyle:'night',people:['You','Friend 2','Friend 3'],filter:'all',stops,
     cands:[{id:uid(),url:'',cap:'Best pastry and coffee near Columbia, students studying for hours',name:'Hungarian Pastry Shop',addr:'1030 Amsterdam Avenue, Morningside Heights, Manhattan',lat:40.8037,lng:-73.9637,status:'pending'}],
     exp:[],
     spins:[],home:{...HOME},useHome:true};
@@ -620,7 +623,7 @@ function drawMap(fit){
     const b=pts.reduce((b,p)=>b.extend(p),new maplibregl.LngLatBounds(pts[0],pts[0]));
     map.fitBounds(b,{padding:{top:70,bottom:100,left:50,right:50},maxZoom:15.5,pitch:night?50:0,bearing:night?NYC3D.BEARING:0,duration:shownMap?900:0});lastFit=key}
 }
-function hasBackup(){try{return !!localStorage.getItem(KEY+'-previous')}catch{return false}}
+function hasBackup(){try{return !!localStorage.getItem(KEY+'-before-food')}catch{return false}}
 function renderSide(){
   {const v=$('#addday').value;$('#addday').innerHTML='<option value="auto">Best day</option>'+dayOpts(-1);if(v)$('#addday').value=v}
   $('#dlinks').innerHTML='<span>Day pages</span>'+Array.from({length:S.days},(_,i)=>`<a href="day.html?d=${i+1}" title="${esc(TRIP.days[i]?.title||'Day '+(i+1))}">${dayB(i)}</a>`).join('');
@@ -630,8 +633,9 @@ function renderSide(){
   for(let d=0;d<S.days;d++){
     if(S.filter!=='all'&&S.filter!==d)continue;
     const p=plan(d);
-    h+=`<div class="day"><div class="dayh">${dayB(d)}<h3>${esc(fmtD(dayDate(d)))}</h3><a class="dpl" href="day.html?d=${d+1}">Day page</a><span class="meta">${p.st.length} stops, home ${clock(p.end)}</span></div>${S.planVer===8&&TRIP.days[d]?`<span class="dtitle">${esc(TRIP.days[d].title)}</span>`:''}`;
-    h+=brief(d,p,WX[iso(dayDate(d))],true);
+    h+=`<div class="day"><div class="dayh">${dayB(d)}<h3>${esc(fmtD(dayDate(d)))}</h3><a class="dpl" href="day.html?d=${d+1}">Day page</a><span class="meta">${p.st.length} stops, home ${clock(p.end)}</span></div>${S.planVer===9&&TRIP.days[d]?`<span class="dtitle">${esc(TRIP.days[d].title)}</span>`:''}`;
+    h+=(d===0&&S.planVer===9&&S.start===TRIP.START?Food.arrival:'')+brief(d,p,WX[iso(dayDate(d))],true);
+    if(d<9)h+='<a class="foodJump" data-foodday="'+(d+1)+'" href="#food">Food near this route →</a>';
     const curId=T.on?curStep()?.s?.id:null;
     h+=`<ol class="stops" data-day="${d}">${p.st.map((s,i)=>`<li data-id="${s.id}" class="${s.lock!=null?'pinned ':''}${s.id===curId?'on':''}${s.done?' done':''}"><span class="grip" title="Drag to reorder"><svg width="10" height="16" viewBox="0 0 10 16" aria-hidden="true"><g fill="currentColor"><circle cx="2" cy="2" r="1.6"/><circle cx="8" cy="2" r="1.6"/><circle cx="2" cy="8" r="1.6"/><circle cx="8" cy="8" r="1.6"/><circle cx="2" cy="14" r="1.6"/><circle cx="8" cy="14" r="1.6"/></g></svg></span><span class="n">${i+1}</span><span><button class="go" data-act="go" data-id="${s.id}">${esc(s.name)}${note(s,p.arr[i])}${s.src?`<small>${esc(s.src)}</small>`:''}</button></span><span class="ctl">
       <button class="ib" data-act="up" data-id="${s.id}" aria-label="Move ${esc(s.name)} earlier">↑</button><button class="ib" data-act="dn" data-id="${s.id}" aria-label="Move ${esc(s.name)} later">↓</button>
@@ -641,7 +645,7 @@ function renderSide(){
     if(p.st.length)h+=waysBox(d,p)+lateBox(d);
     h+='</div>';
   }
-  $('#daylist').innerHTML=(S.planVer!==8?'<section class="dispatch">Your previous itinerary is open. Switching replaces the stops, keeps expenses and people, and saves the original plan on this device. <button data-switch>Use revised week</button></section>':hasBackup()?'<section class="dispatch"><button data-restore>Restore previous itinerary</button></section>':'')+h;
+  $('#daylist').innerHTML=(S.planVer!==9?'<section class="dispatch">Your previous itinerary is open. Use the 10:50 AM Christmas arrival plan to replace your stops and arrival locks. We back up this plan on this device and keep people and expenses. <button data-switch>Use revised week</button></section>':hasBackup()?'<section class="dispatch"><button data-restore>Restore previous itinerary</button></section>':'')+h;
   if(window.Sortable)document.querySelectorAll('#daylist ol.stops').forEach(ol=>Sortable.create(ol,{group:'stops',handle:'.grip',filter:'.pinned',preventOnFilter:false,animation:160,ghostClass:'ghost',onEnd:fromDom}));
   renderTourGo();
 }
@@ -766,7 +770,7 @@ function renderCheck(){
   let over=0,full=0,rows='',cards='';
   for(let d=0;d<S.days;d++){
     const p=plan(d);if(p.level==='over')over++;if(p.level==='full')full++;
-    const lab={ok:'Doable',full:'Late night',over:'Overloaded'}[p.level],tl=(S.planVer===8?TRIP.days[d]?.title:'')||'';
+    const lab={ok:'Doable',full:'Late night',over:'Overloaded'}[p.level],tl=(S.planVer===9?TRIP.days[d]?.title:'')||'';
     let t=TRIP.begin(S,d),segs='',trs='',li=0;
     const leg=()=>{const l=p.legs[li++];segs+=`<i class="sg ${l.mode==='walk'?'wk':'sb'}" style="left:${pc(t)}%;width:${pc(t+l.t)-pc(t)}%"></i>`;t+=l.t;return l.r?`${hm(l.t)}: ${NYC3D.stepsHTML(l,esc)}`:`${l.mode==='walk'?'Walk':'Subway'} ${f1(mi(l.km))} mi, about ${hm(l.t)} (estimate)`};
     if(p.home)trs+=`<tr class="mt"><td class="t">${clock(t)}</td><td class="d"></td><td>Leave home</td><td class="m"></td></tr>`;
@@ -1022,12 +1026,12 @@ document.addEventListener('keydown',e=>{if(!T.on||!$('#v-map').classList.contain
  el.addEventListener('touchend',e=>{if(x0==null)return;const dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;x0=null;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.4){pause();go(dx<0?1:-1)}},{passive:true})}
 
 // ---------- routing ----------
-const VIEWS=['map','spots','check','weather','split'];
+const VIEWS=['map','food','spots','check','weather','split'];
 function route(){
   const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'map';
   VIEWS.forEach(k=>$('#v-'+k).classList.toggle('on',k===v));
   document.querySelectorAll('#tabs a').forEach(a=>a.getAttribute('href')==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
-  if(v==='map'){initMap();setTimeout(()=>{if(map){map.resize();drawMap(!shownMap);shownMap=true}},60)}
+  if(v==='food')window.scrollTo(0,0);if(v==='map'){initMap();setTimeout(()=>{if(map){map.resize();drawMap(!shownMap);shownMap=true}},60)}
 }
 window.addEventListener('hashchange',route);
 
@@ -1046,12 +1050,12 @@ document.addEventListener('click',e=>{
    save();renderAll();document.querySelector('[data-book="'+stop.day+'"]').open=true;
  }
  if(el.matches('[data-switch]')){
-   try{localStorage.setItem(KEY+'-previous',JSON.stringify(S))}catch{return alert('No space for a backup. Your plan is unchanged.')}
+   try{localStorage.setItem(KEY+'-before-food',JSON.stringify(S))}catch{return alert('No space for a backup. Your plan is unchanged.')}
    S={...S,...Object.fromEntries(Object.entries(sample()).filter(([k])=>['stops','planVer','days','start','beg','filter'].includes(k))),starts:{}};
    save();location.reload();
  }
  if(el.matches('[data-restore]')&&confirm('Restore the prior stops? Current route edits will be replaced.')){
-   const old=JSON.parse(localStorage.getItem(KEY+'-previous'));
+   const old=JSON.parse(localStorage.getItem(KEY+'-before-food'));
    S={...old,exp:S.exp,people:S.people};save();location.reload();
  }
 });

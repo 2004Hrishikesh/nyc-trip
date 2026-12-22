@@ -160,7 +160,7 @@ body .onway .wk,body .onway .wk *{white-space:normal;overflow-wrap:anywhere;min-
 <header>
   <div class="rule"></div>
   <div class="wrap top" id="top"><h1>Loading the day…</h1></div>
-  <nav class="wrap crumbs" id="crumbs" aria-label="Days"></nav>
+  <nav class="wrap crumbs" id="crumbs" aria-label="Days"></nav><div class="wrap" style="padding-bottom:12px"><a href="#steps" style="color:#ffdb69">Food for this day ↓</a> · <a style="color:white" href="index.html#food">All food &amp; budget</a></div>
 </header>
 <section class="hero" aria-label="3D map of the day">
   <div class="prog" id="prog" aria-hidden="true"></div>
@@ -174,10 +174,11 @@ body .onway .wk,body .onway .wk *{white-space:normal;overflow-wrap:anywhere;min-
 <dialog id="sheet" aria-labelledby="shn"></dialog>
 
 <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
-<script src="trip-data.js?v=13"></script>
-<script src="way.js?v=13"></script>
-<script src="routes.js?v=13"></script>
-<script src="nyc3d.js?v=13"></script>
+<script src="trip-data.js?v=14"></script>
+<script src="food.js?v=14"></script>
+<script src="way.js?v=14"></script>
+<script src="routes.js?v=14"></script>
+<script src="nyc3d.js?v=14"></script>
 <script>
 {
 
@@ -189,7 +190,7 @@ function note(s,t){
 }
 function brief(n,p,wx,edit){
  if(!edit)try{const cache=JSON.parse(localStorage.getItem('week-weather'));if(cache.start===S.start&&Date.now()-cache.at<3600000)wx=cache.days[n]}catch{}
- const m=TRIP.days[n],holiday=m&&S.start===TRIP.START&&S.planVer===8;
+ const m=TRIP.days[n],holiday=m&&S.start===TRIP.START&&S.planVer===9;
  const live=wx?.src==='fc',wet=live&&wx.pp>=45;
  const temp=f=>Math.round((f-32)*5/9);
  const alerts=p.st.map((s,j)=>TRIP.late(s,p.arr[j])?'<div class="alert">'+esc(s.name)+' · arrival '+clock(p.arr[j])+' misses '+clock(TRIP.deadline(s))+'. Leave earlier or trim a stop.</div>':'').join('');
@@ -202,7 +203,7 @@ function brief(n,p,wx,edit){
  ${edit?`<label>Leave at <input type="time" data-start="${n}" value="${timeVal(TRIP.begin(S,n))}"></label>
  <details data-book="${n}"><summary>Arrival locks · ${p.st.filter(s=>s.lock!=null).length} set</summary><small>Set the time you need to be there, including early entry. This keeps the target fixed and flags delays. No tickets are purchased.</small>
  ${p.st.map((s,j)=>`<div class="line"><span>${esc(s.name)}</span><input type="time" aria-label="Arrival for ${esc(s.name)}" data-index="${S.stops.indexOf(s)}" value="${timeVal(s.lock??(s.at||Math.round(p.arr[j])))}"><button data-pin="${S.stops.indexOf(s)}">${s.lock!=null?'Unlock':'Lock'}</button></div>`).join('')}</details>`:''}
- <small>${S.planVer===8?'Includes a 15% travel buffer. ':''}Times are estimates. Confirm opening hours and tickets.</small></section>`;
+ <small>${S.planVer===9?'Includes a 15% travel buffer. ':''}Times are estimates. Confirm opening hours and tickets.</small></section>`;
 }
 
 const KEY='nyc3-trip-v1';
@@ -219,11 +220,11 @@ if(window.NYC3D){const st=document.createElement('style');st.textContent=NYC3D.P
 
 // state: the planner's saved trip, or the built-in week
 let S=null;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
-if(!S||!Array.isArray(S.stops)||(S.planVer||0)<2){let n=0;S={planVer:8,start:TRIP.START,days:9,beg:TRIP.BEGIN,stops:TRIP.seedStops(()=>'s'+(n++)),home:{name:'near 125 St station',lat:40.8155,lng:-73.9584},useHome:true}}
+if(!S||!Array.isArray(S.stops)||(S.planVer||0)<2){let n=0;S={planVer:9,start:TRIP.START,days:9,beg:TRIP.BEGIN,stops:TRIP.seedStops(()=>'s'+(n++)),home:{name:'near 125 St station',lat:40.8155,lng:-73.9584},useHome:true}}
 if((S.planVer||0)<7){TRIP.migrate(S,()=>'m'+Math.random().toString(36).slice(2,9));try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 const qd=+(new URLSearchParams(location.search).get('d'))||1;
 const D=Math.max(0,Math.min(S.days-1,qd-1));
-const meta=(S.planVer===8&&TRIP.days[D])||{title:`Day ${D+1}`,blurb:''};
+const meta=(S.planVer===9&&TRIP.days[D])||{title:`Day ${D+1}`,blurb:''};
 const date=(()=>{const [y,m,d]=S.start.split('-').map(Number);return new Date(y,m-1,d+D)})();
 const P=TRIP.computeDay(S,D),ST=P.st,H=P.home;
 document.documentElement.style.setProperty('--day',dc(D));
@@ -249,7 +250,7 @@ $('#shots').innerHTML=SHOTS.map(s=>{const i=ST.indexOf(s);return `<article class
 // timeline
 const legOf=i=>H?P.legs[i]:(i?P.legs[i-1]:null);
 const fromOf=i=>i?ST[i-1]:(H?H:null);
-let h=brief(D,P,null,false);
+let h=(S.planVer!==9?'<p><a href="index.html#map">Open the map to switch to the new Christmas arrival plan.</a></p>':'')+Food.mini(D+1,S.planVer===9&&S.start===TRIP.START)+brief(D,P,null,false);
 if(H)h+=`<div class="step"><div class="tm">${clock(TRIP.begin(S,D))}<small>leave</small></div><div style="padding-top:4px;margin-left:26px"><b>Leave home</b>, ${esc(H.name)}</div></div>`;
 ST.forEach((s,i)=>{
   const l=legOf(i),f=fromOf(i),L=NYC3D.links(s);
