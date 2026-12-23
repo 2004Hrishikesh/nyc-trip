@@ -3,15 +3,15 @@ window.TripBudget=(()=>{
 const dates=['Dec 25','Dec 26','Dec 27','Dec 28','Dec 29','Dec 30','Dec 31','Jan 1','Jan 2'];
 const allowances=[40,39,36,36,42,34,38,41,34];
 const choices=[
- 'Lunch at 314 if open, then lagman. Skip the Rockettes and Empire State tickets. Visit the marquee, park, windows and tree for free.',
- 'Wicked cocoa, share a pizza and finish with peanut noodles. Choose one dessert. The bridge, memorial plaza and Staten Island Ferry are free.',
- 'Buns in Flushing, a sweet-corn arepa in Jackson Heights and a light dinner. Save dessert for Caffè Panna. The Gantry Plaza skyline is free.',
- 'Split a Levain cookie, get two tacos and a truffle cocoa. Use Central Park and the public library instead of two museums. Pick Woorijip for dinner.',
- 'Keep the Met with student ID. Do the Belmont walk instead of the train show. This is the night for Italian food and a scoop at Sugar Hill.',
- 'Try a black sesame puff after a pizza lunch. Pick just one paid experience for the week beyond the Met. The library, cathedral and Christmas lights are the free route.',
- 'Leave room for a sit-down Harlem lunch. Split strudel and get a frankie before the evening. Fort Tryon Park and the Apollo exterior are free.',
- 'Save for a small dark cocoa in SoHo. Choose fish tacos or vegan noodles at Chelsea Market. Reserve a free Whitney ticket if 25 or under.',
- 'Pick a slice and a good final meal. Take the Central Park walk and see Times Square. Skip the dessert queue and museum tickets unless money remains.'
+  "Share a Margherita at 314. A Chickwich on Fifth if open. See Radio City outside and catch the lights for free.",
+  "Split a Wicked cocoa, share a pizza and choose either a chicken sandwich or peanut noodles. The ferry and memorial pools are free.",
+  "Share a Flushing snack, try the sweet corn arepa and split a pie at Centro. Queens Museum is pay what you wish.",
+  "Split a Levain cookie, order cactus tacos and share a truffle cocoa. Choose a Chickwich instead of a second sit-down meal.",
+  "Allow $17 for the Met with student ID. Choose Chicken Insider, then a fresh mozzarella sandwich in Belmont. Skip the train show without ticket room.",
+  "Choose one theatre experience or deck only if it fits. Try a slice and cream puff. Grand Central and the Christmas lights cost nothing.",
+  "Leave room for lunch at Sylvia’s. Split a scoop in Harlem and get diner food before heading out. No-cover bars still charge for orders and tips.",
+  "Pick a burrata slice and Chelsea Market noodles. Pier 57 and a reserved Free Friday Night at the Whitney leave room for dessert.",
+  "Choose one museum, the Central Park walk and a final meal. Share cheesecake or take a fudge slice to go."
 ];
 const fmt=n=>'$'+n.toFixed(2).replace(/\.00$/,'');
 const key='nyc-budget-v1';

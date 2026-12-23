@@ -292,7 +292,7 @@ footer p{color:#bdbdbd;font-size:14px}
 </style>
 <style>
 .dispatch{background:#102641;color:#f6fbff;padding:15px 16px;border-radius:14px;margin:12px 0;font:14px/1.48 Inter,system-ui,sans-serif;text-align:left;overflow-wrap:anywhere}
-.dispatch strong{color:#fcd36b;font-size:11px;letter-spacing:1.3px;text-transform:uppercase}
+.localPlan{margin:12px 0;padding:12px;background:#203c59;border-radius:10px;color:#fff}.dispatch .localPlan a{color:#abebff;text-decoration:underline}.localPlan p{margin:8px 0;color:inherit;font:inherit}.dispatch strong{color:#fcd36b;font-size:11px;letter-spacing:1.3px;text-transform:uppercase}
 .dispatch .forecast{font-weight:750;font-size:17px;margin:4px 0}
 .dispatch small{display:block;color:#bdd1e6;font-size:12px;margin-top:6px}
 .dispatch label,.dispatch summary{display:block;margin:10px 0 0;cursor:pointer;font-weight:650}
@@ -465,13 +465,13 @@ body .onway .wk,body .onway .wk *{white-space:normal;overflow-wrap:anywhere;min-
 <div class="toast" id="toast" role="status"><span id="tmsg"></span><button id="tundo">Undo</button></div>
 
 <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
-<script src="trip-data.js?v=15"></script>
-<script src="food.js?v=15"></script>
-<script src="budget.js?v=15"></script>
-<script src="wc.js?v=15"></script>
-<script src="way.js?v=15"></script>
-<script src="routes.js?v=15"></script>
-<script src="nyc3d.js?v=15"></script>
+<script src="trip-data.js?v=16"></script>
+<script src="food.js?v=16"></script>
+<script src="budget.js?v=16"></script>
+<script src="wc.js?v=16"></script>
+<script src="way.js?v=16"></script>
+<script src="routes.js?v=16"></script>
+<script src="nyc3d.js?v=16"></script>
 <script>if(window.NYC3D){const st=document.createElement('style');st.textContent=NYC3D.PIN_CSS+NYC3D.ROUTE_CSS+WAY_CSS;document.head.appendChild(st)}</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Sortable/1.15.2/Sortable.min.js"></script>
 <script>
@@ -509,7 +509,7 @@ function brief(n,p,wx,edit){
  const alerts=p.st.map((s,j)=>TRIP.late(s,p.arr[j])?'<div class="alert">'+esc(s.name)+' · arrival '+clock(p.arr[j])+' misses '+clock(TRIP.deadline(s))+'. Leave earlier or trim a stop.</div>':'').join('');
  return `<section class="dispatch"><strong>${holiday?m.crowd+' · crowd estimate':'Day '+(n+1)} </strong>
  ${live?`<div class="forecast">${temp(wx.lo)}–${temp(wx.hi)}°C · ${wx.pp}% precipitation</div><small>Open-Meteo forecast</small>`:holiday?`<div class="forecast">${m.weather}</div><small>Forecast saved Dec 22 · check again before leaving</small>`:''}
- ${holiday?'<div style="margin-top:9px">'+m.advice+'</div>':''}
+ ${holiday?'<div style="margin-top:9px">'+m.advice+'</div>'+m.guide:''}
  ${wet&&p.st.some(s=>s.outdoor)?'<div class="alert">Pack the umbrella and check outdoor openings.</div>':''}
  ${wet&&p.st.some(s=>s.view)?'<div class="alert">Check skyline visibility before paying.</div>':''}
  ${alerts}
@@ -520,7 +520,7 @@ function brief(n,p,wx,edit){
 }
 function sample(){
   const stops=TRIP.seedStops(uid);
-  return {v:1,planVer:9,start:TRIP.START,days:9,beg:TRIP.BEGIN,mapStyle:'night',people:['You','Friend 2','Friend 3'],filter:'all',stops,
+  return {v:1,planVer:9,routeRevision:16,start:TRIP.START,days:9,beg:TRIP.BEGIN,mapStyle:'night',people:['You','Friend 2','Friend 3'],filter:'all',stops,
     cands:[{id:uid(),url:'',cap:'Best pastry and coffee near Columbia, students studying for hours',name:'Hungarian Pastry Shop',addr:'1030 Amsterdam Avenue, Morningside Heights, Manhattan',lat:40.8037,lng:-73.9637,status:'pending'}],
     exp:[],
     spins:[],home:{...HOME},useHome:true};
@@ -937,7 +937,7 @@ $('#sbeg').onchange=e=>{if(!e.target.value)return;S.beg=toMin(e.target.value);S.
 const enc=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o))));
 $('#scopy').onclick=async()=>{const code='NYC3:'+enc(S);try{await navigator.clipboard.writeText(code);$('#smsg').textContent='Share code copied. Paste it into Load on another device.'}catch(err){const t=$('#scode');t.style.display='block';t.value=code;t.select();$('#smsg').textContent='Copy the code from the box above.'}};
 $('#sload').onclick=()=>{const t=$('#scode');if(t.style.display!=='block'||!t.value.trim()){t.style.display='block';t.value='';t.focus();$('#smsg').textContent='Paste a share code, then press Load share code again.';return}
-  try{const o=JSON.parse(decodeURIComponent(escape(atob(t.value.trim().replace(/^NYC3:/,'')))));if(o.v!==1||!Array.isArray(o.stops))throw 0;snap('Loaded a shared plan');S=o;save();t.value='';t.style.display='none';fillSettings();renderAll(true);loadWeather(false);$('#smsg').textContent='Plan loaded.'}
+  try{const o=JSON.parse(decodeURIComponent(escape(atob(t.value.trim().replace(/^NYC3:/,'')))));if(o.v!==1||!Array.isArray(o.stops))throw 0;snap('Loaded a shared plan');S=TRIP.migrate(o);save();t.value='';t.style.display='none';fillSettings();renderAll(true);loadWeather(false);$('#smsg').textContent='Plan loaded.'}
   catch(err){$('#smsg').textContent="That code didn't work. Copy it again in full."}};
 $('#sreset').onclick=()=>{if(!confirm('Reset the itinerary, people and expenses?'))return;snap('Reset trip');S=sample();save();fillSettings();renderAll(true);loadWeather(false)};
 

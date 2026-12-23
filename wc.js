@@ -5,11 +5,11 @@ window.Washrooms=(()=>{
  const notes=[
  'Use the South Wing at Port Authority before the subway. After the lights, 550 Madison is a late backup. Holiday security or building closures may affect entry.',
  'Go before the bridge. There is no toilet on the span. Use Pier 1 in Brooklyn, 2 WTC after the memorial, then Whitehall before the ferry. Most park toilets will be closed by Chinatown dinner.',
- 'Use Grand Central before the 7. Flushing and Jackson Heights library branches list Sunday closures. Ask at lunch, then use the Hunter’s Point South pavilion near Gantry Plaza.',
+ 'Go before leaving home for Flushing. Use the Queens Museum while visiting. Flushing and Jackson Heights library branches list Sunday closures. Ask at lunch, then use the Hunter’s Point South pavilion near Gantry Plaza.',
  'Go inside AMNH before leaving if visiting. Bryant Park on 42nd Street is the best Midtown break. Check Herald Square before the evening walk.',
- 'Use the Met ground floor and NYBG while inside. The Belmont library is a daytime backup. After dinner, head to Malcolm X Plaza if needed.',
+ 'Use the Met ground floor and NYBG while inside. The Belmont library is a daytime backup. Ask at dinner before the ride home.',
  'Break at Grand Central before Midtown, then Bryant Park or the theatre once admitted. Try 550 Madison after Rockefeller Center.',
- 'The Cloisters restroom is on the ground level. Use Malcolm X Plaza in Harlem. Do not count on libraries late on New Year’s Eve. Ask at the cathedral upon entry.',
+ 'The Cloisters restroom is on the ground level. Use Malcolm X Plaza in Harlem. Do not count on libraries late on New Year’s Eve. Use the diner or your evening venue.',
  'Try Washington Square early. The Whitney has facilities on floors −1, 3, 7 and 8 if admitted. Use Little Island or Pier 57 before heading to SoHo for the evening.',
  'Use the museum before leaving. MoMA has facilities near the escalators. Use 825 Eighth Avenue or Port Authority before heading through Times Square.'
  ];

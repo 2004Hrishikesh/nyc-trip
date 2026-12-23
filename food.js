@@ -23,7 +23,6 @@ const places = [
   {
     "id": 13,
     "days": [
-      5,
       7
     ],
     "name": "Sugar Hill Creamery",
@@ -31,7 +30,7 @@ const places = [
     "order": "Chairperson of the Board",
     "price": 6,
     "label": "Top pick",
-    "tip": "Blueberry cheesecake in a scoop. This is the dessert to save room for after the Bronx. Ask about the day’s flavours.",
+    "tip": "Blueberry cheesecake in a scoop. Go after Sylvia’s before the Studio Museum. Confirm holiday hours.",
     "web": "https://www.sugarhillcreamery.com/menu",
     "addr": "184 Malcolm X Blvd, New York, NY 10026",
     "rating": 4.5,
@@ -39,25 +38,6 @@ const places = [
     "phone": "2126349004",
     "estimate": false,
     "veg": false
-  },
-  {
-    "id": 155,
-    "days": [
-      7
-    ],
-    "name": "Doaba Deli",
-    "type": "Dinner",
-    "order": "Vegetarian thali",
-    "price": 10,
-    "label": "Detour",
-    "tip": "A tiny counter with several curries. Go instead of Tom’s and allow extra walking time to the cathedral. Take out if the tables are full.",
-    "web": "https://www.corner.inc/place/pyewmYzcXpGd",
-    "addr": "945 Columbus Ave, New York, NY 10025",
-    "rating": 4.5,
-    "count": 260,
-    "phone": "2122222636",
-    "estimate": false,
-    "veg": true
   },
   {
     "id": 2,
@@ -69,7 +49,7 @@ const places = [
     "order": "Peanut noodles",
     "price": 3.5,
     "label": "Cash only",
-    "tip": "Trade the Nom Wah wait for a quick bowl. Go straight from the ferry and aim for 6 PM. Bring cash. Contains peanuts.",
+    "tip": "Ask for noodles without lard or meat broth. If unsure, skip. Bring cash. Contains peanuts.",
     "web": "https://ny.eater.com/maps/best-restaurants-chinatown-manhattan-nyc",
     "addr": "295 Grand St, New York, NY 10002",
     "rating": 4.5,
@@ -88,7 +68,7 @@ const places = [
     "order": "Arepa de chocolo",
     "price": 10.5,
     "label": "Top pick",
-    "tip": "Swap Jackson Diner for a buttery sweet-corn cake with cheese. Choose it plain. Aim to leave Jackson Heights by 3:10 for Gantry Plaza.",
+    "tip": "Order the sweet corn and cheese version, plain. Explore 37th Avenue while it cooks.",
     "web": "https://toast.app/r/arepa-lady-jackson-heights-77-17-37th-ave/order?diningOption=pickup",
     "addr": "77-17 37th Ave, Jackson Heights, NY 11372",
     "rating": 4.5,
@@ -137,26 +117,6 @@ const places = [
     "veg": false
   },
   {
-    "id": 73,
-    "days": [
-      1,
-      4
-    ],
-    "name": "Tengri Tagh",
-    "type": "Dinner",
-    "order": "Beef lagman",
-    "price": 15.95,
-    "label": "Worth $1 extra",
-    "tip": "After the windows, walk south for springy hand-pulled noodles with peppers and beef. Call first on Christmas. Skip the extra observation deck to save money.",
-    "web": "https://www.tengritaghny.com/rf1oje5r/tengri-tagh-uyghur-cuisine-new-york-10018/menu",
-    "addr": "144 W 37th St, New York, NY 10018",
-    "rating": 4.7,
-    "count": 1088,
-    "phone": "6468700222",
-    "estimate": false,
-    "veg": false
-  },
-  {
     "id": 88,
     "days": [
       4,
@@ -195,61 +155,21 @@ const places = [
     "veg": true
   },
   {
-    "id": 106,
+    "id": 201,
     "days": [
       1
     ],
     "name": "La Salle Dumpling Room",
     "type": "Lunch",
-    "order": "Pork soup dumplings",
-    "price": 12.95,
+    "order": "Six steamed vegetable dumplings",
+    "price": 10.95,
     "label": "Backup",
-    "tip": "Right next door to 314. Let the broth cool before biting. If both close, eat the backup sandwich you packed.",
+    "tip": "Right next to 314. Confirm vegetable filling and no meat broth. Check holiday hours before walking over.",
     "web": "https://www.allmenus.com/ny/new-york/498418-la-salle-dumpling-room/menu/",
     "addr": "3141 Broadway, New York, NY 10027",
     "rating": 4,
     "count": 358,
     "phone": "2129610300",
-    "estimate": false,
-    "veg": false
-  },
-  {
-    "id": 74,
-    "days": [
-      1,
-      4
-    ],
-    "name": "Woorijip",
-    "type": "Dinner",
-    "order": "House kimbap",
-    "price": 6.5,
-    "label": "Quick bite",
-    "tip": "Grab-and-go near the Empire State Building. The classic contains ham and egg. Check holiday opening before heading down to Koreatown.",
-    "web": "https://woorijip32.com/menu/",
-    "addr": "12 W 32nd St, New York, NY 10001",
-    "rating": 4,
-    "count": 3077,
-    "phone": "2122441115",
-    "estimate": false,
-    "veg": false
-  },
-  {
-    "id": 150,
-    "days": [
-      1,
-      7
-    ],
-    "name": "Roti Roll",
-    "type": "Lunch",
-    "order": "Aloo gobi muttar frankie",
-    "price": 6.5,
-    "label": "By the cathedral",
-    "tip": "Potatoes, peas and cauliflower wrapped in a roti. A quick dinner if you spent longer than planned in Harlem.",
-    "web": "https://order.online/store/roti-roll-bombay-frankie-new-york-55182",
-    "addr": "994 Amsterdam Ave, New York, NY 10025",
-    "rating": 4,
-    "count": 487,
-    "phone": "2126661500",
     "estimate": false,
     "veg": true
   },
@@ -288,82 +208,6 @@ const places = [
     "rating": 4.2,
     "count": 3294,
     "phone": "2126084170",
-    "estimate": false,
-    "veg": false
-  },
-  {
-    "id": 7,
-    "days": [
-      3
-    ],
-    "name": "Ganesh Temple Canteen",
-    "type": "Lunch",
-    "order": "Masala dosa",
-    "price": 7,
-    "label": "Detour",
-    "tip": "Go instead of the Main Street crawl. Allow another 45 minutes for the round trip from the 7. Respect the temple setting.",
-    "web": "https://canteen.nyganeshtemple.org/",
-    "addr": "143-09 Holly Ave, Flushing, NY 11355",
-    "rating": 4.3,
-    "count": 374,
-    "phone": "7184608493",
-    "estimate": false,
-    "veg": true
-  },
-  {
-    "id": 54,
-    "days": [
-      3
-    ],
-    "name": "Shanghai You Garden",
-    "type": "Lunch",
-    "order": "Six pan-fried pork buns",
-    "price": 10.95,
-    "label": "Share",
-    "tip": "Stay near Main Street if the clock is tight. Split the buns three ways so you still have room for Jackson Heights.",
-    "web": "",
-    "addr": "135-33 40th Rd, Flushing, NY 11354",
-    "rating": 4.1,
-    "count": 1797,
-    "phone": "7188862286",
-    "estimate": false,
-    "veg": false
-  },
-  {
-    "id": 22,
-    "days": [
-      3
-    ],
-    "name": "Caffè Panna",
-    "type": "Ice cream",
-    "order": "Cookies ’n Panna with cream",
-    "price": 10,
-    "label": "Detour",
-    "tip": "Check the flavour board after Flatiron. Walk east instead of visiting Eataly. Skip a long queue. The price is a budget allowance.",
-    "web": "https://www.caffepanna.com/",
-    "addr": "77 Irving Pl, New York, NY 10003",
-    "rating": 4.5,
-    "count": 800,
-    "phone": "9174751162",
-    "estimate": true,
-    "veg": false
-  },
-  {
-    "id": 8,
-    "days": [
-      3
-    ],
-    "name": "Lhasa Fast Food",
-    "type": "Lunch",
-    "order": "Eight steamed momos",
-    "price": 10,
-    "label": "Share",
-    "tip": "An alternative to Arepa Lady, a block away on 37th Avenue. Ask about the filling. Start with a little chilli sauce.",
-    "web": "",
-    "addr": "76-03 37th Ave, Jackson Heights, NY 11372",
-    "rating": 4.3,
-    "count": 800,
-    "phone": "3479526934",
     "estimate": false,
     "veg": false
   },
@@ -407,23 +251,23 @@ const places = [
     "veg": true
   },
   {
-    "id": 14,
+    "id": 202,
     "days": [
       5
     ],
     "name": "Casa Della Mozzarella",
     "type": "Dinner",
-    "order": "The Casa hero",
+    "order": "Fresh mozzarella, tomato and basil on bread",
     "price": 15,
     "label": "Early stop",
-    "tip": "Stop here first after the train show, ideally by 4:45 PM. Ask for the price before ordering. For a meatless alternative, ask for fresh mozzarella and tomato on bread.",
+    "tip": "Ask for a custom sandwich with no cold cuts. Check the price and closing time before leaving the garden.",
     "web": "",
     "addr": "604 E 187th St, Bronx, NY 10458",
     "rating": 4.8,
     "count": 357,
     "phone": "7183643867",
     "estimate": true,
-    "veg": false
+    "veg": true
   },
   {
     "id": 131,
@@ -455,7 +299,7 @@ const places = [
     "order": "Poppyseed strudel",
     "price": 5.67,
     "label": "By the cathedral",
-    "tip": "Order poppyseed or apple before the concert. If full, take it to go. Check New Year’s Eve closing time.",
+    "tip": "Split a poppyseed or apple strudel before deciding on your evening plans. Check New Year’s Eve closing time.",
     "web": "https://www.hungarianpastryshop.com/menus",
     "addr": "1030 Amsterdam Ave, New York, NY 10025",
     "rating": 4.3,
@@ -474,7 +318,7 @@ const places = [
     "order": "Dark hot chocolate · 4 oz",
     "price": 8,
     "label": "Top pick",
-    "tip": "Swap the long dinner for this SoHo detour after Little Island. Ask for a small dark cup European style. Confirm Jan 1 hours before leaving the Village.",
+    "tip": "Only if skipping the Whitney and heading south early. Call before walking to SoHo on Jan 1.",
     "web": "https://mariebelle.com/pages/cacao-bar",
     "addr": "484 Broome St, New York, NY 10013",
     "rating": 4.3,
@@ -503,28 +347,165 @@ const places = [
     "veg": true
   },
   {
-    "id": 47,
+    "id": 203,
     "days": [
+      5
+    ],
+    "name": "Chicken Insider",
+    "type": "Chicken burgers",
+    "order": "Original Chicken Sandwich",
+    "price": 8.99,
+    "label": "Best fit",
+    "tip": "Fried cutlet, greens and a potato bun. Ask for spicy ranch on the side, skip extras and eat it hot. Keep the walk east from the Met for lunch.",
+    "web": "https://www.toasttab.com/local/order/chicken-insider-1752-2nd-ave/item-original-chicken-sandwich_78354e90-5f6f-4fdb-833b-04aefbd4e8c1",
+    "addr": "1752 Second Ave, New York, NY",
+    "rating": 4.7,
+    "count": 255,
+    "phone": "6468640034",
+    "estimate": false,
+    "veg": false
+  },
+  {
+    "id": 204,
+    "days": [
+      2
+    ],
+    "name": "Pecking House",
+    "type": "Chicken burgers",
+    "order": "Classic Sandwich",
+    "price": 16.99,
+    "label": "Chinatown",
+    "tip": "Choose the classic thigh sandwich with pickles instead of the chili oil version. Ask for sauce on the side. Swap for Nom Wah after the ferry. Online price.",
+    "web": "https://www.peckinghouse.com/menu",
+    "addr": "83 Henry St Shop 1, New York, NY",
+    "rating": 4.3,
+    "count": 94,
+    "phone": "6463603351",
+    "estimate": false,
+    "veg": false
+  },
+  {
+    "id": 205,
+    "days": [
+      1,
+      4,
+      6
+    ],
+    "name": "Chick Chick",
+    "type": "Chicken burgers",
+    "order": "Chickwich",
+    "price": 16,
+    "label": "Midtown",
+    "tip": "Crisp chicken, pickles, lettuce and Monterey Jack near the library. Get the single and ask for sauce separately. Check Christmas service. Online price.",
+    "web": "https://www.chickchicknyc.com/",
+    "addr": "424 Fifth Ave, New York, NY",
+    "rating": 4.5,
+    "count": 26,
+    "phone": "",
+    "estimate": false,
+    "veg": false
+  },
+  {
+    "id": 206,
+    "days": [
+      7
+    ],
+    "name": "CHOCnyc",
+    "type": "Cake",
+    "order": "Classic chocolate cake slice",
+    "price": 7.5,
+    "label": "Inwood",
+    "tip": "Mocha ganache between chocolate layers. Only if exploring Inwood before the Cloisters. Check holiday hours and allow 35 extra minutes.",
+    "web": "https://www.chocnyc.com/copy-of-location-info-hours",
+    "addr": "4996 Broadway, New York, NY",
+    "rating": 4.7,
+    "count": 258,
+    "phone": "",
+    "estimate": false,
+    "veg": false
+  },
+  {
+    "id": 207,
+    "days": [
+      6,
       9
     ],
-    "name": "7th Street Burger",
-    "type": "Dinner",
-    "order": "Single cheeseburger",
-    "price": 9,
-    "label": "Quick bite",
-    "tip": "Only worth it if heading toward Penn Station or Herald Square. Otherwise stay near the theatre district and choose Sacco.",
-    "web": "https://locations.7thstreetburger.com/find-a-location",
-    "addr": "485 7th Ave, New York, NY 10018",
+    "name": "Mia’s Brooklyn Bakery",
+    "type": "Cake",
+    "order": "Chocolate fudge cake slice",
+    "price": 9.75,
+    "label": "Times Square",
+    "tip": "Share a fudge slice after the matinee or swap the Junior’s wait for takeout.",
+    "web": "https://miasbrooklyn.com/times-square-bakery/",
+    "addr": "716 Seventh Ave, New York, NY",
+    "rating": 4.2,
+    "count": 446,
+    "phone": "9172614437",
+    "estimate": false,
+    "veg": false
+  },
+  {
+    "id": 208,
+    "days": [
+      2,
+      8
+    ],
+    "name": "Eileen’s Special Cheesecake",
+    "type": "Cake",
+    "order": "Classic plain mini cheesecake",
+    "price": 6.5,
+    "label": "Little Italy",
+    "tip": "Go in place of Ferrara after Chinatown. Aim for 7:15 PM. On Jan 1 only go if you reach SoHo early and confirm hours.",
+    "web": "https://eileens-special-cheesecake.square.site/",
+    "addr": "17 Cleveland Pl, New York, NY",
+    "rating": 4.6,
+    "count": 2158,
+    "phone": "2129665585",
+    "estimate": false,
+    "veg": false
+  },
+  {
+    "id": 209,
+    "days": [
+      8
+    ],
+    "name": "L.A. Burdick",
+    "type": "Cocoa",
+    "order": "Dark drinking chocolate",
+    "price": 10,
+    "label": "SoHo",
+    "tip": "A thick cup on Prince Street if heading south early. Pick this or MarieBelle. Check holiday hours before leaving Chelsea.",
+    "web": "https://www.burdickchocolate.com/pages/location/new-york-city-soho",
+    "addr": "156 Prince St, New York, NY",
     "rating": 4.3,
-    "count": 337,
-    "phone": "8772459364",
+    "count": 194,
+    "phone": "2127960143",
     "estimate": true,
     "veg": false
+  },
+  {
+    "id": 210,
+    "days": [
+      3
+    ],
+    "name": "Centro Pizza Bar",
+    "type": "Dinner",
+    "order": "Regular Neapolitan pie",
+    "price": 21.95,
+    "label": "Share for three",
+    "tip": "Mozzarella and tomato sauce. Around $7.32 each before tax if split three ways. A short walk from the waterfront.",
+    "web": "https://www.ordercentropizzabar.com/",
+    "addr": "47-23 Vernon Blvd, Long Island City, NY",
+    "rating": 4.4,
+    "count": 801,
+    "phone": "7183611965",
+    "estimate": false,
+    "veg": true
   }
 ];
 const dates=['Dec 25','Dec 26','Dec 27','Dec 28','Dec 29','Dec 30','Dec 31','Jan 1','Jan 2'];
-const areas=['West Harlem & Midtown','DUMBO & Chinatown','Queens & Flatiron','Museum to Koreatown','Bronx & Harlem','Theatre District','Uptown','Chelsea & SoHo','Midtown'];
-const leads=['Lunch near home','After the bridge','Queens lunch','Tacos & truffles','A scoop in Harlem','After the matinee','Before the concert','A Hudson River walk','Skip the long lines'];
+const areas=['West Harlem & Midtown','DUMBO & Chinatown','Queens & LIC','Museum to Koreatown','Upper East Side & Bronx','Theatre District','Uptown','Chelsea & SoHo','Midtown'];
+const leads=['Lunch near home','After the bridge','Queens lunch','Tacos & truffles','Lunch and Belmont','After the matinee','Harlem treats','A Hudson River walk','Skip the long lines'];
 const cash=n=>'$'+n.toFixed(2).replace(/\.00$/,'');
 const key='nyc-food-order-v1';
 let basket={},day=0,kind='All',cap=0,veggie=false,selected=false,top=false;
@@ -586,7 +567,7 @@ const intro=`<section class="eats mini"><div class="kicker">Dec 25 · Peter Pan 
 <b>12:40 PM</b><span>Eat on Broadway near home or bring lunch back. Holiday hours are unconfirmed. Pack a sandwich in case both close.</span>
 <b>2 PM</b><span>Target departure for Midtown. A 4 PM show would require a ticket and a 3 PM arrival. If the bus runs late, take the free lights walk instead.</span></div>
 <a href="https://www.rockettes.com/christmas/calendar/" target="_blank" rel="noopener">Check show tickets</a> · <a href="https://www.google.com/maps/dir/?api=1&origin=Port+Authority+Bus+Terminal+NYC&destination=125th+Street+and+Broadway+Manhattan+NY&travelmode=transit" target="_blank" rel="noopener">Transit directions</a></section>`;
-const tags={'Cocoa':'#a94c29','Ice cream':'#7463ae','Bakery':'#d5911c'};
+const tags={'Cake':'#c54b73','Chicken burgers':'#bf5320','Cocoa':'#a94c29','Ice cream':'#7463ae','Bakery':'#d5911c'};
 const disclaimer='Prices are per listed order before any extra tax or tip. Online prices can differ. ~ means a planning estimate. Ratings and review counts are local listing snapshots from Dec 22, 2026. Confirm holiday hours, ingredients and shared cooking surfaces.';
 function buttons(p){
  const n=qty(p);
@@ -595,10 +576,7 @@ function buttons(p){
 function dish(p,n){
  const maps='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(p.name+', '+p.addr);
  let tip=p.tip;
- if(n===7&&p.id===13)tip='Try blueberry cheesecake after the Studio Museum before heading west to the cathedral.';
  if(n===9&&p.id===27)tip='Get a cream puff after MoMA instead of waiting for a table at Serendipity.';
- if(n===4&&p.id===73)tip='A warm bowl just south of Bryant Park. Choose it in place of the sit-down dinner in Koreatown.';
- if(n===1&&p.id===150)tip='A backup lunch farther down Amsterdam Ave. Call before walking over on Christmas.';
  if(n===6&&p.id===88)tip='Only if you pass Bryant Park before the matinee. Protect your theatre arrival time.';
  return `<article class="dish ${qty(p)?'chosen':''}" data-dish="${p.id}" style="--stripe:${tags[p.type]||'#20785c'}">
  <div class="foodLine"><span class="kicker">${p.type} · ${p.label}</span><span class="rating">★ ${p.rating.toFixed(1)} <span class="smallprint">(${p.count.toLocaleString('en-US')})</span></span></div>
@@ -610,13 +588,13 @@ function dish(p,n){
 }
 const list=n=>{
  const a=places.filter(p=>!n||p.days.includes(n));
- const first=[null,120,5,51,0,14,27,150,55,0][n];
+ const first=[null,120,5,51,0,203,27,13,55,0][n];
  return a.sort((x,y)=>Number(y.id===first)-Number(x.id===first));
 };
 function mini(n,arrive=false){
  const picks=list(n);
  if(!picks.length)return '';
- return (n===1&&arrive?intro:'')+`<details class="eats mini" data-eatday="${n}"><summary>${leads[n-1]} · ${picks.length} food picks</summary><p class="smallprint">Choose a swap along the original route. Saving an order only updates your food budget.</p><div class="fgrid">${picks.map(p=>dish(p,n)).join('')}</div><p class="smallprint">${disclaimer}</p></details>`;
+ return (n===1&&arrive?intro:'')+`<details class="eats mini" data-eatday="${n}"><summary>${leads[n-1]} · ${picks.length} food picks</summary><p class="smallprint">No beef or pork. Ask about broth, lard, tallow, shared fryers and gelatin in desserts. For lighter chicken, order sauce on the side and skip chili oil. Saving an order only updates your food budget.</p><div class="fgrid">${picks.map(p=>dish(p,n)).join('')}</div><p class="smallprint">${disclaimer}</p></details>`;
 }
 function totals(){
  const count=places.reduce((a,p)=>a+qty(p),0);
@@ -628,11 +606,11 @@ const root=document.querySelector('#foodRoot');
 function show(){
  if(!root)return;
  const filtered=list(day).filter(p=>(kind==='All'||kind===p.type)&&(cap===0||p.price<=cap)&&(!veggie||p.veg)&&(!selected||qty(p))&&(!top||p.rating>=4.5));
- root.innerHTML=`<div class="foodBanner"><div class="kicker">NYC · Dec 25 – Jan 2 · ${places.length} places</div><h2>What to eat on the way</h2><p>Pick a day or plan for three. <a href="#split">Personal budget →</a></p></div>
+ root.innerHTML=`<div class="foodBanner"><div class="kicker">NYC · Dec 25 – Jan 2 · ${places.length} places</div><h2>What to eat on the way</h2><p>No beef or pork. Ask about broth, lard, tallow, shared fryers and gelatin in desserts. For lighter chicken, order sauce on the side and skip chili oil. <a href="#split">Personal budget →</a></p></div>
  <div class="controls"><div class="fbar">
  <label>Route<select id="fdDay"><option value="0">All nine days</option>${dates.map((d,i)=>`<option value="${i+1}" ${i+1===day?'selected':''}>${d} · ${areas[i]}</option>`).join('')}</select></label>
- <label>Order<select id="fdKind">${['All','Lunch','Dinner','Cocoa','Ice cream','Bakery'].map(k=>`<option ${kind===k?'selected':''}>${k}</option>`).join('')}</select></label>
- <label>Price per order<select id="fdCap">${[0,5,10,15].map(k=>`<option value="${k}" ${cap===k?'selected':''}>${k?'Up to $'+k:'Any price'}</option>`).join('')}</select></label></div>
+ <label>Order<select id="fdKind">${['All','Lunch','Dinner','Chicken burgers','Cake','Cocoa','Ice cream','Bakery'].map(k=>`<option ${kind===k?'selected':''}>${k}</option>`).join('')}</select></label>
+ <label>Price per order<select id="fdCap">${[0,5,10,15,20,25].map(k=>`<option value="${k}" ${cap===k?'selected':''}>${k?'Up to $'+k:'Any price'}</option>`).join('')}</select></label></div>
  <div class="fbar"><button data-food="veg" aria-pressed="${veggie}">Meatless meals</button><button data-food="top" aria-pressed="${top}">★ 4.5+</button><button data-food="saved" aria-pressed="${selected}">Saved only</button><button data-food="clear">Clear filters</button></div>
  <div class="ticket" aria-live="polite" id="foodTotal">${totals()}</div>
  <div class="foodLine"><b>${filtered.length} picks${day?' · '+areas[day-1]:''}</b>${day?`<a href="day.html?d=${day}">Day route ↗</a>`:''}</div>

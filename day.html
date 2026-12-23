@@ -126,7 +126,7 @@ dialog dd{margin:0}
 </style>
 <style>
 .dispatch{background:#102641;color:#f6fbff;padding:15px 16px;border-radius:14px;margin:12px 0;font:14px/1.48 Inter,system-ui,sans-serif;text-align:left;overflow-wrap:anywhere}
-.dispatch strong{color:#fcd36b;font-size:11px;letter-spacing:1.3px;text-transform:uppercase}
+.localPlan{margin:12px 0;padding:12px;background:#203c59;border-radius:10px;color:#fff}.dispatch .localPlan a{color:#abebff;text-decoration:underline}.localPlan p{margin:8px 0;color:inherit;font:inherit}.dispatch strong{color:#fcd36b;font-size:11px;letter-spacing:1.3px;text-transform:uppercase}
 .dispatch .forecast{font-weight:750;font-size:17px;margin:4px 0}
 .dispatch small{display:block;color:#bdd1e6;font-size:12px;margin-top:6px}
 .dispatch label,.dispatch summary{display:block;margin:10px 0 0;cursor:pointer;font-weight:650}
@@ -174,13 +174,13 @@ body .onway .wk,body .onway .wk *{white-space:normal;overflow-wrap:anywhere;min-
 <dialog id="sheet" aria-labelledby="shn"></dialog>
 
 <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
-<script src="trip-data.js?v=15"></script>
-<script src="food.js?v=15"></script>
-<script src="budget.js?v=15"></script>
-<script src="wc.js?v=15"></script>
-<script src="way.js?v=15"></script>
-<script src="routes.js?v=15"></script>
-<script src="nyc3d.js?v=15"></script>
+<script src="trip-data.js?v=16"></script>
+<script src="food.js?v=16"></script>
+<script src="budget.js?v=16"></script>
+<script src="wc.js?v=16"></script>
+<script src="way.js?v=16"></script>
+<script src="routes.js?v=16"></script>
+<script src="nyc3d.js?v=16"></script>
 <script>
 {
 
@@ -198,7 +198,7 @@ function brief(n,p,wx,edit){
  const alerts=p.st.map((s,j)=>TRIP.late(s,p.arr[j])?'<div class="alert">'+esc(s.name)+' · arrival '+clock(p.arr[j])+' misses '+clock(TRIP.deadline(s))+'. Leave earlier or trim a stop.</div>':'').join('');
  return `<section class="dispatch"><strong>${holiday?m.crowd+' · crowd estimate':'Day '+(n+1)} </strong>
  ${live?`<div class="forecast">${temp(wx.lo)}–${temp(wx.hi)}°C · ${wx.pp}% precipitation</div><small>Open-Meteo forecast</small>`:holiday?`<div class="forecast">${m.weather}</div><small>Forecast saved Dec 22 · check again before leaving</small>`:''}
- ${holiday?'<div style="margin-top:9px">'+m.advice+'</div>':''}
+ ${holiday?'<div style="margin-top:9px">'+m.advice+'</div>'+m.guide:''}
  ${wet&&p.st.some(s=>s.outdoor)?'<div class="alert">Pack the umbrella and check outdoor openings.</div>':''}
  ${wet&&p.st.some(s=>s.view)?'<div class="alert">Check skyline visibility before paying.</div>':''}
  ${alerts}
@@ -222,8 +222,9 @@ if(window.NYC3D){const st=document.createElement('style');st.textContent=NYC3D.P
 
 // state: the planner's saved trip, or the built-in week
 let S=null;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
-if(!S||!Array.isArray(S.stops)||(S.planVer||0)<2){let n=0;S={planVer:9,start:TRIP.START,days:9,beg:TRIP.BEGIN,stops:TRIP.seedStops(()=>'s'+(n++)),home:{name:'near 125 St station',lat:40.8155,lng:-73.9584},useHome:true}}
+if(!S||!Array.isArray(S.stops)||(S.planVer||0)<2){let n=0;S={planVer:9,routeRevision:16,start:TRIP.START,days:9,beg:TRIP.BEGIN,stops:TRIP.seedStops(()=>'s'+(n++)),home:{name:'near 125 St station',lat:40.8155,lng:-73.9584},useHome:true}}
 if((S.planVer||0)<7){TRIP.migrate(S,()=>'m'+Math.random().toString(36).slice(2,9));try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+TRIP.migrate(S);
 const qd=+(new URLSearchParams(location.search).get('d'))||1;
 const D=Math.max(0,Math.min(S.days-1,qd-1));
 const meta=(S.planVer===9&&TRIP.days[D])||{title:`Day ${D+1}`,blurb:''};
@@ -264,7 +265,7 @@ ST.forEach((s,i)=>{
     ${Washrooms.at(s,P.arr[i],D)}
     ${s.veg?`<p class="veg"><b>🌱 Veg:</b> ${esc(s.veg)}</p>`:''}${TRIP.FILM[s.name]?`<p class="film"><b>🎬 On screen:</b> ${esc(TRIP.FILM[s.name])}</p>`:''}
     <p class="ps">${s.photo?`Best photo: ${esc(s.photo)}`:'No photo needed here. Phone away.'}</p>
-    <div class="acts"><button class="pill solid" data-open="${s.id}">All about it</button><button class="pill" data-fly="${i}">Show on the map</button><a class="pill" href="${L.dir(f,l&&l.mode)}" target="_blank" rel="noopener">Directions</a><a class="pill" href="${L.photos}" target="_blank" rel="noopener">More photos</a></div></div></article></div>`;
+    <div class="acts"><button class="pill solid" data-open="${s.id}">All about it</button><button class="pill" data-fly="${i}">Show on the map</button><a class="pill" href="${L.dir(f,l&&l.mode)}" target="_blank" rel="noopener">Directions</a><a class="pill" href="${L.photos}" target="_blank" rel="noopener">More photos</a>${ST[i+1]?'<a class="pill" rel="noopener" target="_blank" href="'+NYC3D.links(ST[i+1]).dir(s,NYC3D.leg(s,ST[i+1]).mode)+'">Skip to next ↗</a>':''}</div></div></article></div>`;
 });
 if(H)h+=`<div class="step"><div class="tm">${clock(P.end)}<small>home</small></div><div style="padding-top:4px;margin-left:26px"><b>Back home.</b> ${mi(P.walk)} miles on foot today.</div></div>`;
 $('#steps').innerHTML=(h||'<p>No stops on this day yet. Add some in the planner.</p>')+(ST.length?lateBox(D).replace('class="late"','class="late" style="margin:8px 0 0;font-size:16px;max-width:680px"'):'');
