@@ -301,23 +301,23 @@ window.TRIP = (() => {
         "name": "Charging Bull and Fearless Girl",
         "lat": 40.7056,
         "lng": -74.0134,
-        "mins": 5,
+        "mins": 15,
         "kind": "Icon",
         "wiki": "Charging_Bull",
         "desc": "The 3.5-tonne bronze bull at Bowling Green, with Fearless Girl outside the Stock Exchange around the corner.",
         "uniq": "Arturo Di Modica dropped the bull here overnight in 1989 as a Christmas gift to the city, without permission. It never left.",
-        "tip": "Optional walk-by. See the stock exchange façade on Broad Street first if ahead. Skip both photo lines.",
+        "tip": "Take a good-luck photo at the Bull. If the line threatens the 4 PM ferry, tap Missed it for another chance on the way back.",
         "photo": "From low down at its side with Broadway behind it.",
         "at": 0,
         "shot": 0,
-        "flex": true,
+        "flex": false,
         "outdoor": false,
         "view": false,
         "target": false,
         "queue": [
-          0,
+          10,
           60,
-          "Walk by"
+          "Retry after the ferry if crowded"
         ]
       },
       {
@@ -389,7 +389,7 @@ window.TRIP = (() => {
     ],
     "crowd": "Very busy",
     "weather": "Mostly cloudy · 3–8°C",
-    "advice": "Leave at 9 AM. Keep the film photo. If behind, skip cocoa, the Bull or the Oculus. Head for Whitehall by 3:10 PM for the 4 PM ferry.",
+    "advice": "Leave at 9 AM. Keep the film photo. If behind, skip cocoa or the Oculus. Leave the Bull by 3:30 PM. Tap Missed it to try again after the ferry.",
     "beg": 540,
     "guide": "<div class=\"localPlan\"><b>Brooklyn → Financial District → St. George → Chinatown</b><p><strong>20 min for photos · 40 min for pizza</strong><br>Get the poster view from the sidewalk. Leave DUMBO by 1:40 PM. If downtown after 3:10, head directly to Whitehall. Miss 4 PM? Take the 4:30 and cut the shore walk. The ferry passes Liberty Island without landing there.</p><a href=\"https://www.nyc.gov/html/dot/html/ferrybus/siferryschedule.shtml\" target=\"_blank\" rel=\"noopener\">Free ferry timetable</a> · <a href=\"https://statenislandferry.com/explore-staten-island/postcards-a-9-11-memorial/\" target=\"_blank\" rel=\"noopener\">Postcards memorial</a><small>Allowances are included in the default schedule. No live queue data. Keep booked arrivals and allow time for security.</small></div>"
   },
@@ -1842,6 +1842,15 @@ window.TRIP = (() => {
   }
   function migrate(st,uid){
     migratePrevious(st,uid);
+    if(st.crowds===18 && !st.bull19){
+      const bull=days[1].stops.find(x=>x.wiki==='Charging_Bull');
+      for(const x of st.stops||[])if(x.wiki===bull.wiki&&!x.src){
+        if(x.mins===5)x.mins=bull.mins;
+        if(x.tip?.startsWith('Optional walk-by.'))x.tip=bull.tip;
+        x.flex=false;x.queue=bull.queue;
+      }
+      st.bull19=true;
+    }
     if(st.crowds===18 || st.planVer!==9 || !Array.isArray(st.stops))return st;
     const edits=[[0, 1, {"mins": 35}], [0, 2, {"mins": 20}], [0, 4, {"mins": 75}], [1, 0, {"mins": 42}], [1, 1, {"mins": 8, "tip": "Stand on the sidewalk, not in the street; cars do come through.", "photo": "Washington St at Water St, Empire State Building framed under the arch."}], [1, 2, {"mins": 10}], [1, 3, {"tip": "Split a Wicked cocoa with ancho and chipotle. If the line is over ten minutes, keep walking to lunch."}], [1, 4, {"mins": 70, "tip": "Share a margherita. If quoted over 20 minutes, get a plain slice nearby and eat along the waterfront. Leave DUMBO by 1 PM."}], [1, 5, {"mins": 40}], [1, 6, {"mins": 15}], [1, 7, {"mins": 15}], [1, 8, {"mins": 8}], [1, 9, {"mins": 120}], [1, 10, {"mins": 60, "tip": "Ask for vegetarian dim sum. Over 15 minutes? Walk to Shu Jiao Fu Zhou for peanut noodles or Pecking House for the classic chicken sandwich."}], [2, 0, {"mins": 45}], [2, 2, {"mins": 60}], [2, 3, {"mins": 55, "tip": "Allow 15 minutes for the line. Order to go if seats are full. Explore 37th Avenue before returning to the 7."}], [2, 4, {"mins": 20}], [3, 0, {"mins": 180}], [3, 1, {"mins": 20}], [3, 4, {"mins": 100, "tip": "Only with a suitable timed ticket around 3:30. For a free afternoon, walk to Bryant Park and the library."}], [3, 5, {"mins": 45}], [3, 8, {"mins": 100}], [4, 0, {"mins": 135, "tip": "Opens 10 AM. Closed Wednesdays, Christmas Day and New Year’s Day, so today is the day. Don’t try to see it all."}], [4, 1, {"mins": 40, "tip": "Ask for spicy ranch on the side. Leave by 1:20 PM for a booked 3 PM Bronx entry. Check transit before lunch."}], [4, 2, {"mins": 80}], [4, 3, {"mins": 40, "tip": "If the market has closed, walk 187th Street and check the shops instead."}], [5, 0, {"mins": 100}], [5, 2, {"mins": 30}], [5, 5, {"mins": 30}], [5, 9, {"mins": 115}], [5, 10, {"mins": 35}], [6, 1, {"mins": 70, "tip": "Ask which sides use vegetable oil and vegetarian stock. If the wait exceeds 20 minutes, eat at Tom’s earlier."}], [6, 3, {"mins": 90}], [7, 2, {"mins": 45, "tip": "Give the line 15 minutes. If longer, head to Chelsea Market for fish tacos or vegan dan dan noodles."}], [7, 3, {"mins": 55}], [7, 4, {"mins": 65}], [7, 5, {"mins": 30, "tip": "Walk the overlooks before the sun sets, then cross to Pier 57.", "at": 930}], [7, 6, {"mins": 50, "tip": "Use the south entrance, then stairs or elevator. Stay through sunset. If the roof closes, use the waterfront path.", "at": 970}], [7, 7, {"mins": 85}], [7, 8, {"mins": 65}], [8, 2, {"mins": 15}], [8, 3, {"mins": 35, "tip": "Go only with a reservation or a wait under 15 minutes. Otherwise walk west to MoMA and save dessert for Junior’s."}], [8, 4, {"mins": 120, "tip": "Start on floor five. Saturday closing is normally 5:30 PM. Aim to enter by 3 PM. Skip dessert first if late."}], [8, 5, {"mins": 15}], [8, 6, {"mins": 75}]];
     for(const stop of st.stops){

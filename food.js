@@ -696,7 +696,7 @@ const waits=new Map([
  ['Jacques Torres Chocolate',['15–30 min','10 min','If the counter is backed up, go straight to lunch.']],
  ["Juliana's Pizza",['60–90+ min','20 min','Ask for the quoted wait. Get a plain slice nearby if the line is long. Leave DUMBO by 1:40 PM.']],
  ['9/11 Memorial',['10–30 min','15 min','This is the outdoor plaza. Skip the separately ticketed museum and continue to the Oculus.']],
- ['Charging Bull and Fearless Girl',['30–60+ min','Walk by','Skip posed photos. Continue down Broadway to Whitehall.']],
+ ['Charging Bull and Fearless Girl',['30–60+ min','Walk by','If the line is long, retry after the ferry. The quick option is a photo from the side.']],
  ['Staten Island Ferry at sunset',['30–60 min','3:40 PM at Whitehall','One missed Saturday sailing adds about 30 minutes. If you take the 4:30 boat, shorten the shore walk.']],
  ['Nom Wah Tea Parlor',['45–90+ min','15 min','Walk to Pecking House or get peanut noodles. Ask about cooking fat and stock.']],
  ['Arepa Lady',['30–60 min','40 min','Order to go to protect the waterfront.']],

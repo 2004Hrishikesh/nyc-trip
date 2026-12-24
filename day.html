@@ -155,7 +155,22 @@ body .onway .wk,body .onway .wk *{white-space:normal;overflow-wrap:anywhere;min-
 .step .leg{display:block}.step .leg .lsteps{display:flex}
 .dispatch .line input{width:116px}
 }
-</style><style>#moneyPlan input{background:white;color:#18392f;font:inherit;padding:10px;border:1px solid #b9c9c2;border-radius:10px;width:100%;font-size:16px}#moneyPlan summary{cursor:pointer;font-weight:700;margin:12px 0}#moneyPlan{padding:20px}#moneyPlan .smallprint{margin:10px 0}#moneyPlan h2{font-size:26px}</style></head>
+</style><style>#moneyPlan input{background:white;color:#18392f;font:inherit;padding:10px;border:1px solid #b9c9c2;border-radius:10px;width:100%;font-size:16px}#moneyPlan summary{cursor:pointer;font-weight:700;margin:12px 0}#moneyPlan{padding:20px}#moneyPlan .smallprint{margin:10px 0}#moneyPlan h2{font-size:26px}</style><style>
+.progressBtns{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin:7px 0;font:600 13px/1.42 system-ui;overflow-wrap:anywhere}
+.progressBtns button,.progressBtns a{font:700 13px/1.3 system-ui;color:#124f3c;background:#dff6e8;border:1px solid #86c6ac;padding:9px 12px;min-height:38px;border-radius:10px;cursor:pointer;text-decoration:none}
+.progressBtns [data-progress="miss"],.progressBtns [data-progress="find"]{color:#743606;background:#ffedcd;border-color:#e2b773}
+.progressBtns b{flex-basis:100%;color:inherit}
+.stops li>.progressBtns{grid-column:2/-1;margin:0}
+.retryBoard,.notice{background:#16354b;color:white;border-radius:12px;padding:12px;margin:10px 0;font:14px/1.45 system-ui;overflow-wrap:anywhere}
+.retryBoard>b{font-size:16px;color:#ffdf76}
+.retryBoard small{display:block;color:#cce4f2;font-size:12px;margin-top:6px}
+.retryBoard .notice{padding:0}
+.retryItem{border-top:1px solid #56809c;margin-top:8px;padding-top:9px}
+.retryBoard .progressBtns a{color:#062e24}
+.progressBtns.notice{background:#24496a;padding:9px}
+.gpin.done .gpin-dot{background:#18715d!important;color:white!important}
+</style>
+</head>
 <body>
 <header>
   <div class="rule"></div>
@@ -174,13 +189,14 @@ body .onway .wk,body .onway .wk *{white-space:normal;overflow-wrap:anywhere;min-
 <dialog id="sheet" aria-labelledby="shn"></dialog>
 
 <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
-<script src="trip-data.js?v=18"></script>
-<script src="food.js?v=18"></script>
-<script src="budget.js?v=18"></script>
-<script src="wc.js?v=18"></script>
-<script src="way.js?v=18"></script>
-<script src="routes.js?v=18"></script>
-<script src="nyc3d.js?v=18"></script>
+<script src="trip-data.js?v=19"></script>
+<script src="retry.js?v=19"></script>
+<script src="food.js?v=19"></script>
+<script src="budget.js?v=19"></script>
+<script src="wc.js?v=19"></script>
+<script src="way.js?v=19"></script>
+<script src="routes.js?v=19"></script>
+<script src="nyc3d.js?v=19"></script>
 <script>
 {
 
@@ -222,7 +238,7 @@ if(window.NYC3D){const st=document.createElement('style');st.textContent=NYC3D.P
 
 // state: the planner's saved trip, or the built-in week
 let S=null;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
-if(!S||!Array.isArray(S.stops)||(S.planVer||0)<2){let n=0;S={planVer:9,routeRevision:16,start:TRIP.START,days:9,beg:TRIP.BEGIN,stops:TRIP.seedStops(()=>'s'+(n++)),home:{name:'near 125 St station',lat:40.8155,lng:-73.9584},useHome:true}}
+if(!S||!Array.isArray(S.stops)||(S.planVer||0)<2){let n=0;S={v:1,bull19:true,cands:[],spins:[],exp:[],people:["You","Friend 2","Friend 3"],mapStyle:"night",filter:"all",planVer:9,routeRevision:16,start:TRIP.START,days:9,beg:TRIP.BEGIN,stops:TRIP.seedStops(()=>'s'+(n++)),home:{name:'near 125 St station',lat:40.8155,lng:-73.9584},useHome:true}}
 if((S.planVer||0)<7){TRIP.migrate(S,()=>'m'+Math.random().toString(36).slice(2,9));try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 TRIP.migrate(S);
 const qd=+(new URLSearchParams(location.search).get('d'))||1;
@@ -253,7 +269,7 @@ $('#shots').innerHTML=SHOTS.map(s=>{const i=ST.indexOf(s);return `<article class
 // timeline
 const legOf=i=>H?P.legs[i]:(i?P.legs[i-1]:null);
 const fromOf=i=>i?ST[i-1]:(H?H:null);
-let h=Washrooms.day(D)+TripBudget.daily(D)+Food.mini(D+1,S.planVer===9&&S.start===TRIP.START)+brief(D,P,null,false);
+let h=Retry.board(S)+Washrooms.day(D)+TripBudget.daily(D)+Food.mini(D+1,S.planVer===9&&S.start===TRIP.START)+brief(D,P,null,false);
 if(H)h+=`<div class="step"><div class="tm">${clock(TRIP.begin(S,D))}<small>leave</small></div><div style="padding-top:4px;margin-left:26px"><b>Leave home</b>, ${esc(H.name)}</div></div>`;
 ST.forEach((s,i)=>{
   const l=legOf(i),f=fromOf(i),L=NYC3D.links(s);
@@ -262,7 +278,7 @@ ST.forEach((s,i)=>{
    <div class="in"><h3><span class="num">${i+1}</span>${esc(s.name)}</h3>${note(s,P.arr[i])}
     ${s.desc?`<p>${esc(s.desc)}</p>`:''}${s.uniq?`<p class="u">Only in New York: ${esc(s.uniq)}</p>`:''}
     ${s.tip?`<div class="gtk"><b>Good to know</b>${esc(s.tip)}</div>`:''}
-    ${Food.atStop(P,i,D,'timeline')}
+    ${Retry.controls(S,s)}${Food.atStop(P,i,D,'timeline')}
     ${Washrooms.at(s,P.arr[i],D)}
     ${s.veg?`<p class="veg"><b>🌱 Veg:</b> ${esc(s.veg)}</p>`:''}${TRIP.FILM[s.name]?`<p class="film"><b>🎬 On screen:</b> ${esc(TRIP.FILM[s.name])}</p>`:''}
     <p class="ps">${s.photo?`Best photo: ${esc(s.photo)}`:'No photo needed here. Phone away.'}</p>
@@ -295,18 +311,19 @@ $('#wcJump').onclick=e=>{e.preventDefault();const t=document.getElementById('wcD
 $('#wcToggle').onclick=()=>{if(!map){$('#wcJump').click();return}if(wcPins.length){wcPins.forEach(m=>m.remove());wcPins=[]}else wcPins=Washrooms.pins(map,D);$('#wcToggle').setAttribute('aria-pressed',String(!!wcPins.length))};
 let map=null,cur=-1,timer=null,mks=[],mvGen=0;
 const steps=ST.map((s,i)=>({s,i}));
+function nextOpen(){let n=cur+1;while(ST[n]?.done)n++;return n}
 function callout(){
   const c=$('#callout');c.scrollTop=0;
-  if(cur<0){c.innerHTML=`<div class="in"><h2>${esc(meta.title)}</h2><p>${esc(meta.blurb)}</p><p class="when" style="margin-top:10px">${ST.length} stops, ${clock(TRIP.begin(S,D))} to ${clock(P.end)}</p><div class="acts"><button class="pill solid" id="startb">Fly through the day</button></div></div>`;$('#startb').onclick=()=>step(0);return}
+  if(cur<0){c.innerHTML=`<div class="in"><h2>${esc(meta.title)}</h2><p>${esc(meta.blurb)}</p><p class="when" style="margin-top:10px">${ST.length} stops, ${clock(TRIP.begin(S,D))} to ${clock(P.end)}</p><div class="acts"><button class="pill solid" id="startb">Fly through the day</button></div></div>`;$('#startb').onclick=()=>step(nextOpen());return}
   const s=ST[cur],l=legOf(cur);
-  c.innerHTML=`<div class="ph" data-ph="${s.id}"><span>What you'll see</span></div><div class="in"><h2><span class="num">${cur+1}</span>${esc(s.name)}</h2><p class="when">${clock(P.arr[cur])}${l?`, ${l.mode==='walk'?'walk':'subway'} ${hm(l.t)} from ${cur?esc(ST[cur-1].name):'home'}`:''}</p>${Food.atStop(P,cur,D,'tour')}${Food.extras(D)}${l&&l.r?`<p class="how2">${NYC3D.stepsHTML(l,esc)}</p>`:''}<p>${esc(s.desc||'')}</p>${s.tip?`<div class="gtk"><b>Good to know</b>${esc(s.tip)}</div>`:''}<div class="acts"><button class="pill solid" data-open="${s.id}">All about it</button><a class="pill" href="#s-${s.id}">In the timeline</a></div></div>`;
+  c.innerHTML=`<div class="ph" data-ph="${s.id}"><span>What you'll see</span></div><div class="in"><h2><span class="num">${cur+1}</span>${esc(s.name)}</h2><p class="when">${clock(P.arr[cur])}${l?`, ${l.mode==='walk'?'walk':'subway'} ${hm(l.t)} from ${cur?esc(ST[cur-1].name):'home'}`:''}</p>${Retry.notice(S)}${Retry.controls(S,s)}${Food.atStop(P,cur,D,'tour')}${Food.extras(D)}${l&&l.r?`<p class="how2">${NYC3D.stepsHTML(l,esc)}</p>`:''}<p>${esc(s.desc||'')}</p>${s.tip?`<div class="gtk"><b>Good to know</b>${esc(s.tip)}</div>`:''}<div class="acts"><button class="pill solid" data-open="${s.id}">All about it</button><a class="pill" href="#s-${s.id}">In the timeline</a></div></div>`;
   const ph=c.querySelector('[data-ph]');photo(s,w=>{if(w&&w.thumb&&ph.isConnected)ph.style.backgroundImage=bg(w.thumb)});
 }
 function ui(){
   $('#prog').innerHTML=ST.map((_,i)=>`<i class="${i<=cur?'on':''}"></i>`).join('');
   $('#pos').textContent=cur<0?`${ST.length} stops`:`Stop ${cur+1} of ${ST.length}`;
   $('#prev').disabled=cur<0;
-  $('#nextl').textContent=cur<0?'Start the day':cur>=ST.length-1?(D<S.days-1?`Day ${D+2}`:'Done'):`Next: ${ST[cur+1].name}`;
+  $('#nextl').textContent=cur<0?'Start the day':nextOpen()>=ST.length?(D<S.days-1?`Day ${D+2}`:'Done'):`Next: ${ST[nextOpen()].name}`;
   mks.forEach((m,i)=>m.getElement().classList.toggle('cur',i===cur));
 }
 function legLine(){
@@ -334,13 +351,13 @@ function step(i){
 }
 document.addEventListener('click',e=>{if(timer&&e.target.closest('.localStop,.wcBox,.eats'))stopPlay()},true);
 function stopPlay(){clearTimeout(timer);timer=null;$('#play').innerHTML='<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor"/></svg>';$('#play').setAttribute('aria-label','Play the whole day')}
-$('#play').onclick=()=>{if(timer){stopPlay();return}$('#play').innerHTML='<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="4.5" width="4" height="15" rx="1" fill="currentColor"/><rect x="14" y="4.5" width="4" height="15" rx="1" fill="currentColor"/></svg>';$('#play').setAttribute('aria-label','Pause');if(cur>=ST.length-1)cur=-1;step(cur+1);timer=-1};
-function after(){if(timer){clearTimeout(timer);timer=setTimeout(()=>{if(!timer)return;if(cur>=ST.length-1){stopPlay();return}step(cur+1)},4500)}}
+$('#play').onclick=()=>{if(timer){stopPlay();return}$('#play').innerHTML='<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="4.5" width="4" height="15" rx="1" fill="currentColor"/><rect x="14" y="4.5" width="4" height="15" rx="1" fill="currentColor"/></svg>';$('#play').setAttribute('aria-label','Pause');if(cur>=ST.length-1)cur=-1;step(nextOpen());timer=-1};
+function after(){if(timer){clearTimeout(timer);timer=setTimeout(()=>{if(!timer)return;if(nextOpen()>=ST.length){stopPlay();return}step(nextOpen())},4500)}}
 const PL=[[.5,'½×'],[1,'1×'],[2,'2×']];const showPace=()=>{const v=NYC3D.pace();$('#pace').textContent=(PL.find(x=>x[0]===v)||PL[1])[1];$('#pace').setAttribute('aria-label',`Animation speed ${$('#pace').textContent}. Press to change.`)};
 $('#pace').onclick=()=>{const v=NYC3D.pace(),i=PL.findIndex(x=>x[0]===v);NYC3D.pace(PL[(i+1)%PL.length][0]);showPace()};showPace();
-$('#next').onclick=()=>{stopPlay();step(cur+1)};
+$('#next').onclick=()=>{stopPlay();step(nextOpen())};
 $('#prev').onclick=()=>{stopPlay();step(cur-1)};
-document.addEventListener('keydown',e=>{if(sheet.open||/INPUT|TEXTAREA/.test(e.target.tagName))return;if(e.key==='ArrowRight'){stopPlay();step(cur+1)}else if(e.key==='ArrowLeft'){stopPlay();step(cur-1)}});
+document.addEventListener('keydown',e=>{if(sheet.open||/INPUT|TEXTAREA/.test(e.target.tagName))return;if(e.key==='ArrowRight'){stopPlay();step(nextOpen())}else if(e.key==='ArrowLeft'){stopPlay();step(cur-1)}});
 document.addEventListener('click',e=>{const o=e.target.closest('[data-open]');if(o){openSheet(o.dataset.open);return}const f=e.target.closest('[data-fly]');if(f){if(sheet.open)sheet.close();stopPlay();$('.hero').scrollIntoView({behavior:'smooth'});step(+f.dataset.fly)}});
 
 if(window.maplibregl&&window.NYC3D&&ST.length){
@@ -353,7 +370,7 @@ if(window.maplibregl&&window.NYC3D&&ST.length){
     NYC3D.setData(map,'nyc-routes',P.legs.flatMap((l,li)=>NYC3D.legFeats(l,H&&(li===0||li===P.legs.length-1)?{c:'#f7c948',one:1,k:'home',h:1}:{c:dc(D),one:1,k:'day'})));
     legLine();
   });
-  ST.forEach((s,i)=>{const el=NYC3D.pin(i+1,{title:s.name});Food.flag(el,s);el.onclick=()=>{stopPlay();step(i)};mks.push(new maplibregl.Marker({element:el,anchor:'bottom'}).setLngLat([s.lng,s.lat]).addTo(map))});
+  ST.forEach((s,i)=>{const el=NYC3D.pin(i+1,{title:s.name,cls:s.done?'done':''});Food.flag(el,s);el.onclick=()=>{stopPlay();step(i)};mks.push(new maplibregl.Marker({element:el,anchor:'bottom'}).setLngLat([s.lng,s.lat]).addTo(map))});
   if(H)new maplibregl.Marker({element:NYC3D.pin(NYC3D.HOUSE,{cls:'home',title:'Home'}),anchor:'bottom'}).setLngLat([H.lng,H.lat]).addTo(map);
   {const seen=new Set();P.legs.forEach(l=>NYC3D.onTheWay(l,wayAll(),ST).forEach(w=>{if(!seen.has(w.name)){seen.add(w.name);wayMarker(map,w)}}))}
   map.once('load',()=>{if(cur<0)overview(0);const q=new URLSearchParams(location.search);if(q.get('from')!=null){cur=+q.get('from')-1;step(cur);if(q.get('play'))setTimeout(()=>$('#play').click(),2500)}else if(q.get('play'))setTimeout(()=>$('#play').click(),1500)});
@@ -362,6 +379,18 @@ callout();ui();
 P.legs.forEach(l=>{if(!l.r)NYC3D.want(l.a,l.b,NYC3D.nyTime(date,l.dep||TRIP.begin(S,D)))});
 NYC3D.onRoutes(()=>{if(NYC3D.pending()===0&&cur<0&&!sheet.open&&scrollY<200)location.reload()});
 
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-progress]');if(!b)return;
+ stopPlay();
+ if(!Retry.record(S,b.dataset.progress,b.dataset.place))return;
+ try{localStorage.setItem(KEY,JSON.stringify(S))}catch{alert('Could not save progress on this device.');return}
+ const hash=b.closest('#callout')?'#continue-'+Math.max(0,cur+(b.dataset.progress==='visited'&&ST[cur]?.done?1:0)):'#progress';
+ history.replaceState(null,'',location.pathname+location.search+hash);location.reload();
+});
+window.addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
+window.addEventListener('storage',e=>{if(e.key===KEY&&e.newValue)location.reload()});
+if(location.hash==='#progress')document.querySelector('.retryBoard')?.scrollIntoView({block:'center'});
+if(location.hash.startsWith('#continue-')&&ST.length)step(Math.min(ST.length-1,+location.hash.slice(10)||0));
 // arriving from the planner's "All about it"
 const hid=location.hash.slice(3);
 if(hid&&ST.some(s=>s.id===hid)){const el=document.getElementById('s-'+hid);setTimeout(()=>{el.scrollIntoView({block:'center'});el.classList.add('flash');openSheet(hid)},300)}
