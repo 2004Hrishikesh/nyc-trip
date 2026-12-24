@@ -30,7 +30,7 @@ window.TRIP = (() => {
         "name": "Fifth Avenue holiday windows",
         "lat": 40.7634,
         "lng": -73.9739,
-        "mins": 35,
+        "mins": 55,
         "kind": "Holiday",
         "wiki": "Fifth_Avenue",
         "desc": "Bergdorf Goodman’s windows, the Tiffany landmark store and the big department-store displays, walking down Fifth Avenue toward Rockefeller Center.",
@@ -42,13 +42,18 @@ window.TRIP = (() => {
         "flex": false,
         "outdoor": true,
         "view": false,
-        "target": false
+        "target": false,
+        "queue": [
+          30,
+          30,
+          "Keep walking if blocked"
+        ]
       },
       {
         "name": "Rockefeller Center tree",
         "lat": 40.7587,
         "lng": -73.9787,
-        "mins": 20,
+        "mins": 80,
         "kind": "Holiday",
         "wiki": "Rockefeller_Center_Christmas_Tree",
         "desc": "The giant Norway spruce above the skating rink, with the Channel Gardens angels leading up to it.",
@@ -60,7 +65,12 @@ window.TRIP = (() => {
         "flex": true,
         "outdoor": true,
         "view": false,
-        "target": false
+        "target": false,
+        "queue": [
+          60,
+          60,
+          "Use the first open sightline"
+        ]
       },
       {
         "name": "Dinner near Herald Square",
@@ -80,7 +90,7 @@ window.TRIP = (() => {
         "name": "Empire State Building at night",
         "lat": 40.7484,
         "lng": -73.9857,
-        "mins": 75,
+        "mins": 110,
         "kind": "Night",
         "wiki": "Empire_State_Building",
         "desc": "The Art Deco lobby and the open-air deck on the 86th floor, lit up for Christmas.",
@@ -92,14 +102,19 @@ window.TRIP = (() => {
         "flex": true,
         "outdoor": false,
         "view": true,
-        "target": false
+        "target": false,
+        "queue": [
+          45,
+          120,
+          "Street view if unbooked and longer"
+        ]
       }
     ],
     "crowd": "Very busy",
     "weather": "Morning showers or wet flakes · 2–6°C",
     "advice": "After lunch leave at 2 PM. Walk from Radio City to the Plaza, then south along Fifth. No tickets assumed. If the tree approaches are jammed, save it for Dec 30.",
     "beg": 840,
-    "guide": "<div class=\"localPlan\"><b>Midtown on foot</b><p><strong>10 min · Fifth Avenue</strong><br>If the tree approach stalls, walk south to the library lions and Bryant Park. Skip paid decks in poor visibility. Without a show, use the afternoon for the Pond, Gapstow Bridge and Plaza.</p><a href=\"https://www.rockefellercenter.com/christmas-tree/\" target=\"_blank\" rel=\"noopener\">Tree hours</a><small>Wait limits are suggested cutoffs. No live queue data. Keep booked arrivals and allow time for security.</small></div>"
+    "guide": "<div class=\"localPlan\"><b>Midtown on foot</b><p><strong>30 min for windows · 60 min for the tree</strong><br>If the tree approach stalls, walk south to the library lions and Bryant Park. Skip paid decks in poor visibility. Without a show, use the afternoon for the Pond, Gapstow Bridge and Plaza.</p><a href=\"https://www.rockefellercenter.com/christmas-tree/\" target=\"_blank\" rel=\"noopener\">Tree hours</a><small>Allowances are included in the default schedule. No live queue data. Keep booked arrivals and allow time for security.</small></div>"
   },
   {
     "title": "Brooklyn Bridge to Staten Island at sunset",
@@ -115,7 +130,7 @@ window.TRIP = (() => {
         "name": "Brooklyn Bridge walk",
         "lat": 40.7061,
         "lng": -73.9969,
-        "mins": 42,
+        "mins": 72,
         "kind": "Walk",
         "wiki": "Brooklyn_Bridge",
         "desc": "The 1883 bridge’s raised wooden promenade between the stone towers, into Brooklyn.",
@@ -127,31 +142,41 @@ window.TRIP = (() => {
         "flex": false,
         "outdoor": true,
         "view": false,
-        "target": false
+        "target": false,
+        "queue": [
+          30,
+          30,
+          "Extra crossing time"
+        ]
       },
       {
         "name": "Washington St and the Manhattan Bridge",
         "lat": 40.7033,
         "lng": -73.9894,
-        "mins": 8,
+        "mins": 25,
         "kind": "Photo stop",
         "wiki": "Manhattan_Bridge",
         "desc": "The cobbled street where the Manhattan Bridge fills the gap between old brick warehouses.",
         "uniq": "The Empire State Building sits inside the bridge’s arch.",
-        "tip": "Stand on the sidewalk, not in the street; cars do come through.",
-        "photo": "Washington St at Water St, Empire State Building framed under the arch.",
+        "tip": "Get the Sergio Leone poster view from the sidewalk. Take turns shooting the other two friends. No need to wait for an empty street.",
+        "photo": "Once Upon a Time in America (1984) · Frame the Manhattan Bridge between the warehouses from the Washington Street sidewalk at Water Street.",
         "at": 0,
         "shot": 1,
         "flex": false,
         "outdoor": true,
         "view": false,
-        "target": false
+        "target": false,
+        "queue": [
+          20,
+          30,
+          "Photo from the sidewalk"
+        ]
       },
       {
         "name": "Jane's Carousel",
         "lat": 40.7045,
         "lng": -73.9915,
-        "mins": 10,
+        "mins": 4,
         "kind": "Hidden gem",
         "wiki": "Jane's_Carousel",
         "desc": "A restored 1922 carousel in a glass box on the East River, with the Brooklyn Bridge and Lower Manhattan right behind.",
@@ -174,7 +199,7 @@ window.TRIP = (() => {
         "wiki": "Jacques_Torres",
         "desc": "Thick hot chocolate made in the shop window.",
         "uniq": "The spicy “Wicked” hot chocolate is the one to order.",
-        "tip": "Split a Wicked cocoa with ancho and chipotle. If the line is over ten minutes, keep walking to lunch.",
+        "tip": "Split a spicy Wicked cocoa if you have time before lunch.",
         "photo": "",
         "at": 600,
         "shot": 0,
@@ -182,18 +207,23 @@ window.TRIP = (() => {
         "flex": true,
         "outdoor": false,
         "view": false,
-        "target": false
+        "target": false,
+        "queue": [
+          10,
+          30,
+          "Skip if behind"
+        ]
       },
       {
         "name": "Juliana's Pizza",
         "lat": 40.7026,
         "lng": -73.9935,
-        "mins": 70,
+        "mins": 75,
         "kind": "Pizza",
         "wiki": "Juliana's_Pizza",
         "desc": "Coal-oven pizza from Patsy Grimaldi, right under the Brooklyn Bridge.",
         "uniq": "Coal ovens are banned for new restaurants, so the old ones are special.",
-        "tip": "Share a margherita. If quoted over 20 minutes, get a plain slice nearby and eat along the waterfront. Leave DUMBO by 1 PM.",
+        "tip": "Ask about the wait. Leave DUMBO by 1:40 PM. If you cannot sit down by 1:05 PM, get a slice to go.",
         "photo": "",
         "at": 690,
         "shot": 0,
@@ -201,13 +231,18 @@ window.TRIP = (() => {
         "flex": false,
         "outdoor": false,
         "view": false,
-        "target": false
+        "target": false,
+        "queue": [
+          40,
+          90,
+          "Takeout if the line runs over"
+        ]
       },
       {
         "name": "9/11 Memorial",
         "lat": 40.7115,
         "lng": -74.0134,
-        "mins": 40,
+        "mins": 30,
         "kind": "Memorial",
         "wiki": "National_September_11_Memorial_%26_Museum",
         "desc": "Two reflecting pools in the footprints of the Twin Towers, edged with the names of the victims.",
@@ -219,13 +254,18 @@ window.TRIP = (() => {
         "flex": false,
         "outdoor": false,
         "view": false,
-        "target": false
+        "target": false,
+        "queue": [
+          10,
+          30,
+          "Plaza only"
+        ]
       },
       {
         "name": "The Oculus",
         "lat": 40.7114,
         "lng": -74.011,
-        "mins": 15,
+        "mins": 10,
         "kind": "Architecture",
         "wiki": "World_Trade_Center_station_(PATH)",
         "desc": "Calatrava’s white ribbed hall, a station and mall underneath.",
@@ -243,7 +283,7 @@ window.TRIP = (() => {
         "name": "Wall Street and Federal Hall",
         "lat": 40.7073,
         "lng": -74.0102,
-        "mins": 15,
+        "mins": 8,
         "kind": "Walk",
         "desc": "Look across Broad Street to the New York Stock Exchange and stop by Washington’s statue.",
         "tip": "Walk via Trinity Church. If tight on time head straight down Broadway to Whitehall.",
@@ -261,7 +301,7 @@ window.TRIP = (() => {
         "name": "Charging Bull and Fearless Girl",
         "lat": 40.7056,
         "lng": -74.0134,
-        "mins": 8,
+        "mins": 5,
         "kind": "Icon",
         "wiki": "Charging_Bull",
         "desc": "The 3.5-tonne bronze bull at Bowling Green, with Fearless Girl outside the Stock Exchange around the corner.",
@@ -273,13 +313,18 @@ window.TRIP = (() => {
         "flex": true,
         "outdoor": false,
         "view": false,
-        "target": false
+        "target": false,
+        "queue": [
+          0,
+          60,
+          "Walk by"
+        ]
       },
       {
         "name": "Staten Island Ferry at sunset",
         "lat": 40.7014,
         "lng": -74.0131,
-        "mins": 120,
+        "mins": 150,
         "kind": "Free ride",
         "wiki": "Staten_Island_Ferry",
         "desc": "The free orange ferry to Staten Island and back, past the Statue of Liberty, just as the sun goes down and the skyline lights up.",
@@ -291,18 +336,23 @@ window.TRIP = (() => {
         "flex": false,
         "outdoor": true,
         "view": false,
-        "target": true
+        "target": true,
+        "queue": [
+          30,
+          60,
+          "Allow one missed boat"
+        ]
       },
       {
         "name": "Nom Wah Tea Parlor",
         "lat": 40.7143,
         "lng": -73.9981,
-        "mins": 60,
+        "mins": 100,
         "kind": "Dinner",
         "wiki": "Nom_Wah_Tea_Parlor",
         "desc": "Dim sum on Doyers Street since 1920.",
         "uniq": "Chinatown on Christmas is a New York tradition, and this is its oldest dim sum room.",
-        "tip": "Ask for vegetarian dim sum. Over 15 minutes? Walk to Shu Jiao Fu Zhou for peanut noodles or Pecking House for the classic chicken sandwich.",
+        "tip": "Ask for vegetarian dim sum. For a quicker dinner, walk to Pecking House or Shu Jiao Fu Zhou.",
         "photo": "The bend in Doyers Street at dusk, under the lanterns.",
         "at": 1080,
         "shot": 1,
@@ -310,7 +360,12 @@ window.TRIP = (() => {
         "flex": false,
         "outdoor": false,
         "view": false,
-        "target": false
+        "target": false,
+        "queue": [
+          60,
+          90,
+          "Switch to Pecking House if longer"
+        ]
       },
       {
         "name": "Ferrara Bakery",
@@ -334,9 +389,9 @@ window.TRIP = (() => {
     ],
     "crowd": "Very busy",
     "weather": "Mostly cloudy · 3–8°C",
-    "advice": "Leave at 9 AM. Expect a busy bridge. If late, drop the Washington Street photo and Bull. Be inside Whitehall by 3:40 PM for the 4 PM ferry.",
+    "advice": "Leave at 9 AM. Keep the film photo. If behind, skip cocoa, the Bull or the Oculus. Head for Whitehall by 3:10 PM for the 4 PM ferry.",
     "beg": 540,
-    "guide": "<div class=\"localPlan\"><b>Brooklyn → Financial District → St. George → Chinatown</b><p><strong>10 min · Photos, 20 min · Pizza</strong><br>Skip the photo queue and walk to the river. Leave DUMBO by 1 PM. If downtown after 3:10, head directly to Whitehall. Miss 4 PM? Take the 4:30 and cut the shore walk. The ferry passes Liberty Island without landing there.</p><a href=\"https://www.nyc.gov/html/dot/html/ferrybus/siferryschedule.shtml\" target=\"_blank\" rel=\"noopener\">Free ferry timetable</a> · <a href=\"https://statenislandferry.com/explore-staten-island/postcards-a-9-11-memorial/\" target=\"_blank\" rel=\"noopener\">Postcards memorial</a><small>Wait limits are suggested cutoffs. No live queue data. Keep booked arrivals and allow time for security.</small></div>"
+    "guide": "<div class=\"localPlan\"><b>Brooklyn → Financial District → St. George → Chinatown</b><p><strong>20 min for photos · 40 min for pizza</strong><br>Get the poster view from the sidewalk. Leave DUMBO by 1:40 PM. If downtown after 3:10, head directly to Whitehall. Miss 4 PM? Take the 4:30 and cut the shore walk. The ferry passes Liberty Island without landing there.</p><a href=\"https://www.nyc.gov/html/dot/html/ferrybus/siferryschedule.shtml\" target=\"_blank\" rel=\"noopener\">Free ferry timetable</a> · <a href=\"https://statenislandferry.com/explore-staten-island/postcards-a-9-11-memorial/\" target=\"_blank\" rel=\"noopener\">Postcards memorial</a><small>Allowances are included in the default schedule. No live queue data. Keep booked arrivals and allow time for security.</small></div>"
   },
   {
     "title": "Queens on the 7 · Flushing to the East River",
@@ -347,7 +402,7 @@ window.TRIP = (() => {
         "name": "Flushing food crawl, Main St",
         "lat": 40.7594,
         "lng": -73.8302,
-        "mins": 45,
+        "mins": 30,
         "kind": "Food",
         "wiki": "Flushing,_Queens",
         "desc": "Start along Main Street with bubble tea and a shared snack.",
@@ -384,7 +439,7 @@ window.TRIP = (() => {
         "name": "Queens Museum · NYC Panorama",
         "lat": 40.7458,
         "lng": -73.8469,
-        "mins": 60,
+        "mins": 90,
         "kind": "Museum",
         "desc": "The whole city in miniature beside the Unisphere. Race to find the bridge, your block and the ferry route.",
         "tip": "Sunday from 11 AM. Pay what you wish, $6 suggested for students. Reserve ahead. If unavailable, walk the park to the New York State Pavilion exterior.",
@@ -396,16 +451,21 @@ window.TRIP = (() => {
         "photo": "",
         "shot": 0,
         "wiki": "",
-        "uniq": ""
+        "uniq": "",
+        "queue": [
+          30,
+          30,
+          "Park walk if full"
+        ]
       },
       {
         "name": "Arepa Lady",
         "lat": 40.7491,
         "lng": -73.8885,
-        "mins": 55,
+        "mins": 85,
         "kind": "Lunch",
         "desc": "A Jackson Heights street-cart story on 37th Avenue. Try the sweet corn arepa with cheese at 77-17.",
-        "tip": "Allow 15 minutes for the line. Order to go if seats are full. Explore 37th Avenue before returning to the 7.",
+        "tip": "Order the sweet corn and cheese arepa. Ask for takeout if seats are full. Leave by 3 PM.",
         "at": 0,
         "flex": false,
         "view": false,
@@ -415,13 +475,18 @@ window.TRIP = (() => {
         "shot": 0,
         "wiki": "",
         "uniq": "",
-        "veg": "Plain cheese arepa. Ask about shared griddles."
+        "veg": "Plain cheese arepa. Ask about shared griddles.",
+        "queue": [
+          40,
+          60,
+          "Order to go if longer"
+        ]
       },
       {
         "name": "Pepsi-Cola sign",
         "lat": 40.7501,
         "lng": -73.9566,
-        "mins": 20,
+        "mins": 8,
         "kind": "Photo stop",
         "desc": "Vintage red letters on the Long Island City waterfront.",
         "tip": "Walk south along the river to the gantries. For wind or delays, skip straight to the piers.",
@@ -477,7 +542,7 @@ window.TRIP = (() => {
     "weather": "Cloudy · 6–11°C",
     "advice": "Follow the 7 west from Flushing. Finish each neighborhood on foot. Leave Jackson Heights by 3 PM for sunset. Skip the sign first if behind.",
     "beg": 540,
-    "guide": "<div class=\"localPlan\"><b>Queens · Follow the 7 west</b><p><strong>15 min · Lunch</strong><br>If lunch is slow, order to go. Stay for the Panorama beside the Unisphere. Film fans can swap Flushing and the park for the Museum of the Moving Image at opening. Dub a scene together, then go straight to Long Island City. Allow $12 with student ID plus online fee.</p><a href=\"https://queensmuseum.org/visit/\" target=\"_blank\" rel=\"noopener\">Panorama tickets</a> · <a href=\"https://movingimage.org/event/behind-the-screen/\" target=\"_blank\" rel=\"noopener\">Film activities</a><small>Wait limits are suggested cutoffs. No live queue data. Keep booked arrivals and allow time for security.</small></div>"
+    "guide": "<div class=\"localPlan\"><b>Queens · Follow the 7 west</b><p><strong>40 min for lunch lines</strong><br>If lunch is slow, order to go. Stay for the Panorama beside the Unisphere. Film fans can swap Flushing and the park for the Museum of the Moving Image at opening. Dub a scene together, then go straight to Long Island City. Allow $12 with student ID plus online fee.</p><a href=\"https://queensmuseum.org/visit/\" target=\"_blank\" rel=\"noopener\">Panorama tickets</a> · <a href=\"https://movingimage.org/event/behind-the-screen/\" target=\"_blank\" rel=\"noopener\">Film activities</a><small>Allowances are included in the default schedule. No live queue data. Keep booked arrivals and allow time for security.</small></div>"
   },
   {
     "title": "Dinosaurs and Bryant Park",
@@ -493,7 +558,7 @@ window.TRIP = (() => {
         "name": "American Museum of Natural History",
         "lat": 40.7813,
         "lng": -73.974,
-        "mins": 180,
+        "mins": 230,
         "kind": "Museum",
         "wiki": "American_Museum_of_Natural_History",
         "desc": "The blue whale, the dinosaur halls and the Origami Holiday Tree.",
@@ -505,13 +570,18 @@ window.TRIP = (() => {
         "flex": false,
         "outdoor": false,
         "view": false,
-        "target": false
+        "target": false,
+        "queue": [
+          90,
+          90,
+          "Try another open entrance"
+        ]
       },
       {
         "name": "Levain Bakery",
         "lat": 40.7799,
         "lng": -73.9805,
-        "mins": 20,
+        "mins": 35,
         "kind": "Snack",
         "wiki": "Levain_Bakery",
         "desc": "Six-ounce cookies, crisp outside and gooey inside.",
@@ -524,7 +594,12 @@ window.TRIP = (() => {
         "flex": false,
         "outdoor": false,
         "view": false,
-        "target": false
+        "target": false,
+        "queue": [
+          30,
+          30,
+          "Share one cookie"
+        ]
       },
       {
         "name": "Strawberry Fields",
@@ -567,12 +642,12 @@ window.TRIP = (() => {
         "name": "Museum of Broadway",
         "lat": 40.7577,
         "lng": -73.9843,
-        "mins": 100,
+        "mins": 55,
         "kind": "Museum",
         "wiki": "",
         "desc": "Costumes, set models and the story of Broadway from the 1860s to now, a block from the theatres.",
         "uniq": "Opened in 2022, the only museum about Broadway.",
-        "tip": "Only with a suitable timed ticket around 3:30. For a free afternoon, walk to Bryant Park and the library.",
+        "tip": "Only a short visit fits on a packed day. For the full museum, skip a later stop. Otherwise walk Shubert Alley.",
         "photo": "",
         "at": 0,
         "shot": 0,
@@ -585,7 +660,7 @@ window.TRIP = (() => {
         "name": "Bryant Park Winter Village",
         "lat": 40.7536,
         "lng": -73.9832,
-        "mins": 45,
+        "mins": 75,
         "kind": "Holiday",
         "wiki": "Bryant_Park",
         "desc": "Rink, tree and glass-box holiday shops behind the library.",
@@ -597,7 +672,12 @@ window.TRIP = (() => {
         "flex": false,
         "outdoor": true,
         "view": false,
-        "target": false
+        "target": false,
+        "queue": [
+          45,
+          60,
+          "Choose one stall"
+        ]
       },
       {
         "name": "Angelina hot chocolate",
@@ -640,7 +720,7 @@ window.TRIP = (() => {
         "name": "Hangawi",
         "lat": 40.7466,
         "lng": -73.9853,
-        "mins": 100,
+        "mins": 75,
         "kind": "Dinner",
         "wiki": "Koreatown,_Manhattan",
         "desc": "A hushed, all-vegetarian Korean restaurant up a flight of stairs off 32nd St: shoes off at the door, low tables, temple-style food.",
@@ -660,7 +740,7 @@ window.TRIP = (() => {
     "weather": "Possible rain · 3–10°C",
     "advice": "Walk from the dinosaur halls to Levain and Strawberry Fields. Then head to the theatre district. Skip the Broadway museum if you prefer the free library and Bryant Park.",
     "beg": 510,
-    "guide": "<div class=\"localPlan\"><b>Upper West Side → Midtown</b><p><strong>10 min · Cookies or cocoa</strong><br>If the Levain line turns the corner, go to Strawberry Fields. Without a Broadway museum ticket, visit the library and watch the rink from Bryant Park. Skate only with a reserved slot and room for rentals.</p><a href=\"https://www.amnh.org/plan-your-visit\" target=\"_blank\" rel=\"noopener\">AMNH</a> · <a href=\"https://bryantpark.org/activities/ice-skating\" target=\"_blank\" rel=\"noopener\">Rink</a><small>Wait limits are suggested cutoffs. No live queue data. Keep booked arrivals and allow time for security.</small></div>"
+    "guide": "<div class=\"localPlan\"><b>Upper West Side → Midtown</b><p><strong>90 min for AMNH entry · 30 min for cookies</strong><br>If the Levain line turns the corner, go to Strawberry Fields. Without a Broadway museum ticket, visit the library and watch the rink from Bryant Park. Skate only with a reserved slot and room for rentals.</p><a href=\"https://www.amnh.org/plan-your-visit\" target=\"_blank\" rel=\"noopener\">AMNH</a> · <a href=\"https://bryantpark.org/activities/ice-skating\" target=\"_blank\" rel=\"noopener\">Rink</a><small>Allowances are included in the default schedule. No live queue data. Keep booked arrivals and allow time for security.</small></div>"
   },
   {
     "title": "The Met to the Bronx’s Little Italy",
@@ -671,28 +751,33 @@ window.TRIP = (() => {
         "name": "The Met",
         "lat": 40.7794,
         "lng": -73.9632,
-        "mins": 135,
+        "mins": 140,
         "kind": "Museum",
         "wiki": "Metropolitan_Museum_of_Art",
         "desc": "The Christmas tree hung with 18th-century angels and a Neapolitan nativity, plus the Temple of Dendur.",
         "uniq": "One of the greatest museums in the world, and the angel tree only appears in December.",
-        "tip": "Opens 10 AM. Closed Wednesdays, Christmas Day and New Year’s Day, so today is the day. Don’t try to see it all.",
+        "tip": "Allow an hour for entry. If the garden is booked, leave by 12:20 PM and head straight to lunch.",
         "photo": "The Temple of Dendur by the slanted glass wall.",
         "at": 600,
         "shot": 0,
         "flex": false,
         "outdoor": false,
         "view": false,
-        "target": false
+        "target": false,
+        "queue": [
+          60,
+          60,
+          "Prioritize Dendur and armor"
+        ]
       },
       {
         "name": "Chicken Insider",
         "lat": 40.7817,
         "lng": -73.9502,
-        "mins": 40,
+        "mins": 50,
         "kind": "Lunch",
         "desc": "Walk east to 1752 Second Avenue for a crisp chicken cutlet on a potato bun.",
-        "tip": "Ask for spicy ranch on the side. Leave by 1:20 PM for a booked 3 PM Bronx entry. Check transit before lunch.",
+        "tip": "Ask for ranch on the side. Leave by 1:35 PM for a 3 PM garden entry. Check the live route before ordering.",
         "at": 0,
         "flex": false,
         "view": false,
@@ -702,13 +787,18 @@ window.TRIP = (() => {
         "shot": 0,
         "wiki": "",
         "uniq": "",
-        "veg": "For a meatless option, Delizia 92 at 1762 Second Ave lists a plain cheese slice just up the block."
+        "veg": "For a meatless option, Delizia 92 at 1762 Second Ave lists a plain cheese slice just up the block.",
+        "queue": [
+          25,
+          40,
+          "Order ahead if possible"
+        ]
       },
       {
         "name": "Holiday Train Show, Botanical Garden",
         "lat": 40.8636,
         "lng": -73.8796,
-        "mins": 80,
+        "mins": 115,
         "kind": "Holiday",
         "wiki": "New_York_Botanical_Garden",
         "desc": "Model trains running past more than 190 New York landmarks made of bark, leaves and seeds.",
@@ -720,18 +810,23 @@ window.TRIP = (() => {
         "flex": true,
         "outdoor": false,
         "view": false,
-        "target": true
+        "target": true,
+        "queue": [
+          60,
+          60,
+          "Follow timed entry"
+        ]
       },
       {
         "name": "Arthur Avenue Retail Market",
         "lat": 40.8546,
         "lng": -73.8879,
-        "mins": 40,
+        "mins": 20,
         "kind": "Food",
         "wiki": "Arthur_Avenue",
         "desc": "Belmont’s covered market. Look for fresh mozzarella and the cigar roller.",
         "uniq": "Many New Yorkers say this, not Mulberry Street, is the real Little Italy.",
-        "tip": "If the market has closed, walk 187th Street and check the shops instead.",
+        "tip": "Check closing hours. If stalls are shut, continue to 187th Street.",
         "photo": "",
         "at": 0,
         "shot": 0,
@@ -783,7 +878,7 @@ window.TRIP = (() => {
     "weather": "Partly sunny · 2–9°C",
     "advice": "See the Temple of Dendur and the arms galleries first. Make one northbound transfer after lunch. Without garden tickets, go straight to Belmont and see the market before closing.",
     "beg": 510,
-    "guide": "<div class=\"localPlan\"><b>Upper East Side → Belmont</b><p><strong>15 min · Lunch</strong><br>See Dendur and armor first. If garden tickets are sold out, explore the Arthur Avenue market, fresh mozzarella shops and the Bronx Tale street corner. Keep dinner here. No extra ride for dessert.</p><a href=\"https://www.metmuseum.org/plan-your-visit\" target=\"_blank\" rel=\"noopener\">Met admission</a> · <a href=\"https://www.nybg.org/event/holiday-train-show-2026/\" target=\"_blank\" rel=\"noopener\">Train show</a><small>Wait limits are suggested cutoffs. No live queue data. Keep booked arrivals and allow time for security.</small></div>"
+    "guide": "<div class=\"localPlan\"><b>Upper East Side → Belmont</b><p><strong>60 min for the Met · 25 min for lunch lines</strong><br>See Dendur and armor first. If garden tickets are sold out, explore the Arthur Avenue market, fresh mozzarella shops and the Bronx Tale street corner. Keep dinner here. No extra ride for dessert.</p><a href=\"https://www.metmuseum.org/plan-your-visit\" target=\"_blank\" rel=\"noopener\">Met admission</a> · <a href=\"https://www.nybg.org/event/holiday-train-show-2026/\" target=\"_blank\" rel=\"noopener\">Train show</a><small>Allowances are included in the default schedule. No live queue data. Keep booked arrivals and allow time for security.</small></div>"
   },
   {
     "title": "Skyline, Broadway and the tree",
@@ -794,7 +889,7 @@ window.TRIP = (() => {
         "name": "Summit One Vanderbilt",
         "lat": 40.7531,
         "lng": -73.9787,
-        "mins": 100,
+        "mins": 165,
         "kind": "View",
         "wiki": "One_Vanderbilt",
         "desc": "Mirrored rooms 1,000 feet up, where the floor, walls and ceiling all reflect the city.",
@@ -806,7 +901,12 @@ window.TRIP = (() => {
         "flex": true,
         "outdoor": false,
         "view": true,
-        "target": true
+        "target": true,
+        "queue": [
+          75,
+          120,
+          "Protect any booked matinee"
+        ]
       },
       {
         "name": "Grand Central whispering gallery",
@@ -830,7 +930,7 @@ window.TRIP = (() => {
         "name": "New York Public Library and the lions",
         "lat": 40.7532,
         "lng": -73.9822,
-        "mins": 30,
+        "mins": 15,
         "kind": "Landmark",
         "wiki": "New_York_Public_Library_Main_Branch",
         "desc": "Patience and Fortitude on the steps, and the Rose Main Reading Room upstairs under its painted sky.",
@@ -885,7 +985,7 @@ window.TRIP = (() => {
         "name": "The Halal Guys (original cart)",
         "lat": 40.7615,
         "lng": -73.9794,
-        "mins": 30,
+        "mins": 50,
         "kind": "Dinner",
         "wiki": "The_Halal_Guys",
         "desc": "The famous cart on 53rd and Sixth with the white sauce and the queue.",
@@ -898,7 +998,12 @@ window.TRIP = (() => {
         "flex": true,
         "outdoor": false,
         "view": false,
-        "target": false
+        "target": false,
+        "queue": [
+          35,
+          45,
+          "Skip if longer"
+        ]
       },
       {
         "name": "Radio City and the Time-Life Building",
@@ -959,7 +1064,7 @@ window.TRIP = (() => {
         "lat": 40.761,
         "lng": -73.982,
         "at": 1140,
-        "mins": 115,
+        "mins": 70,
         "kind": "Break",
         "desc": "Take a break west of Sixth Avenue. Return only if you want a second look at the tree.",
         "tip": "Pick somewhere with seats and a vegetarian option. Check holiday hours.",
@@ -972,7 +1077,7 @@ window.TRIP = (() => {
         "name": "Rockefeller Center tree",
         "lat": 40.7587,
         "lng": -73.9787,
-        "mins": 35,
+        "mins": 80,
         "kind": "Holiday",
         "wiki": "Rockefeller_Center_Christmas_Tree",
         "desc": "The giant Norway spruce above the skating rink, with the Channel Gardens angels leading up to it.",
@@ -984,14 +1089,19 @@ window.TRIP = (() => {
         "flex": true,
         "outdoor": true,
         "view": false,
-        "target": false
+        "target": false,
+        "queue": [
+          60,
+          60,
+          "Only if you missed it on Christmas"
+        ]
       }
     ],
     "crowd": "Very busy",
     "weather": "Sunny · 1–7°C",
     "advice": "One Midtown walk. Visit Grand Central even if you skip SUMMIT. Leave lunch by 1 PM for a booked show. Otherwise walk Shubert Alley and the theatre marquees.",
     "beg": 465,
-    "guide": "<div class=\"localPlan\"><b>Grand Central → Broadway → Fifth</b><p><strong>10 min · Street food</strong><br>If the cart is packed, stick with pizza and walk on to Radio City. With no show, try the whispering gallery, explore the library and take turns filming one continuous walk through Shubert Alley. Avoid standby lines.</p><a href=\"https://www.rockefellercenter.com/christmas-tree/\" target=\"_blank\" rel=\"noopener\">Tree access</a><small>Wait limits are suggested cutoffs. No live queue data. Keep booked arrivals and allow time for security.</small></div>"
+    "guide": "<div class=\"localPlan\"><b>Grand Central → Broadway → Fifth</b><p><strong>75 min for SUMMIT · 35 min for the cart</strong><br>If the cart is packed, stick with pizza and walk on to Radio City. With no show, try the whispering gallery, explore the library and take turns filming one continuous walk through Shubert Alley. Avoid standby lines.</p><a href=\"https://www.rockefellercenter.com/christmas-tree/\" target=\"_blank\" rel=\"noopener\">Tree access</a><small>Allowances are included in the default schedule. No live queue data. Keep booked arrivals and allow time for security.</small></div>"
   },
   {
     "title": "Fort Tryon, Harlem and New Year’s Eve",
@@ -1020,12 +1130,12 @@ window.TRIP = (() => {
         "name": "Sylvia's",
         "lat": 40.8086,
         "lng": -73.9446,
-        "mins": 70,
+        "mins": 120,
         "kind": "Lunch",
         "wiki": "Sylvia's_Restaurant",
         "desc": "Harlem’s soul food landmark since 1962: fried chicken, waffles, candied yams, cornbread.",
         "uniq": "The “Queen of Soul Food” started this place on Lenox Avenue, a short walk from your house.",
-        "tip": "Ask which sides use vegetable oil and vegetarian stock. If the wait exceeds 20 minutes, eat at Tom’s earlier.",
+        "tip": "Check sides for meat stock. If the line runs over an hour, drop the ice cream stop or eat at Tom’s instead.",
         "photo": "",
         "at": 0,
         "shot": 0,
@@ -1033,7 +1143,12 @@ window.TRIP = (() => {
         "flex": false,
         "outdoor": false,
         "view": false,
-        "target": false
+        "target": false,
+        "queue": [
+          70,
+          90,
+          "Diner if longer"
+        ]
       },
       {
         "name": "Sugar Hill Creamery",
@@ -1058,7 +1173,7 @@ window.TRIP = (() => {
         "name": "Studio Museum in Harlem",
         "lat": 40.8084,
         "lng": -73.9476,
-        "mins": 90,
+        "mins": 60,
         "kind": "Museum",
         "wiki": "Studio_Museum_in_Harlem",
         "desc": "Art by Black artists in a brand-new seven-storey building on 125th Street.",
@@ -1132,7 +1247,7 @@ window.TRIP = (() => {
     "weather": "Cloudy · 2–9°C",
     "advice": "Finish Harlem before heading west to Morningside Heights. The cathedral concert is ticketed. For music and a midnight countdown, pick one bar below instead.",
     "beg": 525,
-    "guide": "<div class=\"localPlan\"><b>New Year’s Eve · Pick one evening</b><p><strong>15 min · Door line</strong><br>Finish uptown first. Skip the concert for either bar. Only plan on bar entry if everyone is 21+ with ID. Call ahead for age rules, cover and capacity. Drinks and tips cost extra. Stay local if full. Avoid Times Square.</p><p><b>Gadfly · Chelsea</b><br>258 W 15th St. Take the 1 to 14 St after dinner. Aim for 7 PM. Walk-ins advertised with no cover and no package. <a href=\"tel:+12124666372\">Call Gadfly</a></p><p><b>Peck Slip Social · Seaport</b><br>36 Peck Slip. Leave uptown by 7 PM for the 9 PM band. No cover reported by <a href=\"https://heyfreenyc.com/events/new-years-eve-no-cover-free-bubbly-peck-slip-social-seaport\" target=\"_blank\" rel=\"noopener\">Hey Free NYC</a>. It is a small room. <a href=\"tel:+12122170449\">Confirm with the bar</a></p><p>All ages backup · Grab dessert near the diner, walk past the cathedral and count down at home. Check late subway changes before heading out.</p><a href=\"https://moments.community/event/c2a02e6b-4046-4954-ae60-7396b1c83406\" target=\"_blank\" rel=\"noopener\">Gadfly event</a> · <a href=\"https://www.peckslipsocial.com/events\" target=\"_blank\" rel=\"noopener\">Peck Slip calendar</a> · <a href=\"https://www.stjohndivine.org/calendar/58068/new-years-eve-concert-for-peace\" target=\"_blank\" rel=\"noopener\">Concert tickets</a><small>Wait limits are suggested cutoffs. No live queue data. Keep booked arrivals and allow time for security.</small></div>"
+    "guide": "<div class=\"localPlan\"><b>New Year’s Eve · Pick one evening</b><p><strong>45 min for an NYE door line</strong><br>Finish uptown first. Skip the concert for either bar. Only plan on bar entry if everyone is 21+ with ID. Call ahead for age rules, cover and capacity. Drinks and tips cost extra. Stay local if full. Avoid Times Square.</p><p><b>Gadfly · Chelsea</b><br>258 W 15th St. Take the 1 to 14 St after dinner. Aim for 7 PM. Walk-ins advertised with no cover and no package. <a href=\"tel:+12124666372\">Call Gadfly</a></p><p><b>Peck Slip Social · Seaport</b><br>36 Peck Slip. Leave uptown by 7 PM for the 9 PM band. No cover reported by <a href=\"https://heyfreenyc.com/events/new-years-eve-no-cover-free-bubbly-peck-slip-social-seaport\" target=\"_blank\" rel=\"noopener\">Hey Free NYC</a>. It is a small room. <a href=\"tel:+12122170449\">Confirm with the bar</a></p><p>All ages backup · Grab dessert near the diner, walk past the cathedral and count down at home. Check late subway changes before heading out.</p><a href=\"https://moments.community/event/c2a02e6b-4046-4954-ae60-7396b1c83406\" target=\"_blank\" rel=\"noopener\">Gadfly event</a> · <a href=\"https://www.peckslipsocial.com/events\" target=\"_blank\" rel=\"noopener\">Peck Slip calendar</a> · <a href=\"https://www.stjohndivine.org/calendar/58068/new-years-eve-concert-for-peace\" target=\"_blank\" rel=\"noopener\">Concert tickets</a><small>Allowances are included in the default schedule. No live queue data. Keep booked arrivals and allow time for security.</small></div>"
   },
   {
     "title": "Village to Chelsea · rooftop sunset and free Whitney",
@@ -1188,12 +1303,12 @@ window.TRIP = (() => {
         "name": "L'Industrie Pizzeria",
         "lat": 40.7332,
         "lng": -74.005,
-        "mins": 45,
+        "mins": 105,
         "kind": "Pizza",
         "wiki": "",
         "desc": "The burrata slice from the Brooklyn pizzeria that became the city’s most talked-about slice.",
         "uniq": "Sourdough crust, a whole burrata torn over the top after it leaves the oven.",
-        "tip": "Give the line 15 minutes. If longer, head to Chelsea Market for fish tacos or vegan dan dan noodles.",
+        "tip": "Allow up to 75 minutes in line. Aim to leave by 1:45 PM. If late, go straight to Chelsea Market.",
         "photo": "",
         "at": 720,
         "shot": 0,
@@ -1201,13 +1316,18 @@ window.TRIP = (() => {
         "flex": false,
         "outdoor": false,
         "view": false,
-        "target": false
+        "target": false,
+        "queue": [
+          75,
+          90,
+          "Chelsea Market if longer"
+        ]
       },
       {
         "name": "The High Line",
         "lat": 40.7428,
         "lng": -74.0068,
-        "mins": 55,
+        "mins": 40,
         "kind": "Walk",
         "wiki": "High_Line",
         "desc": "An old elevated freight railway turned into a garden walk above the streets, starting right outside the Whitney.",
@@ -1225,7 +1345,7 @@ window.TRIP = (() => {
         "name": "Chelsea Market",
         "lat": 40.7424,
         "lng": -74.0061,
-        "mins": 65,
+        "mins": 25,
         "kind": "Food hall",
         "desc": "Explore the old factory on Ninth Avenue. Warm up before the river walk.",
         "tip": "Try Los Mariscos or Very Fresh Noodles if you skipped the pizza. Holiday hours vary.",
@@ -1244,29 +1364,34 @@ window.TRIP = (() => {
         "name": "Little Island",
         "lat": 40.742,
         "lng": -74.0103,
-        "mins": 30,
+        "mins": 25,
         "kind": "Hidden gem",
         "wiki": "Little_Island_at_Pier_55",
         "desc": "A park on 132 concrete tulips, floating on the Hudson.",
         "uniq": "Opened in 2021 and unlike any park anywhere.",
-        "tip": "Walk the overlooks before the sun sets, then cross to Pier 57.",
+        "tip": "Leave by 3:45 PM for the rooftop. If running late go straight to Pier 57.",
         "photo": "From the southwest lookout at sunset, tulip pots below.",
-        "at": 930,
+        "at": 0,
         "shot": 1,
         "flex": false,
         "outdoor": true,
         "view": false,
-        "target": false
+        "target": false,
+        "queue": [
+          10,
+          30,
+          "Skip if running late"
+        ]
       },
       {
         "name": "Pier 57 Rooftop Park",
         "lat": 40.7431,
         "lng": -74.0101,
-        "mins": 50,
+        "mins": 65,
         "kind": "Free terrace",
         "desc": "Free harbor and Lower Manhattan views across from Little Island. Sunset around 4:38 PM.",
-        "tip": "Use the south entrance, then stairs or elevator. Stay through sunset. If the roof closes, use the waterfront path.",
-        "at": 970,
+        "tip": "Aim for 3:50 PM at the south entrance. Allow 30 minutes to reach the roof before the 4:38 sunset. If blocked, use the river path.",
+        "at": 950,
         "flex": false,
         "view": true,
         "outdoor": true,
@@ -1274,13 +1399,18 @@ window.TRIP = (() => {
         "photo": "",
         "shot": 0,
         "wiki": "",
-        "uniq": ""
+        "uniq": "",
+        "queue": [
+          30,
+          30,
+          "River path if closed"
+        ]
       },
       {
         "name": "Whitney Museum",
         "lat": 40.7397,
         "lng": -74.0089,
-        "mins": 85,
+        "mins": 125,
         "kind": "Museum",
         "wiki": "Whitney_Museum",
         "desc": "American art from Hopper to today, with outdoor terraces on every floor looking over the Hudson and the High Line.",
@@ -1292,13 +1422,18 @@ window.TRIP = (() => {
         "flex": true,
         "outdoor": false,
         "view": false,
-        "target": false
+        "target": false,
+        "queue": [
+          60,
+          60,
+          "Reserve free entry"
+        ]
       },
       {
         "name": "Via Carota",
         "lat": 40.7331,
         "lng": -74.0036,
-        "mins": 65,
+        "mins": 105,
         "kind": "Dinner",
         "wiki": "West_Village",
         "desc": "A candlelit West Village trattoria with ivy outside: cacio e pepe, green salad with 20 leaves, roasted vegetables.",
@@ -1311,7 +1446,12 @@ window.TRIP = (() => {
         "flex": true,
         "outdoor": false,
         "view": false,
-        "target": false
+        "target": false,
+        "queue": [
+          45,
+          180,
+          "Only with a table or short list"
+        ]
       },
       {
         "name": "Morgenstern's Finest Ice Cream",
@@ -1353,9 +1493,9 @@ window.TRIP = (() => {
     ],
     "crowd": "Busy",
     "weather": "Sunny · 2–6°C",
-    "advice": "Keep the 10 AM start unless everyone is up for sunrise. Reach Pier 57 by 4:10 PM. Reserve a free Whitney slot after 5 PM. Drop SoHo if tired.",
+    "advice": "Keep the 10 AM departure. Aim for Pier 57 by 3:50 PM. If delayed, drop Little Island. Reserve a free Whitney slot after 5 PM.",
     "beg": 600,
-    "guide": "<div class=\"localPlan\"><b>Village → Chelsea → Village</b><p><strong>15 min · Pizza</strong><br>If the slice line is long, continue up the High Line to Chelsea Market. Get to the free roof by 4:10 PM. If the roof closes, watch sunset from Little Island. If Whitney tickets run out, stay by the river for blue hour.</p><p><b>Optional · First sunrise of 2027</b><br>Only if everyone wakes up early and skies are clear. Aim for the <a href=\"https://www.google.com/maps/search/?api=1&amp;query=Brooklyn+Bridge+Pedestrian+Walkway+Manhattan+Entrance\" target=\"_blank\" rel=\"noopener\">City Hall bridge entrance</a> by 7 AM. Sunrise is around 7:20. Return on the Manhattan side for breakfast and walk north through SoHo to Washington Square by 11. Otherwise leave home at 10 as planned.</p><a href=\"https://pier57nyc.com/rooftop/\" target=\"_blank\" rel=\"noopener\">Pier 57 roof</a> · <a href=\"https://whitney.org/visit/free-friday-nights\" target=\"_blank\" rel=\"noopener\">Whitney free nights</a><small>Wait limits are suggested cutoffs. No live queue data. Keep booked arrivals and allow time for security.</small></div>"
+    "guide": "<div class=\"localPlan\"><b>Village → Chelsea → Village</b><p><strong>75 min for pizza · 30 min for rooftop entry</strong><br>If the slice line is long, continue up the High Line to Chelsea Market. Reach the rooftop entrance by 3:50 PM. If the roof closes, watch sunset from Little Island. If Whitney tickets run out, stay by the river for blue hour.</p><p><b>Optional · First sunrise of 2027</b><br>Only if everyone wakes up early and skies are clear. Aim for the <a href=\"https://www.google.com/maps/search/?api=1&amp;query=Brooklyn+Bridge+Pedestrian+Walkway+Manhattan+Entrance\" target=\"_blank\" rel=\"noopener\">City Hall bridge entrance</a> by 7 AM. Sunrise is around 7:20. Return on the Manhattan side for breakfast and walk north through SoHo to Washington Square by 11. Otherwise leave home at 10 as planned.</p><a href=\"https://pier57nyc.com/rooftop/\" target=\"_blank\" rel=\"noopener\">Pier 57 roof</a> · <a href=\"https://whitney.org/visit/free-friday-nights\" target=\"_blank\" rel=\"noopener\">Whitney free nights</a><small>Allowances are included in the default schedule. No live queue data. Keep booked arrivals and allow time for security.</small></div>"
   },
   {
     "title": "Central Park, MoMA and the theatre district",
@@ -1411,7 +1551,7 @@ window.TRIP = (() => {
         "name": "Gapstow Bridge and the Plaza",
         "lat": 40.7669,
         "lng": -73.9736,
-        "mins": 15,
+        "mins": 10,
         "kind": "Walk",
         "desc": "Walk south past the Pond for the towers above the stone bridge.",
         "tip": "Head east for frozen chocolate or south down Fifth to MoMA.",
@@ -1429,12 +1569,12 @@ window.TRIP = (() => {
         "name": "Serendipity 3",
         "lat": 40.7618,
         "lng": -73.9648,
-        "mins": 35,
+        "mins": 80,
         "kind": "Hot chocolate",
         "wiki": "Serendipity_3",
         "desc": "Frozen hot chocolate in a pink, cluttered parlour from 1954.",
         "uniq": "The dessert from the film Serendipity, invented here.",
-        "tip": "Go only with a reservation or a wait under 15 minutes. Otherwise walk west to MoMA and save dessert for Junior’s.",
+        "tip": "Allow an hour in line. Leave by 2:20 PM for MoMA. If the quote runs longer, save dessert for Junior’s.",
         "photo": "",
         "at": 0,
         "shot": 0,
@@ -1442,31 +1582,41 @@ window.TRIP = (() => {
         "flex": true,
         "outdoor": false,
         "view": false,
-        "target": false
+        "target": false,
+        "queue": [
+          60,
+          120,
+          "Protect MoMA"
+        ]
       },
       {
         "name": "MoMA",
         "lat": 40.7616,
         "lng": -73.9775,
-        "mins": 120,
+        "mins": 145,
         "kind": "Museum",
         "wiki": "Museum_of_Modern_Art",
         "desc": "Starry Night, Monet’s Water Lilies, Warhol’s soup cans and Frida Kahlo, plus the sculpture garden.",
         "uniq": "The museum that defined modern art.",
-        "tip": "Start on floor five. Saturday closing is normally 5:30 PM. Aim to enter by 3 PM. Skip dessert first if late.",
+        "tip": "Allow up to an hour for entry. Start on floor five. Aim to leave by 5:15 PM.",
         "photo": "",
         "at": 0,
         "shot": 0,
         "flex": true,
         "outdoor": false,
         "view": false,
-        "target": false
+        "target": false,
+        "queue": [
+          60,
+          60,
+          "Enter by 3 PM"
+        ]
       },
       {
         "name": "Times Square",
         "lat": 40.758,
         "lng": -73.9855,
-        "mins": 15,
+        "mins": 40,
         "kind": "Icon",
         "wiki": "Times_Square",
         "desc": "The screens, the red TKTS steps and the crowds, at the crossroads of Broadway and Seventh Avenue.",
@@ -1478,13 +1628,18 @@ window.TRIP = (() => {
         "flex": true,
         "outdoor": false,
         "view": false,
-        "target": false
+        "target": false,
+        "queue": [
+          30,
+          30,
+          "Extra walking time"
+        ]
       },
       {
         "name": "Junior's (Times Square)",
         "lat": 40.7582,
         "lng": -73.9866,
-        "mins": 75,
+        "mins": 95,
         "kind": "Dinner",
         "wiki": "Junior's",
         "desc": "Brooklyn’s famous cheesecake diner, with a big menu and bigger slices.",
@@ -1497,14 +1652,19 @@ window.TRIP = (() => {
         "flex": true,
         "outdoor": false,
         "view": false,
-        "target": false
+        "target": false,
+        "queue": [
+          45,
+          60,
+          "Take out cheesecake if longer"
+        ]
       }
     ],
     "crowd": "Busy",
     "weather": "Partly sunny · 3–6°C",
-    "advice": "Walk south via the Pond and Plaza. Skip the dessert detour if it is past 2 PM. Prioritize MoMA and leave by 5:15.",
+    "advice": "Walk south via the Pond and Plaza. Leave Serendipity by 2:20 PM to protect MoMA. Finish the galleries by 5:15 PM.",
     "beg": 570,
-    "guide": "<div class=\"localPlan\"><b>Central Park → MoMA → Broadway</b><p><strong>15 min · Dessert</strong><br>Skip the Serendipity wait and go straight to MoMA. For a crowded gallery, do the next room and loop back once. Take one Times Square photo and go. If Junior’s is full, order a slice to go.</p><a href=\"https://www.moma.org/visit/\" target=\"_blank\" rel=\"noopener\">MoMA hours</a><small>Wait limits are suggested cutoffs. No live queue data. Keep booked arrivals and allow time for security.</small></div>"
+    "guide": "<div class=\"localPlan\"><b>Central Park → MoMA → Broadway</b><p><strong>60 min for dessert · 60 min for MoMA entry</strong><br>Skip the Serendipity wait and go straight to MoMA. For a crowded gallery, do the next room and loop back once. Take one Times Square photo and go. If Junior’s is full, order a slice to go.</p><a href=\"https://www.moma.org/visit/\" target=\"_blank\" rel=\"noopener\">MoMA hours</a><small>Allowances are included in the default schedule. No live queue data. Keep booked arrivals and allow time for security.</small></div>"
   }
 ];
   const FILM = {
@@ -1634,7 +1794,7 @@ window.TRIP = (() => {
     A("Black Tap", 40.72387, -74.00422, "The over-the-top CrazyShake milkshakes, piled with cake and candy.", "", 'sweet', "Share one milkshake.")
   ];
   // Never rewrite a saved itinerary without an explicit choice.
-  function migrate(st,uid=()=> 'r'+Math.random().toString(36).slice(2,10)) {
+  function migratePrevious(st,uid=()=> 'r'+Math.random().toString(36).slice(2,10)) {
     if((st.planVer||0)<9 && Array.isArray(st.stops)){
       // Legacy seed name fingerprints distinguish hand-added places without a source.
       const seeds=new Set([3424564178,2635808554,4093183773,488235508,2326884882,2440741941,833342452,1252281948,1845936454,2026266544,3372254439,205707238,1560299808,755909158,2298287640,3297533900,2156548341,290469846,713073210,546407989,2631504495,4162908337,774544717,1518393501,3814091682,1166866249,2927541858,2939389040,4285061451,229959650,2398983127,2286042995,175449224,3505160586,1979043141,2228801316,2357536033,1185444594,312635757,2656066505,3188001517,3819255205,3577275573,3693602326,3322557215,3707838990,1078879028,2941995477,2219270674,792899291,2916584544,437379029,801899317,2420008006,3691694639,3209907523,1842279124,1751701714,1085484480,2582937311,1100135304,3000603401,2367636589,4029481858,4259821388,4113401507,3359693439,1371016026,1702844860,3348964469,2788505480,3444247423,2403030,4116471671,3910265909,642146555,1252297391,2729375659,4240405050,3556126188,2363023389,3575435525,3541268800,518579168,2279336618,972473419,2581632569,577264141,3888055742]);
@@ -1678,6 +1838,22 @@ window.TRIP = (() => {
       }
     }
     st.routeRevision=16;
+    return st;
+  }
+  function migrate(st,uid){
+    migratePrevious(st,uid);
+    if(st.crowds===18 || st.planVer!==9 || !Array.isArray(st.stops))return st;
+    const edits=[[0, 1, {"mins": 35}], [0, 2, {"mins": 20}], [0, 4, {"mins": 75}], [1, 0, {"mins": 42}], [1, 1, {"mins": 8, "tip": "Stand on the sidewalk, not in the street; cars do come through.", "photo": "Washington St at Water St, Empire State Building framed under the arch."}], [1, 2, {"mins": 10}], [1, 3, {"tip": "Split a Wicked cocoa with ancho and chipotle. If the line is over ten minutes, keep walking to lunch."}], [1, 4, {"mins": 70, "tip": "Share a margherita. If quoted over 20 minutes, get a plain slice nearby and eat along the waterfront. Leave DUMBO by 1 PM."}], [1, 5, {"mins": 40}], [1, 6, {"mins": 15}], [1, 7, {"mins": 15}], [1, 8, {"mins": 8}], [1, 9, {"mins": 120}], [1, 10, {"mins": 60, "tip": "Ask for vegetarian dim sum. Over 15 minutes? Walk to Shu Jiao Fu Zhou for peanut noodles or Pecking House for the classic chicken sandwich."}], [2, 0, {"mins": 45}], [2, 2, {"mins": 60}], [2, 3, {"mins": 55, "tip": "Allow 15 minutes for the line. Order to go if seats are full. Explore 37th Avenue before returning to the 7."}], [2, 4, {"mins": 20}], [3, 0, {"mins": 180}], [3, 1, {"mins": 20}], [3, 4, {"mins": 100, "tip": "Only with a suitable timed ticket around 3:30. For a free afternoon, walk to Bryant Park and the library."}], [3, 5, {"mins": 45}], [3, 8, {"mins": 100}], [4, 0, {"mins": 135, "tip": "Opens 10 AM. Closed Wednesdays, Christmas Day and New Year’s Day, so today is the day. Don’t try to see it all."}], [4, 1, {"mins": 40, "tip": "Ask for spicy ranch on the side. Leave by 1:20 PM for a booked 3 PM Bronx entry. Check transit before lunch."}], [4, 2, {"mins": 80}], [4, 3, {"mins": 40, "tip": "If the market has closed, walk 187th Street and check the shops instead."}], [5, 0, {"mins": 100}], [5, 2, {"mins": 30}], [5, 5, {"mins": 30}], [5, 9, {"mins": 115}], [5, 10, {"mins": 35}], [6, 1, {"mins": 70, "tip": "Ask which sides use vegetable oil and vegetarian stock. If the wait exceeds 20 minutes, eat at Tom’s earlier."}], [6, 3, {"mins": 90}], [7, 2, {"mins": 45, "tip": "Give the line 15 minutes. If longer, head to Chelsea Market for fish tacos or vegan dan dan noodles."}], [7, 3, {"mins": 55}], [7, 4, {"mins": 65}], [7, 5, {"mins": 30, "tip": "Walk the overlooks before the sun sets, then cross to Pier 57.", "at": 930}], [7, 6, {"mins": 50, "tip": "Use the south entrance, then stairs or elevator. Stay through sunset. If the roof closes, use the waterfront path.", "at": 970}], [7, 7, {"mins": 85}], [7, 8, {"mins": 65}], [8, 2, {"mins": 15}], [8, 3, {"mins": 35, "tip": "Go only with a reservation or a wait under 15 minutes. Otherwise walk west to MoMA and save dessert for Junior’s."}], [8, 4, {"mins": 120, "tip": "Start on floor five. Saturday closing is normally 5:30 PM. Aim to enter by 3 PM. Skip dessert first if late."}], [8, 5, {"mins": 15}], [8, 6, {"mins": 75}]];
+    for(const stop of st.stops){
+      if(stop.src)continue;
+      const rows=edits.filter(([d,j])=>days[d].stops[j].name===stop.name);
+      const row=rows.find(([d])=>d===stop.day)||rows[0];
+      if(!row)continue;
+      const [d,j,prior]=row, current=days[d].stops[j];
+      for(const k of Object.keys(prior))if(stop[k]===prior[k])stop[k]=current[k];
+      if(current.queue)stop.queue=current.queue;
+    }
+    st.crowds=18;
     return st;
   }
   const begin=(state,d)=>state.starts?.[d] ?? (state.planVer===9?days[d]?.beg:state.planVer===8?(d===0?525:days[d]?.beg):null) ?? state.beg;

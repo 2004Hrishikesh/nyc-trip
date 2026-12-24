@@ -174,13 +174,13 @@ body .onway .wk,body .onway .wk *{white-space:normal;overflow-wrap:anywhere;min-
 <dialog id="sheet" aria-labelledby="shn"></dialog>
 
 <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
-<script src="trip-data.js?v=17"></script>
-<script src="food.js?v=17"></script>
-<script src="budget.js?v=17"></script>
-<script src="wc.js?v=17"></script>
-<script src="way.js?v=17"></script>
-<script src="routes.js?v=17"></script>
-<script src="nyc3d.js?v=17"></script>
+<script src="trip-data.js?v=18"></script>
+<script src="food.js?v=18"></script>
+<script src="budget.js?v=18"></script>
+<script src="wc.js?v=18"></script>
+<script src="way.js?v=18"></script>
+<script src="routes.js?v=18"></script>
+<script src="nyc3d.js?v=18"></script>
 <script>
 {
 
@@ -201,7 +201,7 @@ function brief(n,p,wx,edit){
  ${holiday?'<div style="margin-top:9px">'+m.advice+'</div>'+m.guide:''}
  ${wet&&p.st.some(s=>s.outdoor)?'<div class="alert">Pack the umbrella and check outdoor openings.</div>':''}
  ${wet&&p.st.some(s=>s.view)?'<div class="alert">Check skyline visibility before paying.</div>':''}
- ${alerts}
+ ${holiday?Food.pressure(p,clock):""} ${alerts}
  ${edit?`<label>Leave at <input type="time" data-start="${n}" value="${timeVal(TRIP.begin(S,n))}"></label>
  <details data-book="${n}"><summary>Arrival locks · ${p.st.filter(s=>s.lock!=null).length} set</summary><small>Set the time you need to be there, including early entry. This keeps the target fixed and flags delays. No tickets are purchased.</small>
  ${p.st.map((s,j)=>`<div class="line"><span>${esc(s.name)}</span><input type="time" aria-label="Arrival for ${esc(s.name)}" data-index="${S.stops.indexOf(s)}" value="${timeVal(s.lock??(s.at||Math.round(p.arr[j])))}"><button data-pin="${S.stops.indexOf(s)}">${s.lock!=null?'Unlock':'Lock'}</button></div>`).join('')}</details>`:''}

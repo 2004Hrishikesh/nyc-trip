@@ -558,7 +558,7 @@ style.textContent=`
 .eats .boarding span{border-left:2px solid #d1b25b;padding-left:10px}
 .eats .boarding span:last-child{font-weight:700}
 @media(max-width:650px){.eats .foodBanner{padding:14px}.eats .foodBanner h2{font-size:26px;margin:5px 0}.eats .foodBanner p{font-size:14px}.eats .fbar label:first-child{flex:1 1 100%}.eats .fbar label{flex:1 1 98px}.eats .fbar{gap:6px;margin:8px 0}.eats .ticket{padding:9px;margin:8px 0}.eats.panel{margin:0 -8px 15px;padding:8px}.eats .fbar button{font-size:13px;padding:7px 9px}.eats .fgrid{gap:11px}.eats .dish{padding:14px}}
-.localStop{font:14px/1.4 system-ui,sans-serif;min-width:0;overflow-wrap:anywhere;margin:8px 0}
+.holidayRisk{margin:10px 0;padding:10px;background:#163f39;color:#fafffa;border-radius:9px;line-height:1.5}.holidayRisk b{color:#ffe192}.holidayRisk small{display:block;color:#d6ede7}.localStop{font:14px/1.4 system-ui,sans-serif;min-width:0;overflow-wrap:anywhere;margin:8px 0}
 .localStop summary{cursor:pointer;list-style:none}
 .localStop summary::-webkit-details-marker{display:none}
 .localStop .waitLine{font-size:13px;background:#ffedcc;color:#6f3808;border-radius:8px;padding:6px 9px}
@@ -692,26 +692,28 @@ const waits=new Map([
  ['Rockefeller Center tree',['30–60+ min','10 min','Take the first clear view from an open approach. Skip a second security loop.']],
  ['Empire State Building at night',['60–120+ min','20 min before buying','Skip the deck and photograph the tower from the street.']],
  ['Brooklyn Bridge walk',['15–30 min','No photo line','Extra walking time in crowds. Keep moving past the towers and look back for the skyline.']],
- ['Washington St and the Manhattan Bridge',['15–30 min','5 min','Skip the posed shot and walk to the carousel waterfront.']],
+ ['Washington St and the Manhattan Bridge',['15–30 min','5 min','Use the sidewalk for the film shot, then continue to the waterfront.']],
  ['Jacques Torres Chocolate',['15–30 min','10 min','If the counter is backed up, go straight to lunch.']],
- ["Juliana's Pizza",['60–90+ min','20 min','Ask for the quoted wait. Get a plain slice nearby if the line is long. Leave DUMBO by 1 PM.']],
+ ["Juliana's Pizza",['60–90+ min','20 min','Ask for the quoted wait. Get a plain slice nearby if the line is long. Leave DUMBO by 1:40 PM.']],
  ['9/11 Memorial',['10–30 min','15 min','This is the outdoor plaza. Skip the separately ticketed museum and continue to the Oculus.']],
  ['Charging Bull and Fearless Girl',['30–60+ min','Walk by','Skip posed photos. Continue down Broadway to Whitehall.']],
  ['Staten Island Ferry at sunset',['30–60 min','3:40 PM at Whitehall','One missed Saturday sailing adds about 30 minutes. If you take the 4:30 boat, shorten the shore walk.']],
  ['Nom Wah Tea Parlor',['45–90+ min','15 min','Walk to Pecking House or get peanut noodles. Ask about cooking fat and stock.']],
+ ['Arepa Lady',['30–60 min','40 min','Order to go to protect the waterfront.']],
+ ['Chicken Insider',['15–40 min','25 min','Ask for the pickup estimate. Keep the Bronx transfer clear.']],
  ['Queens Museum · NYC Panorama',['15–30 min','15 min','If admission is backed up, see the Pavilion exterior and keep lunch in Jackson Heights.']],
  ['American Museum of Natural History',['45–90 min','30 min before buying','Try the 81st Street Rose Center entrance. Without a ticket, walk to Strawberry Fields if both lines are long.']],
  ['Levain Bakery',['15–30 min','10 min','Share one cookie or continue to Strawberry Fields.']],
  ['Bryant Park Winter Village',['30–60 min','10 min','For the popular stalls only. Walk the rink perimeter and try the library instead.']],
- ['The Met',['30–60+ min','30 min before buying','Ask staff about open entrances. Prioritize Dendur and armor. Leave by 12:15 if you booked the Bronx garden.']],
+ ['The Met',['30–60+ min','30 min before buying','Ask staff about open entrances. Prioritize Dendur and armor. Leave by 12:20 if you booked the Bronx garden.']],
  ['Holiday Train Show, Botanical Garden',['30–60 min','Timed entry','If sold out, go straight to Arthur Avenue. With tickets, keep the entry time and skip the market if delayed.']],
  ['Summit One Vanderbilt',['60–120+ min','20 min before buying','Without a ticket, go to Grand Central. With a matinee, skip the library and leave for the theatre by 1 PM.']],
  ['Broadway matinee',['30 min','Arrival buffer','Follow your theatre’s entry instructions. Skip standby and walk Shubert Alley if unbooked.']],
  ['The Halal Guys (original cart)',['20–45 min','10 min','Continue to Radio City. Save your appetite for dinner.']],
  ["Sylvia's",['45–90 min','20 min','Try an earlier diner meal and a scoop in Harlem.']],
- ['New Year’s Eve Concert for Peace',['45 min','Arrival buffer','Confirm tickets before going. For a bar, check ID rules and capacity first. Leave a full venue after 15 minutes.']],
+ ['New Year’s Eve Concert for Peace',['45 min','Arrival buffer','Confirm tickets before going. For a bar, check ID rules and capacity first. Leave a full venue after 45 minutes.']],
  ["L'Industrie Pizzeria",['45–90+ min','15 min','Walk the High Line to Chelsea Market for fish tacos or vegan noodles.']],
- ['Little Island',['10–30 min','5 min','Leave by 4 PM for Pier 57. Skip the island if delayed.']],
+ ['Little Island',['10–30 min','5 min','Leave by 3:45 PM for Pier 57. Skip the island if delayed.']],
  ['Pier 57 Rooftop Park',['10–30 min','10 min','If closed or full, stay on the public river path for sunset.']],
  ['Whitney Museum',['30–60 min','Reserved slot','Free Friday can sell out. If you have no reservation and entry is full, enjoy blue hour along the river.']],
  ['Via Carota',['90–180+ min','15 min','Skip the walk-in list. Eat near Chelsea Market before heading south.']],
@@ -727,6 +729,25 @@ function flag(el,s){
  el.classList.add('withFood');
  el.setAttribute('aria-label',el.getAttribute('aria-label')+' · Food options including '+a[0].name);
 }
+function pressure(p,clock){
+ if(!p.st.length)return '';
+ const stamp=t=>clock(t)+(t>=1440?' next day':'');
+ let shift=0,first='',allowed=0;
+ for(let i=0;i<p.st.length;i++){
+  const s=p.st[i],prev=p.st[i-1];
+  if(i)shift=Math.max(0,shift-Math.max(0,p.arr[i]-p.arr[i-1]-Number(prev.mins)-p.legs[p.home?i:i-1].t));
+  if(!first&&TRIP.late(s,p.arr[i]+shift))first='First target at risk · '+safe(s.name)+' around '+stamp(p.arr[i]+shift)+' (goal '+stamp(TRIP.deadline(s))+').';
+  if(s.queue){
+   const held=Math.min(Number(s.mins),s.queue[0]);
+   allowed+=held;
+   shift+=Math.max(0,s.queue[1]-held);
+  }
+ }
+ if(!allowed)return '';
+ return '<div class="holidayRisk"><b>Heavy crowds · '+allowed+' min built in</b><br>Home around '+stamp(p.end)+' with the suggested exits. If you stay for every high-end wait, home around '+stamp(p.end+shift)+'. '+first+'<small>Stop times include queues and slow walks. Stress test only. A missed entry or closing time may mean skipping a stop.</small></div>';
+}
+const safe=x=>String(x).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+
 function slack(p,i){
  let room=0;
  for(let k=i+1;k<p.st.length;k++){
@@ -741,23 +762,30 @@ function slack(p,i){
  }
  return '';
 }
+function formatExit(t){
+ const m=Math.round(t)%1440;
+ return (Math.floor(m/60)%12||12)+':'+String(m%60).padStart(2,'0')+(m>=720?' PM':' AM');
+}
 function atStop(p,i,d,mode){
  const s=p.st[i],q=waits.get(s.name),food=getPicks(s);
  const foodText=food.map(x=>x.name+' '+(x.estimate?'~':'')+cash(x.price)).join(' · ');
  const side=mode==='side',timeline=mode==='timeline';
- const line=q?'<div class="waitLine"><b>'+q[0]+'</b> '+(q[1]==='Arrival buffer'?'arrival buffer':'busy-day estimate')+' · '+(q[1]==='Arrival buffer'?'booked show':(/^\d+ min/.test(q[1])?'Cutoff '+q[1]:q[1]))+'</div>':'';
+ const line=s.queue?
+ '<div class="waitLine"><b>'+Math.min(s.queue[0],Number(s.mins))+' min included</b> · '+(q?q[0]:'up to '+s.queue[1]+' min')+' crowd estimate<br>'+safe(s.queue[2])+' · Leave by '+formatExit(p.arr[i]+Number(s.mins))+'</div>':
+ q?'<div class="waitLine"><b>'+q[0]+'</b> '+(q[1]==='Arrival buffer'?'arrival buffer':'busy-day estimate')+' · '+(q[1]==='Arrival buffer'?'booked show':(/^\d+ min/.test(q[1])?'Cutoff '+q[1]:q[1]))+'</div>':'';
+ const film=side&&TRIP.FILM[s.name]?'<span class="eatHint">🎬 '+safe(TRIP.FILM[s.name])+'</span>':'';
  const panel=(q?'<div class="waitNote">'+q[2]+slack(p,i)+'</div>':'')+
  (food.length?'<details class="eats mini stopEats"><summary>'+foodText+' ▾</summary><small>No beef or pork. Check broth, cooking fat and gelatin. Prices before tax and tip. ~ estimated.</small><div class="fgrid">'+food.map(x=>dish(x,d+1)).join('')+'</div></details>':'')+
  (timeline?'':Washrooms.at(s,p.arr[i],d));
  if(!side)return '<section class="localStop">'+line+panel+'</section>';
- return '<details class="localStop sideStop" data-row="'+d+'-'+i+'"><summary>'+line+(foodText?'<span class="eatHint">'+foodText+'</span>':'')+'<span class="moreHint">'+(q?'Backup · ':'')+(foodText?'Orders · ':'')+'Washrooms ▾</span></summary>'+panel+'</details>';
+ return '<details class="localStop sideStop" data-row="'+d+'-'+i+'"><summary>'+line+film+(foodText?'<span class="eatHint">'+foodText+'</span>':'')+'<span class="moreHint">'+(q?'Backup · ':'')+(foodText?'Orders · ':'')+'Washrooms ▾</span></summary>'+panel+'</details>';
 }
 function overview(d){
- return '<div class="localStop"><small>Holiday planning estimates, not live lines or guaranteed maximums. Cutoffs apply before purchase. Allow for security with booked tickets.</small>'+Food.mini(d+1,d===0)+'</div>';
+ return '<div class="localStop"><small>Holiday planning estimates, not live lines or guaranteed maximums. Switch plans if a quoted wait exceeds the allowance. Allow for security with booked tickets.</small>'+Food.mini(d+1,d===0)+'</div>';
 }
 
 function extras(d){
  return TRIP.days[d]?.guide?'<details class="localStop"><summary>Day '+(d+1)+' · '+(d===6?'NYE bars and backup plans':'Nearby alternatives and links')+' ▾</summary>'+TRIP.days[d].guide+'</details>':'';
 }
-return {mini,arrival:intro,atStop,flag,overview,extras};
+return {pressure,mini,arrival:intro,atStop,flag,overview,extras};
 })();

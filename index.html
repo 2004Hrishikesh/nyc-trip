@@ -465,13 +465,13 @@ body .onway .wk,body .onway .wk *{white-space:normal;overflow-wrap:anywhere;min-
 <div class="toast" id="toast" role="status"><span id="tmsg"></span><button id="tundo">Undo</button></div>
 
 <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
-<script src="trip-data.js?v=17"></script>
-<script src="food.js?v=17"></script>
-<script src="budget.js?v=17"></script>
-<script src="wc.js?v=17"></script>
-<script src="way.js?v=17"></script>
-<script src="routes.js?v=17"></script>
-<script src="nyc3d.js?v=17"></script>
+<script src="trip-data.js?v=18"></script>
+<script src="food.js?v=18"></script>
+<script src="budget.js?v=18"></script>
+<script src="wc.js?v=18"></script>
+<script src="way.js?v=18"></script>
+<script src="routes.js?v=18"></script>
+<script src="nyc3d.js?v=18"></script>
 <script>if(window.NYC3D){const st=document.createElement('style');st.textContent=NYC3D.PIN_CSS+NYC3D.ROUTE_CSS+WAY_CSS;document.head.appendChild(st)}</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Sortable/1.15.2/Sortable.min.js"></script>
 <script>
@@ -512,7 +512,7 @@ function brief(n,p,wx,edit){
  ${holiday?'<div style="margin-top:9px">'+m.advice+'</div>'+m.guide:''}
  ${wet&&p.st.some(s=>s.outdoor)?'<div class="alert">Pack the umbrella and check outdoor openings.</div>':''}
  ${wet&&p.st.some(s=>s.view)?'<div class="alert">Check skyline visibility before paying.</div>':''}
- ${alerts}
+ ${holiday?Food.pressure(p,clock):""} ${alerts}
  ${edit?`<label>Leave at <input type="time" data-start="${n}" value="${timeVal(TRIP.begin(S,n))}"></label>
  <details data-book="${n}"><summary>Arrival locks · ${p.st.filter(s=>s.lock!=null).length} set</summary><small>Set the time you need to be there, including early entry. This keeps the target fixed and flags delays. No tickets are purchased.</small>
  ${p.st.map((s,j)=>`<div class="line"><span>${esc(s.name)}</span><input type="time" aria-label="Arrival for ${esc(s.name)}" data-index="${S.stops.indexOf(s)}" value="${timeVal(s.lock??(s.at||Math.round(p.arr[j])))}"><button data-pin="${S.stops.indexOf(s)}">${s.lock!=null?'Unlock':'Lock'}</button></div>`).join('')}</details>`:''}
@@ -529,7 +529,7 @@ let S;
 try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){S=null}
 if(!S||S.v!==1)S=sample();
 if(!S.home){S.home={...HOME};S.useHome=true}
-const upgraded=S.planVer!==9||S.routeRevision!==16;
+const upgraded=S.crowds!==18||S.planVer!==9||S.routeRevision!==16;
 if(upgraded)try{localStorage.setItem(KEY+'-migration-17',JSON.stringify(S))}catch{}
 TRIP.migrate(S,uid);if(!S.mapStyle)S.mapStyle='night';
 S.cands=S.cands.filter(c=>!(c.status==='pending'&&S.stops.some(x=>x.name===c.name)));if(!S.cands.length)S.cands.push({id:uid(),url:'',cap:'Best pastry and coffee near Columbia, students studying for hours',name:'Hungarian Pastry Shop',addr:'1030 Amsterdam Avenue, Morningside Heights, Manhattan',lat:40.8037,lng:-73.9637,status:'pending'});
@@ -998,7 +998,7 @@ function renderTour(fly){
    <div class="th">${dayB(x.d)}<span>Day ${x.d+1}, ${esc(fmtD(dayDate(x.d)))}<br><b style="color:#fff">${esc(v.tag)}</b></span><button class="x" data-act="tclose" aria-label="Close the tour">×</button></div>
    ${v.s?`<div class="tph" data-id="${v.s.id}"></div>`:''}<div class="bd anim">
     <h3>${esc(v.title)}</h3><p class="when">${esc(v.when)}</p>
-    ${v.s?Food.atStop(x.p,x.j,x.d,'tour'):x.k==='out'?TripBudget.daily(x.d)+Food.overview(x.d):''}
+    ${v.s?Food.atStop(x.p,x.j,x.d,'tour'):x.k==='out'?Food.pressure(x.p,clock)+TripBudget.daily(x.d)+Food.overview(x.d):''}
     ${x.k==='out'||v.s?.name==='New Year’s Eve Concert for Peace'?Food.extras(x.d):''}
     ${v.see?`<p class="see">${esc(v.see)}</p>`:''}${v.uniq?`<p class="uniq">Only in New York: ${esc(v.uniq)}</p>`:''}
     ${v.tip?`<div class="gtk"><b>Good to know</b>${esc(v.tip)}</div>`:''}${v.s&&v.s.veg?`<p class="vegt"><b>🌱 Veg:</b> ${esc(v.s.veg)}</p>`:''}${v.s&&TRIP.FILM[v.s.name]?`<p class="vegt filmt"><b>🎬 On screen:</b> ${esc(TRIP.FILM[v.s.name])}</p>`:''}
