@@ -558,6 +558,30 @@ style.textContent=`
 .eats .boarding span{border-left:2px solid #d1b25b;padding-left:10px}
 .eats .boarding span:last-child{font-weight:700}
 @media(max-width:650px){.eats .foodBanner{padding:14px}.eats .foodBanner h2{font-size:26px;margin:5px 0}.eats .foodBanner p{font-size:14px}.eats .fbar label:first-child{flex:1 1 100%}.eats .fbar label{flex:1 1 98px}.eats .fbar{gap:6px;margin:8px 0}.eats .ticket{padding:9px;margin:8px 0}.eats.panel{margin:0 -8px 15px;padding:8px}.eats .fbar button{font-size:13px;padding:7px 9px}.eats .fgrid{gap:11px}.eats .dish{padding:14px}}
+.localStop{font:14px/1.4 system-ui,sans-serif;min-width:0;overflow-wrap:anywhere;margin:8px 0}
+.localStop summary{cursor:pointer;list-style:none}
+.localStop summary::-webkit-details-marker{display:none}
+.localStop .waitLine{font-size:13px;background:#ffedcc;color:#6f3808;border-radius:8px;padding:6px 9px}
+.waitNote{margin:6px 0 9px}
+.localStop .buffer{display:block;color:inherit;font-weight:600;margin-top:5px}
+.stops li>.sideStop{grid-column:2/-1;margin:0 0 6px}
+.sideStop>summary{padding:4px 0}
+.sideStop[open]{border-bottom:1px solid #92aba2;padding-bottom:6px}
+.eatHint,.moreHint{display:block;font-size:13px;font-weight:700;margin:4px 0}
+.eatHint{color:#126143}.moreHint{color:#406080;font-size:12px}
+.localStop .eats.mini{padding:6px 9px;margin:6px 0}
+.localStop .eats summary,.tour .eats summary,.tour .wcBox summary{color:#144332;font-size:14px;display:block;min-height:0}
+.localStop .dish h3,.tour .dish h3,.localStop .dish p,.callout .localStop .wcBox p{color:#122e27}
+.localStop .eats.mini .fgrid{grid-template-columns:minmax(0,1fr)}
+.localStop .dish{min-width:0}
+.localStop .wcBox{padding:5px 8px}
+.gpin.withFood .gpin-dot{position:relative}
+.gpin.withFood .gpin-dot:after{content:'🍴';font-size:12px;position:absolute;right:-11px;top:-10px;border-radius:50%;padding:3px;background:#126143;border:1px solid white}
+.tour .tph.on{height:82px}
+.tour .localStop small{font-size:12px}
+.tour .nav{z-index:3}.tour .localStop>summary{color:#fdd372}.tour .localStop .localPlan a,.callout .localPlan a{color:#abebff}
+@media(min-width:601px){.hero .callout{overflow-y:auto;max-height:calc(100% - 118px)}.hero .callout .ph{height:85px}}
+@media(max-width:600px){.mapwrap:has(.tour.on){height:85svh}.mapwrap .tour.on{max-height:66%}.tour .tph.on{display:none}.tour .nav{padding:6px 8px}.tour .nav button{min-height:44px}}
 `;
 document.head.append(style);
 const intro=`<section class="eats mini"><div class="kicker">Dec 25 · Peter Pan arrival</div>
@@ -650,5 +674,90 @@ document.addEventListener('click',e=>{
 });
 window.addEventListener('pageshow',()=>{read();show();document.querySelectorAll('details.eats [data-dish]').forEach(el=>{const p=places.find(x=>x.id===+el.dataset.dish);el.classList.toggle('chosen',!!qty(p));el.querySelector('.orderButtons').innerHTML=buttons(p)})});
 show();
-return {mini,arrival:intro};
+// Match by place, never by position in an edited itinerary.
+const picks = new Map([
+ ['Dinner near Herald Square',[205]], ['Jacques Torres Chocolate',[5]],
+ ['Nom Wah Tea Parlor',[204,2,3]],['Ferrara Bakery',[208,70]],
+ ['Arepa Lady',[51]],['Centro Pizza Bar',[210]],['Levain Bakery',[83]],
+ ['Los Tacos No. 1, Times Square',[0]],['Bryant Park Winter Village',[88,205]],
+ ['Chicken Insider',[203]],['Arthur Avenue Retail Market',[202]],
+ ['New York Public Library and the lions',[205,88]],["Joe's Pizza, Broadway",[131,207]],
+ ['Broadway matinee',[27]],['The Met Cloisters',[206]],['Sugar Hill Creamery',[13]],
+ ["Tom's Restaurant",[57]],['Chelsea Market',[55,31]],['SoHo cast-iron district',[68,209,208]],
+ ['MoMA',[27]],['Times Square',[207,0,131]]
+]);
+const waits=new Map([
+ ['Radio City Christmas Spectacular',['60 min','Arrival buffer','With tickets, arrive an hour before curtain. Without tickets, see the marquee and head to Fifth Avenue.']],
+ ['Fifth Avenue holiday windows',['15–30 min','5 min per window','Keep moving along the opposite sidewalk if viewing lanes clog.']],
+ ['Rockefeller Center tree',['30–60+ min','10 min','Take the first clear view from an open approach. Skip a second security loop.']],
+ ['Empire State Building at night',['60–120+ min','20 min before buying','Skip the deck and photograph the tower from the street.']],
+ ['Brooklyn Bridge walk',['15–30 min','No photo line','Extra walking time in crowds. Keep moving past the towers and look back for the skyline.']],
+ ['Washington St and the Manhattan Bridge',['15–30 min','5 min','Skip the posed shot and walk to the carousel waterfront.']],
+ ['Jacques Torres Chocolate',['15–30 min','10 min','If the counter is backed up, go straight to lunch.']],
+ ["Juliana's Pizza",['60–90+ min','20 min','Ask for the quoted wait. Get a plain slice nearby if the line is long. Leave DUMBO by 1 PM.']],
+ ['9/11 Memorial',['10–30 min','15 min','This is the outdoor plaza. Skip the separately ticketed museum and continue to the Oculus.']],
+ ['Charging Bull and Fearless Girl',['30–60+ min','Walk by','Skip posed photos. Continue down Broadway to Whitehall.']],
+ ['Staten Island Ferry at sunset',['30–60 min','3:40 PM at Whitehall','One missed Saturday sailing adds about 30 minutes. If you take the 4:30 boat, shorten the shore walk.']],
+ ['Nom Wah Tea Parlor',['45–90+ min','15 min','Walk to Pecking House or get peanut noodles. Ask about cooking fat and stock.']],
+ ['Queens Museum · NYC Panorama',['15–30 min','15 min','If admission is backed up, see the Pavilion exterior and keep lunch in Jackson Heights.']],
+ ['American Museum of Natural History',['45–90 min','30 min before buying','Try the 81st Street Rose Center entrance. Without a ticket, walk to Strawberry Fields if both lines are long.']],
+ ['Levain Bakery',['15–30 min','10 min','Share one cookie or continue to Strawberry Fields.']],
+ ['Bryant Park Winter Village',['30–60 min','10 min','For the popular stalls only. Walk the rink perimeter and try the library instead.']],
+ ['The Met',['30–60+ min','30 min before buying','Ask staff about open entrances. Prioritize Dendur and armor. Leave by 12:15 if you booked the Bronx garden.']],
+ ['Holiday Train Show, Botanical Garden',['30–60 min','Timed entry','If sold out, go straight to Arthur Avenue. With tickets, keep the entry time and skip the market if delayed.']],
+ ['Summit One Vanderbilt',['60–120+ min','20 min before buying','Without a ticket, go to Grand Central. With a matinee, skip the library and leave for the theatre by 1 PM.']],
+ ['Broadway matinee',['30 min','Arrival buffer','Follow your theatre’s entry instructions. Skip standby and walk Shubert Alley if unbooked.']],
+ ['The Halal Guys (original cart)',['20–45 min','10 min','Continue to Radio City. Save your appetite for dinner.']],
+ ["Sylvia's",['45–90 min','20 min','Try an earlier diner meal and a scoop in Harlem.']],
+ ['New Year’s Eve Concert for Peace',['45 min','Arrival buffer','Confirm tickets before going. For a bar, check ID rules and capacity first. Leave a full venue after 15 minutes.']],
+ ["L'Industrie Pizzeria",['45–90+ min','15 min','Walk the High Line to Chelsea Market for fish tacos or vegan noodles.']],
+ ['Little Island',['10–30 min','5 min','Leave by 4 PM for Pier 57. Skip the island if delayed.']],
+ ['Pier 57 Rooftop Park',['10–30 min','10 min','If closed or full, stay on the public river path for sunset.']],
+ ['Whitney Museum',['30–60 min','Reserved slot','Free Friday can sell out. If you have no reservation and entry is full, enjoy blue hour along the river.']],
+ ['Via Carota',['90–180+ min','15 min','Skip the walk-in list. Eat near Chelsea Market before heading south.']],
+ ['Serendipity 3',['60–120+ min','15 min','Go directly to MoMA and get dessert after.']],
+ ['MoMA',['30–60 min','25 min before buying','Enter by 3 PM if possible. Start on floor five and skip crowded rooms.']],
+ ['Times Square',['15–30 min','One photo','Jan 2 pedestrian congestion only. Walk past the screens and exit west for dinner.']],
+ ["Junior's (Times Square)",['30–60 min','15 min','Order cheesecake to go or try Mia’s fudge cake.']]
+]);
+const getPicks=s=>(picks.get(s.name)||[]).map(id=>places.find(p=>p.id===id)).filter(Boolean);
+function flag(el,s){
+ const a=getPicks(s);
+ if(!a.length)return;
+ el.classList.add('withFood');
+ el.setAttribute('aria-label',el.getAttribute('aria-label')+' · Food options including '+a[0].name);
+}
+function slack(p,i){
+ let room=0;
+ for(let k=i+1;k<p.st.length;k++){
+  const leg=p.legs[p.home?k:k-1];
+  room+=Math.max(0,p.arr[k]-p.arr[k-1]-Number(p.st[k-1].mins)-leg.t);
+  const target=TRIP.deadline(p.st[k]);
+  if(target!=null){
+   const name=p.st[k].name.replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+   const left=Math.floor(room+target-p.arr[k]);
+   return left<=60?'<small class="buffer">'+(left<=0?'No extra time':left+' min spare')+' before '+name+' if all other stops stay on schedule.</small>':'';
+  }
+ }
+ return '';
+}
+function atStop(p,i,d,mode){
+ const s=p.st[i],q=waits.get(s.name),food=getPicks(s);
+ const foodText=food.map(x=>x.name+' '+(x.estimate?'~':'')+cash(x.price)).join(' · ');
+ const side=mode==='side',timeline=mode==='timeline';
+ const line=q?'<div class="waitLine"><b>'+q[0]+'</b> '+(q[1]==='Arrival buffer'?'arrival buffer':'busy-day estimate')+' · '+(q[1]==='Arrival buffer'?'booked show':(/^\d+ min/.test(q[1])?'Cutoff '+q[1]:q[1]))+'</div>':'';
+ const panel=(q?'<div class="waitNote">'+q[2]+slack(p,i)+'</div>':'')+
+ (food.length?'<details class="eats mini stopEats"><summary>'+foodText+' ▾</summary><small>No beef or pork. Check broth, cooking fat and gelatin. Prices before tax and tip. ~ estimated.</small><div class="fgrid">'+food.map(x=>dish(x,d+1)).join('')+'</div></details>':'')+
+ (timeline?'':Washrooms.at(s,p.arr[i],d));
+ if(!side)return '<section class="localStop">'+line+panel+'</section>';
+ return '<details class="localStop sideStop" data-row="'+d+'-'+i+'"><summary>'+line+(foodText?'<span class="eatHint">'+foodText+'</span>':'')+'<span class="moreHint">'+(q?'Backup · ':'')+(foodText?'Orders · ':'')+'Washrooms ▾</span></summary>'+panel+'</details>';
+}
+function overview(d){
+ return '<div class="localStop"><small>Holiday planning estimates, not live lines or guaranteed maximums. Cutoffs apply before purchase. Allow for security with booked tickets.</small>'+Food.mini(d+1,d===0)+'</div>';
+}
+
+function extras(d){
+ return TRIP.days[d]?.guide?'<details class="localStop"><summary>Day '+(d+1)+' · '+(d===6?'NYE bars and backup plans':'Nearby alternatives and links')+' ▾</summary>'+TRIP.days[d].guide+'</details>':'';
+}
+return {mini,arrival:intro,atStop,flag,overview,extras};
 })();

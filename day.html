@@ -174,13 +174,13 @@ body .onway .wk,body .onway .wk *{white-space:normal;overflow-wrap:anywhere;min-
 <dialog id="sheet" aria-labelledby="shn"></dialog>
 
 <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
-<script src="trip-data.js?v=16"></script>
-<script src="food.js?v=16"></script>
-<script src="budget.js?v=16"></script>
-<script src="wc.js?v=16"></script>
-<script src="way.js?v=16"></script>
-<script src="routes.js?v=16"></script>
-<script src="nyc3d.js?v=16"></script>
+<script src="trip-data.js?v=17"></script>
+<script src="food.js?v=17"></script>
+<script src="budget.js?v=17"></script>
+<script src="wc.js?v=17"></script>
+<script src="way.js?v=17"></script>
+<script src="routes.js?v=17"></script>
+<script src="nyc3d.js?v=17"></script>
 <script>
 {
 
@@ -253,7 +253,7 @@ $('#shots').innerHTML=SHOTS.map(s=>{const i=ST.indexOf(s);return `<article class
 // timeline
 const legOf=i=>H?P.legs[i]:(i?P.legs[i-1]:null);
 const fromOf=i=>i?ST[i-1]:(H?H:null);
-let h=(S.planVer!==9?'<p><a href="index.html#map">Open the map to switch to the new Christmas arrival plan.</a></p>':'')+Washrooms.day(D)+TripBudget.daily(D)+Food.mini(D+1,S.planVer===9&&S.start===TRIP.START)+brief(D,P,null,false);
+let h=Washrooms.day(D)+TripBudget.daily(D)+Food.mini(D+1,S.planVer===9&&S.start===TRIP.START)+brief(D,P,null,false);
 if(H)h+=`<div class="step"><div class="tm">${clock(TRIP.begin(S,D))}<small>leave</small></div><div style="padding-top:4px;margin-left:26px"><b>Leave home</b>, ${esc(H.name)}</div></div>`;
 ST.forEach((s,i)=>{
   const l=legOf(i),f=fromOf(i),L=NYC3D.links(s);
@@ -262,6 +262,7 @@ ST.forEach((s,i)=>{
    <div class="in"><h3><span class="num">${i+1}</span>${esc(s.name)}</h3>${note(s,P.arr[i])}
     ${s.desc?`<p>${esc(s.desc)}</p>`:''}${s.uniq?`<p class="u">Only in New York: ${esc(s.uniq)}</p>`:''}
     ${s.tip?`<div class="gtk"><b>Good to know</b>${esc(s.tip)}</div>`:''}
+    ${Food.atStop(P,i,D,'timeline')}
     ${Washrooms.at(s,P.arr[i],D)}
     ${s.veg?`<p class="veg"><b>🌱 Veg:</b> ${esc(s.veg)}</p>`:''}${TRIP.FILM[s.name]?`<p class="film"><b>🎬 On screen:</b> ${esc(TRIP.FILM[s.name])}</p>`:''}
     <p class="ps">${s.photo?`Best photo: ${esc(s.photo)}`:'No photo needed here. Phone away.'}</p>
@@ -295,10 +296,10 @@ $('#wcToggle').onclick=()=>{if(!map){$('#wcJump').click();return}if(wcPins.lengt
 let map=null,cur=-1,timer=null,mks=[],mvGen=0;
 const steps=ST.map((s,i)=>({s,i}));
 function callout(){
-  const c=$('#callout');
+  const c=$('#callout');c.scrollTop=0;
   if(cur<0){c.innerHTML=`<div class="in"><h2>${esc(meta.title)}</h2><p>${esc(meta.blurb)}</p><p class="when" style="margin-top:10px">${ST.length} stops, ${clock(TRIP.begin(S,D))} to ${clock(P.end)}</p><div class="acts"><button class="pill solid" id="startb">Fly through the day</button></div></div>`;$('#startb').onclick=()=>step(0);return}
   const s=ST[cur],l=legOf(cur);
-  c.innerHTML=`<div class="ph" data-ph="${s.id}"><span>What you'll see</span></div><div class="in"><h2><span class="num">${cur+1}</span>${esc(s.name)}</h2><p class="when">${clock(P.arr[cur])}${l?`, ${l.mode==='walk'?'walk':'subway'} ${hm(l.t)} from ${cur?esc(ST[cur-1].name):'home'}`:''}</p>${l&&l.r?`<p class="how2">${NYC3D.stepsHTML(l,esc)}</p>`:''}<p>${esc(s.desc||'')}</p>${s.tip?`<div class="gtk"><b>Good to know</b>${esc(s.tip)}</div>`:''}<div class="acts"><button class="pill solid" data-open="${s.id}">All about it</button><a class="pill" href="#s-${s.id}">In the timeline</a></div></div>`;
+  c.innerHTML=`<div class="ph" data-ph="${s.id}"><span>What you'll see</span></div><div class="in"><h2><span class="num">${cur+1}</span>${esc(s.name)}</h2><p class="when">${clock(P.arr[cur])}${l?`, ${l.mode==='walk'?'walk':'subway'} ${hm(l.t)} from ${cur?esc(ST[cur-1].name):'home'}`:''}</p>${Food.atStop(P,cur,D,'tour')}${Food.extras(D)}${l&&l.r?`<p class="how2">${NYC3D.stepsHTML(l,esc)}</p>`:''}<p>${esc(s.desc||'')}</p>${s.tip?`<div class="gtk"><b>Good to know</b>${esc(s.tip)}</div>`:''}<div class="acts"><button class="pill solid" data-open="${s.id}">All about it</button><a class="pill" href="#s-${s.id}">In the timeline</a></div></div>`;
   const ph=c.querySelector('[data-ph]');photo(s,w=>{if(w&&w.thumb&&ph.isConnected)ph.style.backgroundImage=bg(w.thumb)});
 }
 function ui(){
@@ -331,9 +332,10 @@ function step(i){
   else if(was===cur-1&&legOf(cur))NYC3D.travel(map,legOf(cur),o,done,{to:s.name,people:S.people,spots:NYC3D.onTheWay(legOf(cur),wayAll(),ST)});
   else{NYC3D.stopTravel();map.once('moveend',done);map.flyTo(o)}
 }
+document.addEventListener('click',e=>{if(timer&&e.target.closest('.localStop,.wcBox,.eats'))stopPlay()},true);
 function stopPlay(){clearTimeout(timer);timer=null;$('#play').innerHTML='<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor"/></svg>';$('#play').setAttribute('aria-label','Play the whole day')}
 $('#play').onclick=()=>{if(timer){stopPlay();return}$('#play').innerHTML='<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="4.5" width="4" height="15" rx="1" fill="currentColor"/><rect x="14" y="4.5" width="4" height="15" rx="1" fill="currentColor"/></svg>';$('#play').setAttribute('aria-label','Pause');if(cur>=ST.length-1)cur=-1;step(cur+1);timer=-1};
-function after(){if(timer){clearTimeout(timer);timer=setTimeout(()=>{if(!timer)return;if(cur>=ST.length-1){stopPlay();return}step(cur+1)},2200)}}
+function after(){if(timer){clearTimeout(timer);timer=setTimeout(()=>{if(!timer)return;if(cur>=ST.length-1){stopPlay();return}step(cur+1)},4500)}}
 const PL=[[.5,'½×'],[1,'1×'],[2,'2×']];const showPace=()=>{const v=NYC3D.pace();$('#pace').textContent=(PL.find(x=>x[0]===v)||PL[1])[1];$('#pace').setAttribute('aria-label',`Animation speed ${$('#pace').textContent}. Press to change.`)};
 $('#pace').onclick=()=>{const v=NYC3D.pace(),i=PL.findIndex(x=>x[0]===v);NYC3D.pace(PL[(i+1)%PL.length][0]);showPace()};showPace();
 $('#next').onclick=()=>{stopPlay();step(cur+1)};
@@ -351,7 +353,7 @@ if(window.maplibregl&&window.NYC3D&&ST.length){
     NYC3D.setData(map,'nyc-routes',P.legs.flatMap((l,li)=>NYC3D.legFeats(l,H&&(li===0||li===P.legs.length-1)?{c:'#f7c948',one:1,k:'home',h:1}:{c:dc(D),one:1,k:'day'})));
     legLine();
   });
-  ST.forEach((s,i)=>{const el=NYC3D.pin(i+1,{title:s.name});el.onclick=()=>{stopPlay();step(i)};mks.push(new maplibregl.Marker({element:el,anchor:'bottom'}).setLngLat([s.lng,s.lat]).addTo(map))});
+  ST.forEach((s,i)=>{const el=NYC3D.pin(i+1,{title:s.name});Food.flag(el,s);el.onclick=()=>{stopPlay();step(i)};mks.push(new maplibregl.Marker({element:el,anchor:'bottom'}).setLngLat([s.lng,s.lat]).addTo(map))});
   if(H)new maplibregl.Marker({element:NYC3D.pin(NYC3D.HOUSE,{cls:'home',title:'Home'}),anchor:'bottom'}).setLngLat([H.lng,H.lat]).addTo(map);
   {const seen=new Set();P.legs.forEach(l=>NYC3D.onTheWay(l,wayAll(),ST).forEach(w=>{if(!seen.has(w.name)){seen.add(w.name);wayMarker(map,w)}}))}
   map.once('load',()=>{if(cur<0)overview(0);const q=new URLSearchParams(location.search);if(q.get('from')!=null){cur=+q.get('from')-1;step(cur);if(q.get('play'))setTimeout(()=>$('#play').click(),2500)}else if(q.get('play'))setTimeout(()=>$('#play').click(),1500)});
