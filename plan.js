@@ -9,24 +9,11 @@ window.NYC={
    "c": "#d62821",
    "on": "#fff",
    "name": "Statue, Wall Street, Brooklyn Bridge",
-   "leave": "9:45",
+   "leave": "10:20",
    "wx": "Clear, 47°F high, 34°F low. Best day for the bridge and ferry.",
-   "wear": "Buy thermals first. A rain shell blocks wind but holds no heat. Wear thermals on skin, a hoodie or fleece next, shell on top.",
+   "wear": "Hoodie or fleece under the shell, gloves and a hat. The bridge and ferry are the windy bits.",
    "warn": "Downtown 1 trains skip 125 St. Walk east on 125th to St Nicholas Av for the A, B, C or D. No B at weekends. Check mta.info for weekend changes.",
    "stops": [
-    {
-     "n": "Buy warm underlayers and phone gloves",
-     "lat": 40.8087,
-     "lng": -73.9478,
-     "t": "10:00",
-     "m": 35,
-     "do": "Thermals are thin, warm long-sleeve tops and leggings worn under your shirt and jeans. Phone gloves have fingertips that work on a screen.",
-     "q": "Marshalls, 125 W 125th St, New York",
-     "addr": "125 W 125th St",
-     "how": "Bus along 125th, or walk east about 20 min",
-     "cost": "About $30 to $50",
-     "skip": "Saturday hours are 8 AM to 9:30 PM. Skip it if you already have thermals."
-    },
     {
      "n": "9/11 Memorial and Oculus",
      "lat": 40.7115,
@@ -385,7 +372,7 @@ window.NYC={
    "name": "High Line, Edge at sunset, rooftop",
    "leave": "11:00",
    "wx": "Clear, 43°F. The day for a skyline deck.",
-   "wear": "Thermals, hat, gloves. Edge is an open deck about 100 floors up.",
+   "wear": "Hat and gloves. Edge is an open deck about 100 floors up.",
    "warn": "Book Edge for about 3:45 PM once the sky looks clear. Student discount is in person only, with ID.",
    "stops": [
     {
@@ -1739,21 +1726,10 @@ window.NYC={
    {
     "t": "Beating the wind",
     "l": [
-     "Thermals do more than another jacket. Shell on the outside, fleece in the middle, thermals on skin. Not cotton.",
      "Wind is worst on avenues near the river, Hudson Yards, bridges, piers and the raised 125 St platform.",
      "Walk on east to west streets away from the river and cross avenues quickly.",
      "The plan aims for a warm stop about every hour. Tap “I’m cold” if you need one sooner.",
      "Set the next Maps trip going indoors, then put the phone away and listen."
-    ]
-   },
-   {
-    "t": "What to wear, in plain words",
-    "l": [
-     "Thermals: thin, stretchy warm top and leggings. They go under your normal shirt and jeans, against your skin, and trap heat.",
-     "Uniqlo calls its version Heattech. Marshalls, Uniqlo and Target usually sell them. Avoid cotton.",
-     "Touchscreen gloves: normal gloves with special fingertips, so your phone works without taking them off.",
-     "Your rain shell goes on last. It stops wind and rain, but gives no warmth by itself.",
-     "Marshalls, 125 W 125th St: Saturday 8 AM to 9:30 PM, Sunday from 9 AM."
     ]
    },
    {
