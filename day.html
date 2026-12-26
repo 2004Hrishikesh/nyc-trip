@@ -170,6 +170,7 @@ body .onway .wk,body .onway .wk *{white-space:normal;overflow-wrap:anywhere;min-
 .progressBtns.notice{background:#24496a;padding:9px}
 .gpin.done .gpin-dot{background:#18715d!important;color:white!important}
 </style>
+<link rel="stylesheet" href="pocket.css?v=20">
 </head>
 <body>
 <header>
@@ -177,7 +178,7 @@ body .onway .wk,body .onway .wk *{white-space:normal;overflow-wrap:anywhere;min-
   <div class="wrap top" id="top"><h1>Loading the day…</h1></div>
   <nav class="wrap crumbs" id="crumbs" aria-label="Days"></nav><div class="wrap" style="padding-bottom:12px"><a href="#steps" style="color:#ffdb69">Food for this day ↓</a> · <a class="wcJump" id="wcJump" href="#steps">WC list ↓</a> · <a style="color:white" href="index.html#food">All food &amp; budget</a></div>
 </header>
-<section class="hero" aria-label="3D map of the day">
+<div id="pocket" class="pkFull"></div><section class="hero" aria-label="3D map of the day">
   <button id="wcToggle" class="wcToggle" aria-pressed="false" type="button">WC · Washrooms</button><div class="prog" id="prog" aria-hidden="true"></div>
   <div id="map"></div>
   <article class="callout" id="callout" aria-live="polite"></article>
@@ -189,14 +190,15 @@ body .onway .wk,body .onway .wk *{white-space:normal;overflow-wrap:anywhere;min-
 <dialog id="sheet" aria-labelledby="shn"></dialog>
 
 <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
-<script src="trip-data.js?v=19"></script>
-<script src="retry.js?v=19"></script>
-<script src="food.js?v=19"></script>
-<script src="budget.js?v=19"></script>
-<script src="wc.js?v=19"></script>
-<script src="way.js?v=19"></script>
-<script src="routes.js?v=19"></script>
-<script src="nyc3d.js?v=19"></script>
+<script src="trip-data.js?v=20"></script>
+<script src="retry.js?v=20"></script>
+<script src="food.js?v=20"></script>
+<script src="budget.js?v=20"></script>
+<script src="wc.js?v=20"></script>
+<script src="way.js?v=20"></script>
+<script src="routes.js?v=20"></script>
+<script src="nyc3d.js?v=20"></script>
+<script src="pocket.js?v=20"></script>
 <script>
 {
 
@@ -375,8 +377,10 @@ if(window.maplibregl&&window.NYC3D&&ST.length){
   {const seen=new Set();P.legs.forEach(l=>NYC3D.onTheWay(l,wayAll(),ST).forEach(w=>{if(!seen.has(w.name)){seen.add(w.name);wayMarker(map,w)}}))}
   map.once('load',()=>{if(cur<0)overview(0);const q=new URLSearchParams(location.search);if(q.get('from')!=null){cur=+q.get('from')-1;step(cur);if(q.get('play'))setTimeout(()=>$('#play').click(),2500)}else if(q.get('play'))setTimeout(()=>$('#play').click(),1500)});
 }else if(!ST.length){$('.hero').style.display='none'}
-callout();ui();
-P.legs.forEach(l=>{if(!l.r)NYC3D.want(l.a,l.b,NYC3D.nyTime(date,l.dep||TRIP.begin(S,D)))});
+const pocket=Pocket.mount(()=>S,D,(d,full)=>{if(!full)stopPlay();else requestAnimationFrame(()=>{map?.resize();overview(0)})});
+ if(location.hash.startsWith('#s-')||location.hash.startsWith('#continue-')||location.hash==='#steps')pocket.map(D);
+ callout();ui();
+ P.legs.forEach(l=>{if(!l.r)NYC3D.want(l.a,l.b,NYC3D.nyTime(date,l.dep||TRIP.begin(S,D)))});
 NYC3D.onRoutes(()=>{if(NYC3D.pending()===0&&cur<0&&!sheet.open&&scrollY<200)location.reload()});
 
 document.addEventListener('click',e=>{
@@ -384,7 +388,7 @@ document.addEventListener('click',e=>{
  stopPlay();
  if(!Retry.record(S,b.dataset.progress,b.dataset.place))return;
  try{localStorage.setItem(KEY,JSON.stringify(S))}catch{alert('Could not save progress on this device.');return}
- const hash=b.closest('#callout')?'#continue-'+Math.max(0,cur+(b.dataset.progress==='visited'&&ST[cur]?.done?1:0)):'#progress';
+ const hash=b.closest('#pocket')?'#route':b.closest('#callout')?'#continue-'+Math.max(0,cur+(b.dataset.progress==='visited'&&ST[cur]?.done?1:0)):'#progress';
  history.replaceState(null,'',location.pathname+location.search+hash);location.reload();
 });
 window.addEventListener('pageshow',e=>{if(e.persisted)location.reload()});

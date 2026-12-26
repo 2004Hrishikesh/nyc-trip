@@ -3,7 +3,7 @@ window.TripBudget=(()=>{
 const dates=['Dec 25','Dec 26','Dec 27','Dec 28','Dec 29','Dec 30','Dec 31','Jan 1','Jan 2'];
 const allowances=[40,39,36,36,42,34,38,41,34];
 const choices=[
-  "Share a Margherita at 314. A Chickwich on Fifth if open. See Radio City outside and catch the lights for free.",
+  "Head home for dinner. Only choose a nearby restaurant after checking Christmas hours. Save the ticket budget for later days.",
   "Split a Wicked cocoa, share a pizza and choose either a chicken sandwich or peanut noodles. The ferry and memorial pools are free.",
   "Share a Flushing snack, try the sweet corn arepa and split a pie at Centro. Queens Museum is pay what you wish.",
   "Split a Levain cookie, order cactus tacos and share a truffle cocoa. Choose a Chickwich instead of a second sit-down meal.",

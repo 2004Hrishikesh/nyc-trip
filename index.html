@@ -336,6 +336,7 @@ body .onway .wk,body .onway .wk *{white-space:normal;overflow-wrap:anywhere;min-
 .progressBtns.notice{background:#24496a;padding:9px}
 .gpin.done .gpin-dot{background:#18715d!important;color:white!important}
 </style>
+<link rel="stylesheet" href="pocket.css?v=20">
 </head>
 <body>
 <header class="sign">
@@ -359,7 +360,7 @@ body .onway .wk,body .onway .wk *{white-space:normal;overflow-wrap:anywhere;min-
 
 <main>
 <section id="v-food" class="view"><div class="wrap"><div id="foodRoot" class="eats panel"></div></div></section>
-<section id="v-map" class="view">
+<section id="v-map" class="view"><div id="pocket" class="pkFull"></div>
   <div class="mapgrid">
     <div class="mapwrap">
       <div id="map" class="map" role="region" aria-label="Map of Manhattan with each day's route"></div>
@@ -480,14 +481,15 @@ body .onway .wk,body .onway .wk *{white-space:normal;overflow-wrap:anywhere;min-
 <div class="toast" id="toast" role="status"><span id="tmsg"></span><button id="tundo">Undo</button></div>
 
 <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
-<script src="trip-data.js?v=19"></script>
-<script src="retry.js?v=19"></script>
-<script src="food.js?v=19"></script>
-<script src="budget.js?v=19"></script>
-<script src="wc.js?v=19"></script>
-<script src="way.js?v=19"></script>
-<script src="routes.js?v=19"></script>
-<script src="nyc3d.js?v=19"></script>
+<script src="trip-data.js?v=20"></script>
+<script src="retry.js?v=20"></script>
+<script src="food.js?v=20"></script>
+<script src="budget.js?v=20"></script>
+<script src="wc.js?v=20"></script>
+<script src="way.js?v=20"></script>
+<script src="routes.js?v=20"></script>
+<script src="nyc3d.js?v=20"></script>
+<script src="pocket.js?v=20"></script>
 <script>if(window.NYC3D){const st=document.createElement('style');st.textContent=NYC3D.PIN_CSS+NYC3D.ROUTE_CSS+WAY_CSS;document.head.appendChild(st)}</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Sortable/1.15.2/Sortable.min.js"></script>
 <script>
@@ -545,7 +547,7 @@ let S;
 try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){S=null}
 if(!S||S.v!==1)S=sample();
 if(!S.home){S.home={...HOME};S.useHome=true}
-const upgraded=!S.bull19||S.crowds!==18||S.planVer!==9||S.routeRevision!==16;
+const upgraded=!S.evening20||!S.bull19||S.crowds!==18||S.planVer!==9||S.routeRevision!==16;
 if(upgraded)try{localStorage.setItem(KEY+'-migration-17',JSON.stringify(S))}catch{}
 TRIP.migrate(S,uid);if(!S.mapStyle)S.mapStyle='night';
 S.cands=S.cands.filter(c=>!(c.status==='pending'&&S.stops.some(x=>x.name===c.name)));if(!S.cands.length)S.cands.push({id:uid(),url:'',cap:'Best pastry and coffee near Columbia, students studying for hours',name:'Hungarian Pastry Shop',addr:'1030 Amsterdam Avenue, Morningside Heights, Manhattan',lat:40.8037,lng:-73.9637,status:'pending'});
@@ -650,7 +652,9 @@ function drawMap(fit){
     const b=pts.reduce((b,p)=>b.extend(p),new maplibregl.LngLatBounds(pts[0],pts[0]));
     map.fitBounds(b,{padding:{top:70,bottom:100,left:50,right:50},maxZoom:15.5,pitch:night?50:0,bearing:night?NYC3D.BEARING:0,duration:shownMap?900:0});lastFit=key}
 }
+let pocket;
 function renderSide(){
+  pocket?.sync(T.on?T.day:S.filter);
   const reopen=['.sideStop','.sideStop .stopEats','.sideStop .wcBox','#daylist [data-eatday]'].flatMap(sel=>Array.from(document.querySelectorAll(sel),(x,i)=>x.open?[sel,i]:null).filter(Boolean));
   const openedWC=[...document.querySelectorAll('.wcBox[open]')].map(e=>e.id);
   {const v=$('#addday').value;$('#addday').innerHTML='<option value="auto">Best day</option>'+dayOpts(-1);if(v)$('#addday').value=v}
@@ -1059,7 +1063,7 @@ document.addEventListener('click',e=>{
  const op=b.dataset.progress,id=b.dataset.place;
  if(op==='jump'){
    const to=S.stops.find(v=>v.id===id);if(!to)return;
-   S.filter=to.day;save();startTour(id);$('.mapwrap').scrollIntoView({block:'nearest'});return;
+   S.filter=to.day;pocket?.map(to.day);if(map)map.resize();save();startTour(id);$('.mapwrap').scrollIntoView({block:'nearest'});return;
  }
  const message=Retry.record(S,op,id);if(!message)return;
  undoSnap=null;$('#toast').classList.remove('on');
@@ -1072,6 +1076,7 @@ document.addEventListener('click',e=>{
  }
  renderHeader();renderSide();drawMap(!T.on);renderCheck();renderSpots();
  if(!T.on){
+  pocket?.reset();
   const pane=$('.side');pane.scrollTop=0;
   $('#daylist .retryBoard')?.scrollIntoView({block:'nearest'});
  }
@@ -1107,7 +1112,7 @@ function route(){
   const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'map';
   VIEWS.forEach(k=>$('#v-'+k).classList.toggle('on',k===v));
   document.querySelectorAll('#tabs a').forEach(a=>a.getAttribute('href')==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
-  if(v==='food'||v==='split')window.scrollTo(0,0);if(v==='map'){initMap();setTimeout(()=>{if(map){map.resize();drawMap(!shownMap);shownMap=true}},60)}
+  if(v==='food'||v==='split')window.scrollTo(0,0);if(v==='map'&&$('#pocket').classList.contains('pkFull')){initMap();setTimeout(()=>{if(map){map.resize();drawMap(!shownMap);shownMap=true}},60)}
 }
 window.addEventListener('hashchange',route);
 
@@ -1126,7 +1131,13 @@ document.addEventListener('click',e=>{
    save();renderAll();document.querySelector('[data-book="'+stop.day+'"]').open=true;
  }
 });
-fillSettings();renderAll();wantRoutes();route();loadWeather(false);
+pocket=Pocket.mount(()=>S,null,(d,full)=>{
+   if(T.on)stopTour();
+   S.filter=d;save();renderSide();
+   if(full){initMap();requestAnimationFrame(()=>{map?.resize();drawMap(true)})}
+ });
+ if(matchMedia('(max-width:800px)').matches)S.filter=pocket.day();
+ fillSettings();renderAll();wantRoutes();route();loadWeather(false);
 }
 </script>
 </body>

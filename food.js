@@ -387,7 +387,6 @@ const places = [
   {
     "id": 205,
     "days": [
-      1,
       4,
       6
     ],
@@ -505,7 +504,7 @@ const places = [
 ];
 const dates=['Dec 25','Dec 26','Dec 27','Dec 28','Dec 29','Dec 30','Dec 31','Jan 1','Jan 2'];
 const areas=['West Harlem & Midtown','DUMBO & Chinatown','Queens & LIC','Museum to Koreatown','Upper East Side & Bronx','Theatre District','Uptown','Chelsea & SoHo','Midtown'];
-const leads=['Lunch near home','After the bridge','Queens lunch','Tacos & truffles','Lunch and Belmont','After the matinee','Harlem treats','A Hudson River walk','Skip the long lines'];
+const leads=['Near home','After the bridge','Queens lunch','Tacos & truffles','Lunch and Belmont','After the matinee','Harlem treats','A Hudson River walk','Skip the long lines'];
 const cash=n=>'$'+n.toFixed(2).replace(/\.00$/,'');
 const key='nyc-food-order-v1';
 let basket={},day=0,kind='All',cap=0,veggie=false,selected=false,top=false;
@@ -584,13 +583,7 @@ style.textContent=`
 @media(max-width:600px){.mapwrap:has(.tour.on){height:85svh}.mapwrap .tour.on{max-height:66%}.tour .tph.on{display:none}.tour .nav{padding:6px 8px}.tour .nav button{min-height:44px}}
 `;
 document.head.append(style);
-const intro=`<section class="eats mini"><div class="kicker">Dec 25 · Peter Pan arrival</div>
-<div class="boarding"><b>10:50 AM</b><span>Port Authority Bus Terminal. Collect your bag and follow subway signs toward Times Sq–42 St.</span>
-<b>11:10 AM</b><span>Take the uptown 1 local toward Van Cortlandt Park to 125 St at Broadway. Allow extra time for the passage and luggage. <a href="https://www.mta.info/" target="_blank" rel="noopener">MTA status</a></span>
-<b>12 PM</b><span>Home target. Drop the suitcase, change and relax. Call <a href="tel:+12129610300">La Salle</a> or <a href="tel:+16466827645">314</a> for lunch.</span>
-<b>12:40 PM</b><span>Eat on Broadway near home or bring lunch back. Holiday hours are unconfirmed. Pack a sandwich in case both close.</span>
-<b>2 PM</b><span>Target departure for Midtown. A 4 PM show would require a ticket and a 3 PM arrival. If the bus runs late, take the free lights walk instead.</span></div>
-<a href="https://www.rockettes.com/christmas/calendar/" target="_blank" rel="noopener">Check show tickets</a> · <a href="https://www.google.com/maps/dir/?api=1&origin=Port+Authority+Bus+Terminal+NYC&destination=125th+Street+and+Broadway+Manhattan+NY&travelmode=transit" target="_blank" rel="noopener">Transit directions</a></section>`;
+const intro='<section class="eats mini"><b>Dec 25 · Dinner near home</b><p>Skip the shopping loop. Call before heading to a restaurant. Christmas hours can change.</p></section>';
 const tags={'Cake':'#c54b73','Chicken burgers':'#bf5320','Cocoa':'#a94c29','Ice cream':'#7463ae','Bakery':'#d5911c'};
 const disclaimer='Prices are per listed order before any extra tax or tip. Online prices can differ. ~ means a planning estimate. Ratings and review counts are local listing snapshots from Dec 22, 2026. Confirm holiday hours, ingredients and shared cooking surfaces.';
 function buttons(p){

@@ -1,0 +1,58 @@
+#pocket,.pathSheet{font:15px/1.42 Inter,system-ui,sans-serif;color:#132941;background:#f2f5f7;text-align:left;overflow-wrap:anywhere}
+#pocket{--navy:#102940;position:relative}
+#pocket:not(.pkFull)~.mapgrid,#pocket:not(.pkFull)~.hero,#pocket:not(.pkFull)~.shots,#pocket:not(.pkFull)~.tl{display:none}
+#pocket .pkBar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;max-width:950px;margin:auto;padding:10px 14px;background:#f2f5f7;position:sticky;top:0;z-index:20}
+#pocket button[data-pk],#pkDate,.pathSheet button,#pocket .pkLine a,.pathSheet .pkBlue,#pocket .pkHome{
+ display:inline-flex;justify-content:center;align-items:center;min-height:46px;cursor:pointer;background:white;color:#132941;font:700 14px/1.3 system-ui;border:1px solid #c5d0da;border-radius:12px;padding:9px;text-decoration:none;text-align:center;min-width:0;max-width:100%}
+#pkDate{font-size:16px;display:block;width:100%;padding:6px}
+#pocket .pkGold,.pathSheet .pkGold{background:#ffcf48!important;color:#14253b!important;border-color:#e7b624!important}
+#pocket .pkBlue,.pathSheet .pkBlue{background:#075cb5!important;color:#fff!important;border-color:#075cb5!important}
+.pkBody{max-width:720px;margin:auto;padding:0 14px 40px}
+.pkNext,.pkTonight{border-radius:18px;padding:16px;color:white;background:var(--navy);margin:4px 0 16px;box-shadow:0 4px 12px #152a4115}
+.pkTonight{background:#e0eceb;color:#133f37;border:1px solid #badcd6;box-shadow:none}
+.pkTonight p,.pkNext p,.pathSheet p{margin:6px 0 10px;line-height:1.45;font-size:14px}
+#pocket .pkNext h2{color:white;font:750 25px/1.16 Inter,system-ui;margin:5px 0 13px;letter-spacing:-.6px}
+.pkLabel{color:#ffdb73;font-weight:750;font-size:13px;text-transform:uppercase;letter-spacing:.6px}
+.pkLine{display:grid;grid-template-columns:1.3fr 1fr;gap:8px}
+.pkNear{border-bottom:1px solid #42617f;padding:12px 0}
+.pkNear a,.pkLeg a{color:#c0e2ff;font-weight:650;text-underline-offset:3px;font-size:14px}
+.pkNear small{display:block;color:#deebfb;margin-top:5px;font-size:12px}
+.pkLeg{padding:10px 0 2px}
+.pkBody summary{font-weight:650;cursor:pointer;padding:11px 0}
+.pkBody .progressBtns button{min-height:44px;flex:1}
+.pkNext .progressBtns{margin:12px 0 4px}
+.pkNext .localStop{margin:10px 0 0}
+.pkNext .waitNote{color:#e5ebf4}
+.pkHeading{display:flex;align-items:center;justify-content:space-between;margin:14px 0 9px}
+.pkHeading b{font-size:19px}
+.pkRow{border:1px solid #d6e1eb;border-radius:14px;background:white;display:grid;grid-template-columns:1fr auto;align-items:center;margin:7px 0;min-width:0}
+.pkRow.picked{border-color:#3e83c2;box-shadow:inset 3px 0 #1561ae}
+#pocket .pkRow button[data-pk]{border:0;text-align:left;justify-content:flex-start;gap:10px;background:none;padding:13px 10px}
+.pkRow button span{display:grid;place-items:center;background:#e4eef6;color:#174769;border-radius:50%;width:30px;height:30px;flex:none}
+.pkRow small{display:block;font-weight:500;color:#526a80;margin-top:3px}
+.pkRow a,.pathSheet a{color:#005da8;font-weight:700;font-size:14px;padding:12px;text-underline-offset:3px}
+.pkRow details{grid-column:1/-1;padding:0 12px;font-size:13px}
+.pkRow details a{display:block}
+dialog.pathSheet{color-scheme:light;box-sizing:border-box;width:min(96vw,520px);max-height:88dvh;inset:0;margin:auto;border:0;border-radius:20px;padding:0;overscroll-behavior:contain}
+.pathSheet::backdrop{background:#071b32ac}
+.pathSheet header{display:flex;align-items:center;justify-content:space-between;background:#102940;color:white;padding:10px 16px;position:sticky;top:0;z-index:2;font-size:18px}
+.pathSheet header button{width:46px}
+.sheetBody{padding:15px 16px max(20px,env(safe-area-inset-bottom))}
+.sheetBody>button{width:100%}
+.sheetBody h3{font-size:18px;color:#183454;margin:16px 0 10px}
+.sheetBody section{padding:14px;margin:10px 0;border:1px solid #d1dce6;background:white;border-radius:12px}
+.sheetBody section a.pkBlue{display:flex;width:100%}
+.sheetBody summary{cursor:pointer;font-weight:700;color:#005da8}
+.sheetBody a{padding:0}
+@media(max-width:800px){
+ #pocket .pkBar{grid-template-columns:1fr 1fr;gap:6px;padding:9px 12px}
+ #pocket .pkBody{padding:0 12px 32px}
+ .sign .top{padding:9px 14px}.sign h1{font-size:22px}.sign #sub,.sign .count,.sign .tabs .b{display:none}
+ .sign .tabs a{font-size:14px;min-height:40px;padding:6px 10px;white-space:nowrap}
+ .sign .tabs{padding:0 8px}.sign .rule{margin:0}
+ body:has(>#pocket) >header .figs,body:has(>#pocket) >header .crumbs,body:has(>#pocket) >header .crumbs+.wrap{display:none}
+ body:has(>#pocket) >header .top{padding:12px 14px}body:has(>#pocket) >header h1{font-size:19px}
+ #pocket .pkBar{box-shadow:0 3px 4px #13294109}
+ #pocket .pkLine{grid-template-columns:1.2fr 1fr}
+}
+@media(max-width:360px){#pocket button[data-pk],#pocket .pkLine a{font-size:13px;padding:6px}#pkDate{font-size:14px}}

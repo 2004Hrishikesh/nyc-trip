@@ -1840,7 +1840,7 @@ window.TRIP = (() => {
     st.routeRevision=16;
     return st;
   }
-  function migrate(st,uid){
+  function migrate19(st,uid){
     migratePrevious(st,uid);
     if(st.crowds===18 && !st.bull19){
       const bull=days[1].stops.find(x=>x.wiki==='Charging_Bull');
@@ -1865,7 +1865,7 @@ window.TRIP = (() => {
     st.crowds=18;
     return st;
   }
-  const begin=(state,d)=>state.starts?.[d] ?? (state.planVer===9?days[d]?.beg:state.planVer===8?(d===0?525:days[d]?.beg):null) ?? state.beg;
+  const begin=(state,d)=>state.starts?.[d] ?? (state.planVer===9?activeDays[d]?.beg:state.planVer===8?(d===0?525:days[d]?.beg):null) ?? state.beg;
   const deadline=s=>s.lock ?? (s.target?s.at:null);
   const late=(s,t)=>deadline(s)!=null && Math.round(t)>deadline(s);
   /* Same rules as the main page's day check. */
@@ -1880,6 +1880,33 @@ window.TRIP = (() => {
     if (home && st.length) { legs[li].dep = t; t += legs[li].t }
     return { st, legs, arr, home, end: st.length ? t : begin(state,d), walk: legs.reduce((a, l) => a + l.w, 0) };
   }
-  function seedStops(uid) { const out = []; days.forEach((d, i) => d.stops.forEach(s => out.push({ id: uid(), day: i, src: '', ...s }))); return out }
-  return { begin, deadline, late, days, seedStops, computeDay, hav, along, migrate, FILM, START, BEGIN: H(9) };
+  function seedStops(uid) { const out = []; activeDays.forEach((d, i) => d.stops.forEach(s => out.push({ id: uid(), day: i, src: '', ...s }))); return out }
+  const christmas={...days[0],beg:H(19),title:'Christmas · Warm up and head home',
+    weather:'Cold evening · 1–4°C',crowd:'Very busy outside',
+    blurb:'Already cold? Go straight home. Only stop at Grand Central if you are close. No shops, queues or tickets required.',
+    advice:'Tonight is optional. Warm up inside Grand Central and use the lower-level washrooms. Keep Rockefeller and Fifth Avenue for Dec 30. Tomorrow still starts at 9 AM.',
+    guide:'<div class="localPlan"><b>Already out?</b><p>Use directions from your location. Skip the detour if your ride home is easier. The tree is lit all Christmas Day, so there is no rush.</p><a href="https://grandcentralterminal.com/about/" target="_blank" rel="noopener">Terminal info</a></div>',
+    stops:[{name:'Grand Central Terminal',lat:40.7527,lng:-73.9772,kind:'Indoor break',mins:25,flex:true,at:0,
+      desc:'Main Concourse, information clock and constellation ceiling. No shopping required.',
+      tip:'Only if nearby. Follow the signs to the lower Dining Concourse for public restrooms. Head home when ready.',
+      wiki:'Grand_Central_Terminal',photo:'Look up at the painted ceiling from the Main Concourse.'}]};
+  const activeDays=[christmas,...days.slice(1)];
+  activeDays[5].advice='Catch the Christmas sights you skipped. See the Empire State Building from Fifth near the library, then Radio City, Saks windows and the Rockefeller tree in the evening.';
+  function migrate(st,uid=()=> 'n'+Math.random().toString(36).slice(2)){
+    migrate19(st,uid);
+    if(st.evening20||st.start!==START||!Array.isArray(st.stops))return st;
+    const drop=x=>x.day===0&&!x.done&&x.lock==null&&!x.src&&x.retryFrom==null&&days[0].stops.some(o=>o.name===x.name&&o.lat===x.lat&&o.lng===x.lng);
+    const first=st.stops.filter(x=>x.day===0);
+    if(first.some(drop)){
+      st.stops=st.stops.filter(x=>!drop(x));
+      if(first.every(x=>drop(x)||x.done)&&!first.some(x=>x.name===christmas.stops[0].name)){
+        const at=st.stops.findIndex(x=>x.day>0);
+        st.stops.splice(at<0?st.stops.length:at,0,{...christmas.stops[0],id:uid(),day:0,src:''});
+      }
+      delete st.retryUndo;delete st.retryNotice;
+    }
+    st.evening20=true;
+    return st;
+  }
+  return { begin, deadline, late, days:activeDays, seedStops, computeDay, hav, along, migrate, FILM, START, BEGIN: H(9) };
 })();
