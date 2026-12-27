@@ -81,7 +81,7 @@ section{padding-block:26px}section[hidden]{display:none}
 <style>.seg{display:flex;gap:8px;overflow-x:auto;padding:12px 0 4px;scrollbar-width:none}.seg button{flex:none;min-height:52px;padding:0 18px;border:0;border-radius:26px;background:var(--soft);font-weight:700}.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}</style>
 <section id="v-eat" hidden><div class="w">
  <h2>Food that works for all three</h2>
- <p class="mute">All 4 stars or more, 1,000 reviews or more.</p>
+ <p class="mute">Meals are all 4 stars or more, with 1,000 reviews or more. Desserts are your picks.</p>
  <button class="b k" id="dice" style="margin-top:14px">Pick for us</button><div id="picked" aria-live="polite"></div>
  <div class="seg" id="eatseg"></div><ul class="list eat" id="eatlist"></ul>
 </div></section>
@@ -125,7 +125,7 @@ form{display:grid;gap:12px;margin-top:10px}label{display:grid;gap:5px;font-weigh
  <a href="#more"><svg viewBox="0 0 32 32"><path d="M4 8h24M4 16h24M4 24h24"/></svg>More</a>
 </div></nav>
 
-<script src="plan.js?v=3"></script>
+<script src="plan.js?v=4"></script>
 <script>{
 const {DAYS,EAT,WARM,WC,NIGHTS,INFO,CHECKED}=window.NYC,$=s=>document.querySelector(s),esc=t=>String(t??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 /* saved on this phone only */
@@ -149,7 +149,7 @@ const here=()=>{if(gps)return{...gps,n:'you'};const i=nextI();return DAYS[D].sto
 const near=(L,n)=>{const h=here();return L.map(x=>({...x,w:walk(h,x)})).sort((a,b)=>a.w-b.w).slice(0,n)};
 const go=(x,mode='walking')=>`<a class="b nav" target="_blank" rel="noopener" href="${dir(x,mode)}" aria-label="Directions to ${esc(x.n)}">Go${x.w?`<br>${x.w>45?'far':x.w+' min'}`:''}</a>`;
 const open=x=>!(x.shut||[]).includes(DAYS[D].date);
-const eatRow=x=>`<li>${go(x,x.w>25?'transit':'walking')}<h3>${esc(x.n)}</h3><p class="sm mute">${x.r} stars, ${x.c.toLocaleString("en-US")} reviews · ${esc(x.price)}</p><p><b>Veg</b> ${esc(x.veg)}</p><p><b>Chicken</b> ${esc(x.chicken)}</p><p class="sm mute">${open(x)?esc(x.hours):"Closed on this day"}</p></li>`;
+const eatRow=x=>`<li>${go(x,x.w>25?'transit':'walking')}<h3>${esc(x.n)}</h3><p class="sm mute">${x.r} stars, ${x.c.toLocaleString("en-US")} reviews${x.sweet?"":" · "+esc(x.price)}</p>${x.sweet?`<p><b>Get</b> ${esc(x.get)}</p>`:`<p><b>Veg</b> ${esc(x.veg)}</p><p><b>Chicken</b> ${esc(x.chicken)}</p>`}<p class="sm mute">${open(x)?esc(x.hours):"Closed on this day"}</p></li>`;
 const warmRow=x=>`<li>${go(x,x.w>25?'transit':'walking')}<h3>${esc(x.n)}</h3><p class="sm mute">${esc([x.addr,x.hours].filter(Boolean).join(' · '))}</p>${x.tip?`<p>${esc(x.tip)}</p>`:''}</li>`;
 
 function drawDays(){$('#dayrow').innerHTML=DAYS.map((d,i)=>`<button data-day="${i}" aria-pressed="${i===D}" aria-label="${d.wd} ${d.short}: ${esc(d.name)}"><span class="dot" style="--c:${d.c};--on:${d.on}">${d.num}</span>${d.wd}</button>`).join('');$('#dayrow [aria-pressed=true]')?.scrollIntoView({inline:'center',block:'nearest'})}
@@ -169,7 +169,7 @@ function drawNow(){
  drawNear()}
 function drawNear(){document.querySelectorAll('[data-sos]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.sos===sos));
  if(!sos){$('#near').innerHTML='';return}
- const L={cold:WARM,wc:WC,eat:EAT}[sos],r=sos==='eat'?eatRow:warmRow;
+ const L={cold:WARM,wc:WC,eat:EAT.filter(x=>!x.sweet&&open(x))}[sos],r=sos==='eat'?eatRow:warmRow;
  $('#near').innerHTML=`<p class="mute sm" style="margin-top:14px">Closest to ${gps?'where you are':esc(here().n)}. Walking times are estimates.</p>${gps?'':'<button class="b" data-gps style="margin-top:8px">Use where I am now</button>'}<ul class="list ${sos==='eat'?'eat':''}">${near(L,3).map(r).join('')}</ul>`}
 function drawPlan(){const d=DAYS[D],n=nextI();let h=`<div class="hd"><span class="dot">${d.num}</span><div><h2>${esc(d.name)}</h2><p class="mute">${d.wd} ${d.short} · leave home ${clk(d.leave)}</p></div></div><p class="wx">${esc(d.wx)}</p><button class="b" data-map2>${mapOn?"Hide":"Show"} sketch map</button><div id="sk"></div>`;
  /* split the day into walks: each opens in Google Maps as ONE trip */
@@ -183,7 +183,7 @@ function sketch(){if(!mapOn)return;const d=DAYS[D],P=d.stops.map(s=>[mx(s.lng),m
 /* audio: the phone reads the next stop aloud */
 let talk=false;const say=()=>{const y=window.speechSynthesis,d=DAYS[D],i=nextI(),s=d.stops[i];if(!y)return;y.cancel();const w=t=>t.replace(/\bSt\b(?=-|,| |$|\.)/g,'Street').replace(/\bAvs?\b/g,'Avenue').replace(/\bmin\b/g,'minutes').replace(/\bPl\b/g,'Place');const t=s?`Next: ${s.n}. ${w(s.how||(i?'Walk there, about '+walk(d.stops[i-1],s)+' minutes':''))}. ${w(s.do)}`:`Day done. Tonight: ${d.night}`;const m=new SpeechSynthesisUtterance(t);m.lang='en-US';m.rate=.95;m.onstart=()=>{$('#say').textContent='Stop'};m.onend=m.onerror=()=>{const b=$('#say');if(b)b.textContent='Read it to me'};y.speak(m)};
 function drawEat(){const A=['Near next stop',...new Set(EAT.map(x=>x.area))];if(!A.includes(S.eat))S.eat=A[0];$('#eatseg').innerHTML=A.map(a=>`<button data-area="${esc(a)}" aria-pressed="${a===S.eat}">${esc(a)}</button>`).join('');
- $('#eatlist').innerHTML=(S.eat===A[0]?near(EAT,8):EAT.filter(x=>x.area===S.eat)).map(eatRow).join('')}
+ $('#eatlist').innerHTML=(S.eat===A[0]?near(EAT.filter(x=>!x.sweet),8):EAT.filter(x=>x.area===S.eat)).map(eatRow).join('')}
 function drawWarm(){document.querySelectorAll('[data-w]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.w===S.w));$('#wlist').innerHTML=near(S.w==='wc'?WC:WARM,12).map(warmRow).join('')}
 const nightRow=x=>`<li>${go(x,'transit')}<h3>${esc(x.n)}</h3><p class="sm mute">${esc([x.area,x.hours,x.cost].filter(Boolean).join(' · '))}</p><p>${esc(x.why)}</p></li>`;
 $('#morebox').innerHTML=`<details><summary>Warm, social nights</summary><div><p class="mute">Bring physical ID, all three of you. Be easy to talk to, buy your own round, take no for an answer.</p><ul class="list">${NIGHTS.map(nightRow).join('')}</ul></div></details>`+INFO.more.map(m=>`<details><summary>${esc(m.t)}</summary><div><ul class="p">${m.l.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></details>`).join('');
@@ -225,7 +225,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  else if(x.map){S.map=x.map;save();draw()}
  else if(x.w){S.w=x.w;save();drawWarm()}
  else if('gps'in x){const no=()=>{b.textContent='Location is off. Using your next stop.'};b.textContent='Finding you';if(!navigator.geolocation)return no();navigator.geolocation.getCurrentPosition(p=>{const g={lat:p.coords.latitude,lng:p.coords.longitude};if(dist(g,DAYS[0].stops[0])>6e4)return no();gps=g;draw()},no,{enableHighAccuracy:true,timeout:12000})}
- else if(b.id==='dice'){const L=near(EAT.filter(x=>open(x)&&!(x.eve&&ny().m<1080)),4);const p=L[Math.floor(Math.random()*L.length)];$('#picked').innerHTML=`<ul class="list eat">${eatRow(p)}</ul>`}
+ else if(b.id==='dice'){const L=near(EAT.filter(x=>!x.sweet&&open(x)&&!(x.eve&&ny().m<1080)),4);const p=L[Math.floor(Math.random()*L.length)];$('#picked').innerHTML=`<ul class="list eat">${eatRow(p)}</ul>`}
  else if(x.act){const n=nextI(),st=DAYS[D].stops;if(x.act==='done')S.done[id(D,n)]=1;if(x.act==='jump')for(let i=n;i<+x.j;i++)S.done[id(D,i)]=1;if(x.act==='back'){const k=n<0?st.length-1:n-1;if(k>=0)delete S.done[id(D,k)]}if(x.act==='reset')st.forEach((_,i)=>delete S.done[id(D,i)]);gps=null;save();draw();if(x.act!=='reset')scrollTo(0,0);if(x.act==='done'&&talk)say()}
  else if(b.id==='say'){const y=window.speechSynthesis;if(y.speaking){y.cancel();talk=false;b.textContent='Read it to me'}else{talk=true;say()}}
  else if('map2'in x){mapOn=!mapOn;drawPlan()}
