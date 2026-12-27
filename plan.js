@@ -252,7 +252,7 @@ window.NYC={
    "num": 3,
    "c": "#00803a",
    "on": "#fff",
-   "name": "The Met, Madame Tussauds, Broadway",
+   "name": "The Met, dinosaurs, Broadway",
    "leave": "8:50",
    "wx": "Rain, 46°F, gusts to 45 mph",
    "wear": "Today wear the rain shell, not the overcoat. Hoodie or fleece under it. Leave the umbrella, it will flip.",
@@ -276,7 +276,7 @@ window.NYC={
      "lat": 40.7794,
      "lng": -73.9632,
      "t": "10:55",
-     "m": 140,
+     "m": 130,
      "do": "A real Egyptian temple, knights on horses, Van Gogh, Greek gods. Do those four and leave.",
      "q": "The Metropolitan Museum of Art, 1000 5th Ave, New York",
      "key": true,
@@ -288,62 +288,43 @@ window.NYC={
      "n": "Lunch: Shake Shack",
      "lat": 40.779,
      "lng": -73.955,
-     "t": "13:30",
+     "t": "13:15",
      "m": 40,
      "do": "Shroom Burger for the vegetarian, chicken sandwich for you two.",
      "q": "Shake Shack, 154 E 86th St, New York",
-     "cost": "About $16"
+     "cost": "About $16",
+     "skip": "Want dessert? Glace, 1266 Madison Ave, does the marshmallow hot chocolate. Only if the line is short."
     },
     {
-     "n": "Glace hot chocolate",
-     "lat": 40.7838,
-     "lng": -73.9569,
-     "t": "14:20",
-     "m": 30,
-     "do": "The famous one with torched marshmallow round the rim. Open to 9.",
-     "q": "Glace, 1266 Madison Ave, New York",
-     "skip": "Line over 30 min in the rain? Levain at 1484 3rd Ave has giant warm cookies."
-    },
-    {
-     "n": "Grand Central",
-     "lat": 40.7527,
-     "lng": -73.9772,
-     "t": "15:20",
-     "m": 25,
-     "do": "Star ceiling, then whisper into opposite corners by the Oyster Bar.",
-     "q": "Grand Central Terminal, New York",
-     "how": "6 from 86 St to Grand Central",
-     "cost": "Free"
-    },
-    {
-     "n": "Madame Tussauds",
-     "lat": 40.7565,
-     "lng": -73.9884,
-     "t": "16:00",
-     "m": 90,
-     "do": "Over 200 wax celebrities across nine floors. Daft, warm and great for photos.",
-     "q": "Madame Tussauds, 234 W 42nd St, New York",
+     "n": "Dinosaurs: Natural History Museum",
+     "lat": 40.7813,
+     "lng": -73.974,
+     "t": "14:25",
+     "m": 125,
+     "do": "Giant dinosaur skeletons on floor 4, then the 94-foot blue whale. Go up first and work down.",
+     "q": "American Museum of Natural History, 200 Central Park West, New York",
      "key": true,
-     "how": "7 from Grand Central to Times Sq-42 St",
-     "cost": "From $34 online, $44 at the door",
-     "skip": "Open to 10 PM. No Gatsby tickets? Come back later and take your time."
+     "how": "M86 bus across the park to Central Park West, then walk 5 min",
+     "cost": "$30 student, $37 adult",
+     "skip": "Open to 8 PM. Book a timed ticket on amnh.org."
     },
     {
      "n": "Dinner: Junior’s",
      "lat": 40.7583,
      "lng": -73.9866,
-     "t": "17:40",
-     "m": 50,
+     "t": "17:10",
+     "m": 75,
      "do": "Grilled cheese or eggs for the vegetarian, chicken or turkey for you two. Split one cheesecake.",
      "q": "Junior's Restaurant, 1515 Broadway, New York",
-     "cost": "$18 to $25"
+     "cost": "$18 to $25",
+     "how": "C from 81 St to 42 St"
     },
     {
      "n": "The Great Gatsby on Broadway",
      "lat": 40.7634,
      "lng": -73.9833,
-     "t": "18:45",
-     "m": 165,
+     "t": "18:40",
+     "m": 170,
      "do": "Curtain at 7. Huge 1920s party set, jazz and big dance numbers. Get there 20 minutes early.",
      "q": "Broadway Theatre, 1681 Broadway, New York",
      "key": true,
@@ -363,7 +344,7 @@ window.NYC={
     }
    ],
    "night": "Next door bars on St Marks Place stay open late. Go home on the D from Broadway-Lafayette.",
-   "planB": "No Gatsby tickets? Try the TKTS booth at 47th St, or the Book of Mormon rush on TodayTix at 9 AM. Prefer dinosaurs to art? Swap the Met for the Natural History museum."
+   "planB": "No Gatsby tickets? Try the TKTS booth at 47th St, or the Book of Mormon rush on TodayTix at 9 AM. Tired of museums? Drop the dinosaurs and go to Madame Tussauds, open to 10 PM."
   },
   {
    "date": "2026-12-29",
@@ -629,11 +610,22 @@ window.NYC={
      "skip": "Paid for Edge already? Skip it and go straight to 34th St. Book ahead."
     },
     {
+     "n": "Grand Central",
+     "lat": 40.7527,
+     "lng": -73.9772,
+     "t": "11:50",
+     "m": 20,
+     "do": "Star ceiling, then whisper into opposite corners by the Oyster Bar.",
+     "q": "Grand Central Terminal, New York",
+     "cost": "Free",
+     "skip": "The deck entrance is inside this building."
+    },
+    {
      "n": "Empire State Building and Macy’s",
      "lat": 40.7484,
      "lng": -73.9857,
-     "t": "12:00",
-     "m": 40,
+     "t": "12:25",
+     "m": 20,
      "do": "Look up from 34th St, see the gold lobby, thaw in Macy’s.",
      "q": "Empire State Building, New York",
      "key": true,
@@ -824,7 +816,7 @@ window.NYC={
    "num": 8,
    "c": "#55575a",
    "on": "#fff",
-   "name": "MoMA, then the New Jersey skyline",
+   "name": "MoMA, New Jersey skyline, Tussauds",
    "leave": "11:00",
    "wx": "Clear, 42°F",
    "wear": "Overcoat, hoodie, gloves. Check the forecast on Thursday.",
@@ -869,14 +861,26 @@ window.NYC={
      "skip": "No toilet confirmed there, so go at Port Authority."
     },
     {
+     "n": "Madame Tussauds",
+     "lat": 40.7565,
+     "lng": -73.9884,
+     "t": "18:05",
+     "m": 90,
+     "do": "Over 200 wax celebrities across nine floors. Daft, warm and great for photos.",
+     "q": "Madame Tussauds, 234 W 42nd St, New York",
+     "key": true,
+     "how": "Bus back to Port Authority. It is one block away on 42nd St",
+     "cost": "From $34 online, $44 at the door",
+     "skip": "Open to 10 PM. Buy online, it is $10 cheaper."
+    },
+    {
      "n": "Dinner: Bareburger",
      "lat": 40.7607,
      "lng": -73.9903,
-     "t": "18:00",
+     "t": "19:45",
      "m": 70,
      "do": "Black bean burger for the vegetarian, chicken for you two.",
      "q": "Bareburger, 366 W 46th St, New York",
-     "how": "Bus back, or the ferry from Port Imperial to W 39th St, about $11",
      "cost": "About $18"
     },
     {
@@ -2104,10 +2108,23 @@ window.NYC={
     ]
    },
    {
-    "t": "Is Staten Island worth it?",
+    "t": "Do I need my passport?",
     "l": [
-     "For the ferry, yes. It is free and passes the Statue.",
-     "For a day out, no. The outlet mall by the dock was mostly empty at last report. Ride over, look, ride back."
+     "Not a US citizen? US law says anyone 18 or over must carry proof of registration at all times. For most visitors and students that is a printed I-94, free at i94.cbp.dhs.gov.",
+     "For bars, New York accepts a US or Canadian driver’s license, or a passport from any country.",
+     "So with a US license: carry that and the I-94 printout. Leave the passport locked at home.",
+     "No US license? Bring the passport on bar nights, in a zipped inside pocket.",
+     "Keep a photo of the passport and visa on your phone. A foreign license or student ID may be refused at the door."
+    ]
+   },
+   {
+    "t": "Staten Island, after the ferry",
+    "l": [
+     "Winter Lantern Festival at Snug Harbor: hundreds of giant glowing lanterns, 5 to 10 PM, last entry 9. From $18. Runs to Jan 10, but check Wed Dec 30.",
+     "Get there: free ferry, then the S40 bus or a short cab to 1000 Richmond Terrace.",
+     "Denino’s, 524 Port Richmond Ave: famous thin pizza, 4.6 stars. Cheese pie works for all three.",
+     "Fort Wadsworth: old fort under the giant Verrazzano Bridge. Day only, no toilets.",
+     "Best swap: do the lanterns on Saturday night in place of Tussauds."
     ]
    },
    {
@@ -2115,13 +2132,14 @@ window.NYC={
     "l": [
      "Rockefeller rink, Sunday about 3:15 PM.",
      "Great Gatsby $45 lottery at rush.telecharge.com, for Monday. Closes Sunday at 3 PM.",
-     "Madame Tussauds, Monday 4 PM. $10 cheaper online.",
+     "Natural History Museum, Monday about 2:20 PM.",
      "Museum of Ice Cream, Friday 2:15 PM.",
      "Comedy Cellar, Friday, the show nearest 7:30 PM.",
      "Edge, Tuesday 3:15 PM.",
      "Rangers v Red Wings, Tuesday 7 PM.",
      "SUMMIT One Vanderbilt, Thursday 10:15 AM.",
-     "House of Yes, Saturday 10 PM. New Year’s Eve party, if you want one."
+     "House of Yes, Saturday 10 PM. New Year’s Eve party, if you want one.",
+     "Madame Tussauds, Saturday 6 PM. $10 cheaper online."
     ]
    },
    {
