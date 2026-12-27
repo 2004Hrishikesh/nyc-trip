@@ -285,26 +285,25 @@ window.NYC={
      "skip": "Open 10 to 5. NY, NJ and CT students pay what they want."
     },
     {
-     "n": "Lunch: Shake Shack",
-     "lat": 40.779,
-     "lng": -73.955,
-     "t": "13:15",
-     "m": 40,
-     "do": "Shroom Burger for the vegetarian, chicken sandwich for you two.",
-     "q": "Shake Shack, 154 E 86th St, New York",
-     "cost": "About $16",
-     "skip": "Want dessert? Glace, 1266 Madison Ave, does the marshmallow hot chocolate. Only if the line is short."
+     "n": "Lunch: Jacob’s Pickles",
+     "lat": 40.7912,
+     "lng": -73.969,
+     "t": "13:35",
+     "m": 45,
+     "do": "Mac and cheese for the vegetarian, big fried chicken biscuits for you two. Proper comfort food.",
+     "q": "Jacob's Pickles, 680 Columbus Ave, New York",
+     "how": "M86 bus across the park to Columbus Ave, then walk 7 min up",
+     "cost": "About $24"
     },
     {
      "n": "Dinosaurs: Natural History Museum",
      "lat": 40.7813,
      "lng": -73.974,
-     "t": "14:25",
-     "m": 125,
+     "t": "14:40",
+     "m": 110,
      "do": "Giant dinosaur skeletons on floor 4, then the 94-foot blue whale. Go up first and work down.",
      "q": "American Museum of Natural History, 200 Central Park West, New York",
      "key": true,
-     "how": "M86 bus across the park to Central Park West, then walk 5 min",
      "cost": "$30 student, $37 adult",
      "skip": "Open to 8 PM. Book a timed ticket on amnh.org."
     },
@@ -427,14 +426,14 @@ window.NYC={
      "skip": "If you cannot see the top of the tower from the street, do not pay."
     },
     {
-     "n": "Dinner: Shake Shack, Herald Square",
-     "lat": 40.7514,
-     "lng": -73.9879,
+     "n": "Dinner: Turco",
+     "lat": 40.7592,
+     "lng": -73.9918,
      "t": "17:15",
-     "m": 50,
-     "do": "Shroom Burger for the vegetarian, chicken sandwich for you two. Five minutes from the Garden.",
-     "q": "Shake Shack, 1333 Broadway, New York",
-     "cost": "About $16"
+     "m": 45,
+     "do": "Falafel plate for the vegetarian, chicken kebab or shawarma for you two. Warm, with rice and salad.",
+     "q": "Turco Mediterranean Grill, 604 9th Ave, New York",
+     "cost": "About $17"
     },
     {
      "n": "Madison Square Garden",
@@ -974,20 +973,6 @@ window.NYC={
   },
   {
    "area": "Downtown",
-   "n": "Shake Shack, Fulton Center",
-   "addr": "200 Broadway",
-   "q": "Shake Shack, 200 Broadway, New York",
-   "lat": 40.7105,
-   "lng": -74.009,
-   "r": 4.3,
-   "c": 5200,
-   "price": "About $16",
-   "hours": "10 AM to midnight",
-   "veg": "Shroom Burger or Veggie Shack",
-   "chicken": "Chicken sandwich"
-  },
-  {
-   "area": "Downtown",
    "n": "Xi’an Famous Foods",
    "addr": "45 Bayard St",
    "q": "Xi’an Famous Foods, 45 Bayard St, New York",
@@ -1013,20 +998,6 @@ window.NYC={
    "hours": "8 AM to 10 PM, Fri and Sat to 11",
    "veg": "Rogue Panda dan dan noodles",
    "chicken": "Jacob’s Pickles chicken"
-  },
-  {
-   "area": "DUMBO",
-   "n": "Shake Shack, DUMBO",
-   "addr": "2 Water St, Brooklyn",
-   "q": "Shake Shack, 2 Water St, Brooklyn, New York",
-   "lat": 40.7031,
-   "lng": -73.994,
-   "r": 4.3,
-   "c": 5308,
-   "price": "About $16",
-   "hours": "10 AM to 11 PM",
-   "veg": "Shroom Burger or Veggie Shack",
-   "chicken": "Chicken sandwich"
   },
   {
    "area": "Midtown",
@@ -1061,20 +1032,6 @@ window.NYC={
   },
   {
    "area": "Midtown",
-   "n": "Shake Shack, Grand Central",
-   "addr": "89 E 42nd St, lower level",
-   "q": "Shake Shack, 89 E 42nd St, lower level, New York",
-   "lat": 40.7526,
-   "lng": -73.9771,
-   "r": 4.2,
-   "c": 3172,
-   "price": "About $16",
-   "hours": "7:30 AM to 1 AM",
-   "veg": "Shroom Burger or Veggie Shack",
-   "chicken": "Chicken sandwich"
-  },
-  {
-   "area": "Midtown",
    "n": "Turco Mediterranean Grill",
    "addr": "604 9th Ave",
    "q": "Turco Mediterranean Grill, 604 9th Ave, New York",
@@ -1101,20 +1058,6 @@ window.NYC={
    "veg": "Falafel platter",
    "chicken": "Chicken over rice",
    "eve": 1
-  },
-  {
-   "area": "Penn, Hudson Yards",
-   "n": "Shake Shack, Herald Square",
-   "addr": "1333 Broadway",
-   "q": "Shake Shack, 1333 Broadway, New York",
-   "lat": 40.7514,
-   "lng": -73.9879,
-   "r": 4.4,
-   "c": 11762,
-   "price": "About $16",
-   "hours": "10 AM to 2 AM, Dec 31 to 9 PM",
-   "veg": "Shroom Burger or Veggie Shack",
-   "chicken": "Chicken sandwich"
   },
   {
    "area": "Penn, Hudson Yards",
@@ -1255,20 +1198,6 @@ window.NYC={
    "hours": "11 AM to midnight, Dec 31 to 3 PM",
    "veg": "Cactus and cheese tacos",
    "chicken": "Chicken tacos"
-  },
-  {
-   "area": "Upper East Side",
-   "n": "Shake Shack, 86th St",
-   "addr": "154 E 86th St",
-   "q": "Shake Shack, 154 E 86th St, New York",
-   "lat": 40.779,
-   "lng": -73.955,
-   "r": 4.3,
-   "c": 5220,
-   "price": "About $16",
-   "hours": "10 AM to 1 AM",
-   "veg": "Shroom Burger or Veggie Shack",
-   "chicken": "Chicken sandwich"
   },
   {
    "area": "The Village",
