@@ -105,7 +105,7 @@ window.NYC={
    "num": 2,
    "c": "#ff6319",
    "on": "#111",
-   "name": "Central Park, skating, dessert crawl",
+   "name": "Park, Madison Ave, skating, dessert crawl",
    "leave": "10:30",
    "wx": "Cloudy, 47°F. Rain likely tonight",
    "wear": "Overcoat by day. Take the rain shell in a bag for the evening.",
@@ -125,32 +125,42 @@ window.NYC={
      "cost": "Free"
     },
     {
-     "n": "Gapstow Bridge",
-     "lat": 40.7669,
-     "lng": -73.9738,
+     "n": "Madison Avenue",
+     "lat": 40.7716,
+     "lng": -73.9658,
      "t": "12:15",
-     "m": 20,
-     "do": "Stone bridge over the pond, inside the park at its south-east corner. Best skyline photo here.",
-     "q": "Gapstow Bridge, Central Park, New York",
-     "out": true,
+     "m": 40,
+     "do": "Ralph Lauren’s mansion at 72nd opens at noon. Then walk down past the most expensive shops in the city to 57th.",
+     "q": "Ralph Lauren, 888 Madison Ave, New York",
      "cost": "Free"
     },
     {
      "n": "Louis Vuitton, Dior, Tiffany",
      "lat": 40.7624,
      "lng": -73.9733,
-     "t": "12:45",
-     "m": 55,
+     "t": "13:05",
+     "m": 35,
      "do": "Louis Vuitton is at 6 E 57th, Dior at 23 E 57th. Tiffany and Bergdorf are round the corner. Looking is free.",
      "q": "Louis Vuitton, 6 E 57th St, New York",
+     "cost": "Free"
+    },
+    {
+     "n": "Gapstow Bridge",
+     "lat": 40.7669,
+     "lng": -73.9738,
+     "t": "13:50",
+     "m": 15,
+     "do": "Stone bridge over the pond, inside the park at its south-east corner. Best skyline photo here.",
+     "q": "Gapstow Bridge, Central Park, New York",
+     "out": true,
      "cost": "Free"
     },
     {
      "n": "Lunch: Melt Shop",
      "lat": 40.7609,
      "lng": -73.9826,
-     "t": "13:55",
-     "m": 50,
+     "t": "14:20",
+     "m": 35,
      "do": "Grilled cheese for the vegetarian. Chicken tenders or a chicken melt for you two.",
      "q": "Melt Shop, 135 W 50th St, New York",
      "cost": "About $15"
@@ -159,9 +169,9 @@ window.NYC={
      "n": "Skate under the Rockefeller tree",
      "lat": 40.7587,
      "lng": -73.9784,
-     "t": "15:00",
-     "m": 110,
-     "do": "One hour on the ice, then stay as the tree lights take over.",
+     "t": "15:05",
+     "m": 105,
+     "do": "One hour on the ice, then the tree lights. The tower above you, 30 Rock, is where Fallon and SNL are made.",
      "q": "The Rink at Rockefeller Center, New York",
      "key": true,
      "out": true,
@@ -199,11 +209,22 @@ window.NYC={
      "q": "RivaReno Gelato, 195 Spring St, New York"
     },
     {
+     "n": "Joe’s Pizza, Carmine St",
+     "lat": 40.7307,
+     "lng": -74.0022,
+     "t": "19:30",
+     "m": 20,
+     "do": "The Spider-Man pizza shop. One plain cheese slice each, folded in half.",
+     "q": "Joe's Pizza, 7 Carmine St, New York",
+     "cost": "About $5 a slice",
+     "skip": "Pepperoni is pork and beef. Cheese works for all three."
+    },
+    {
      "n": "Dinner: Mamoun’s",
      "lat": 40.7302,
      "lng": -74.0004,
-     "t": "19:25",
-     "m": 40,
+     "t": "19:55",
+     "m": 35,
      "do": "Falafel for the vegetarian, chicken kebab for you two. The shawarma is lamb.",
      "q": "Mamoun's Falafel, 119 MacDougal St, New York",
      "cost": "About $14"
@@ -219,22 +240,35 @@ window.NYC={
    "num": 3,
    "c": "#00803a",
    "on": "#fff",
-   "name": "The Met, hot chocolate, comedy",
-   "leave": "9:40",
+   "name": "Broadway show, the Met, hot chocolate",
+   "leave": "8:50",
    "wx": "Rain, 46°F, gusts to 45 mph",
    "wear": "Today wear the rain shell, not the overcoat. Hoodie or fleece under it. Leave the umbrella, it will flip.",
-   "warn": "85% rain and gusts to 45 mph. Everything today is indoors. Book the comedy show this morning.",
+   "warn": "85% rain and gusts to 45 mph. Almost all indoors. Bring student IDs, and be at the box office by 9:30.",
    "stops": [
+    {
+     "n": "Cheap Great Gatsby tickets",
+     "lat": 40.7634,
+     "lng": -73.9833,
+     "t": "9:25",
+     "m": 45,
+     "do": "Line up for tonight’s seats. The box office opens at 10. Two tickets a person, so two of you must line up.",
+     "q": "Broadway Theatre, 1681 Broadway, New York",
+     "key": true,
+     "how": "D from 125 St to 7 Av",
+     "cost": "$25 with student ID, $40 without",
+     "skip": "Never guaranteed. Try the $45 lottery first. It closes Sunday at 3 PM."
+    },
     {
      "n": "The Met",
      "lat": 40.7794,
      "lng": -73.9632,
-     "t": "10:20",
-     "m": 160,
+     "t": "10:55",
+     "m": 150,
      "do": "A real Egyptian temple, knights on horses, Van Gogh, Greek gods. Do those four and leave.",
      "q": "The Metropolitan Museum of Art, 1000 5th Ave, New York",
      "key": true,
-     "how": "M60 or M101 bus east on 125th to Lexington Av, then the 4, 5 or 6 to 86 St",
+     "how": "E from 7 Av to Lexington Av/53 St, then the 6 to 86 St",
      "cost": "$17 student, $30 adult",
      "skip": "Open 10 to 5. NY, NJ and CT students pay what they want."
     },
@@ -242,8 +276,8 @@ window.NYC={
      "n": "Lunch: Shake Shack",
      "lat": 40.779,
      "lng": -73.955,
-     "t": "13:10",
-     "m": 45,
+     "t": "13:40",
+     "m": 40,
      "do": "Shroom Burger for the vegetarian, chicken sandwich for you two.",
      "q": "Shake Shack, 154 E 86th St, New York",
      "cost": "About $16"
@@ -252,7 +286,7 @@ window.NYC={
      "n": "Glace hot chocolate",
      "lat": 40.7838,
      "lng": -73.9569,
-     "t": "14:10",
+     "t": "14:35",
      "m": 40,
      "do": "The famous one with torched marshmallow round the rim. Open to 9.",
      "q": "Glace, 1266 Madison Ave, New York",
@@ -262,8 +296,8 @@ window.NYC={
      "n": "Grand Central",
      "lat": 40.7527,
      "lng": -73.9772,
-     "t": "15:25",
-     "m": 45,
+     "t": "15:45",
+     "m": 35,
      "do": "Star ceiling, then whisper into opposite corners by the Oyster Bar.",
      "q": "Grand Central Terminal, New York",
      "how": "6 from 86 St to Grand Central",
@@ -273,8 +307,8 @@ window.NYC={
      "n": "Library and the Rose room",
      "lat": 40.7532,
      "lng": -73.9822,
-     "t": "16:20",
-     "m": 35,
+     "t": "16:30",
+     "m": 30,
      "do": "Looks like Hogwarts, warm and free. Shuts at 6.",
      "q": "New York Public Library, 476 5th Ave, New York",
      "cost": "Free"
@@ -284,28 +318,26 @@ window.NYC={
      "lat": 40.7583,
      "lng": -73.9866,
      "t": "17:20",
-     "m": 80,
+     "m": 70,
      "do": "Grilled cheese or eggs for the vegetarian, chicken or turkey for you two. Split one cheesecake.",
      "q": "Junior's Restaurant, 1515 Broadway, New York",
      "how": "7 from 5 Av to Times Sq-42 St",
      "cost": "$18 to $25"
     },
     {
-     "n": "Comedy Cellar",
-     "lat": 40.7303,
-     "lng": -74.0006,
-     "t": "19:30",
-     "m": 110,
-     "do": "Big names walk in unannounced. Best place in the city to be stuck in the rain.",
-     "q": "Comedy Cellar, 117 MacDougal St, New York",
+     "n": "The Great Gatsby on Broadway",
+     "lat": 40.7634,
+     "lng": -73.9833,
+     "t": "18:40",
+     "m": 170,
+     "do": "Curtain at 7. Huge 1920s party set, jazz and big dance numbers. Get there 20 minutes early.",
+     "q": "Broadway Theatre, 1681 Broadway, New York",
      "key": true,
-     "how": "A or C from 42 St to W 4 St",
-     "cost": "Cover plus two items",
-     "skip": "Sold out? Karaoke on W 32nd St."
+     "cost": "From $25"
     }
    ],
-   "night": "You are already on MacDougal St. Duck into any bar next door, then the A, C or D home.",
-   "planB": "Tired of art? Swap the Met for the dinosaur skeletons at the Natural History museum on the other side of the park."
+   "night": "Drinks near Times Square after the show, then the D home from 7 Av.",
+   "planB": "No Gatsby tickets? Try the TKTS booth at 47th St, or the Book of Mormon rush on TodayTix at 9 AM. Prefer dinosaurs to art? Swap the Met for the Natural History museum."
   },
   {
    "date": "2026-12-29",
@@ -421,7 +453,7 @@ window.NYC={
      "cost": "Free"
     }
    ],
-   "night": "Times Square after the game, then the A home from 42 St.",
+   "night": "Times Square after the game, then a slice at Joe’s, 1435 Broadway, open to 3 AM. A home from 42 St.",
    "planB": "Too windy for Edge? SUMMIT One Vanderbilt is the indoor one, with mirror rooms."
   },
   {
@@ -636,7 +668,7 @@ window.NYC={
    "num": 7,
    "c": "#8a5a2b",
    "on": "#fff",
-   "name": "Polar plunge, then the Whitney",
+   "name": "Polar plunge, the Whitney, comedy",
    "leave": "9:45",
    "wx": "Cloudy, 45°F",
    "wear": "Overcoat, hoodie, gloves.",
@@ -698,9 +730,21 @@ window.NYC={
      "q": "Whitney Museum, 99 Gansevoort St, New York",
      "cost": "Free",
      "skip": "Check whitney.org for the free ticket first."
+    },
+    {
+     "n": "Comedy Cellar",
+     "lat": 40.7303,
+     "lng": -74.0006,
+     "t": "19:15",
+     "m": 110,
+     "do": "Big names walk in unannounced. Book the show nearest 7:30.",
+     "q": "Comedy Cellar, 117 MacDougal St, New York",
+     "key": true,
+     "cost": "Cover plus two items",
+     "skip": "Sold out? Houston Hall has long shared tables and ping-pong."
     }
    ],
-   "night": "Houston Hall for long shared tables and ping-pong, or just go home and sleep.",
+   "night": "You finish on MacDougal St with bars on both sides. The D takes you straight home.",
    "planB": "Too hungover for the beach? Start at 3 with the Village and the Whitney."
   },
   {
@@ -1135,6 +1179,34 @@ window.NYC={
    "hours": "10 AM to 1 AM",
    "veg": "Shroom Burger or Veggie Shack",
    "chicken": "Chicken sandwich"
+  },
+  {
+   "area": "The Village",
+   "n": "Joe’s Pizza, Carmine St",
+   "addr": "7 Carmine St",
+   "q": "Joe's Pizza, 7 Carmine St, New York",
+   "lat": 40.7307,
+   "lng": -74.0022,
+   "r": 4.4,
+   "c": 10897,
+   "price": "About $5 a slice",
+   "hours": "10 AM to 3 AM or later",
+   "veg": "Cheese slice",
+   "chicken": "Cheese slice. Pepperoni is pork and beef"
+  },
+  {
+   "area": "Midtown",
+   "n": "Joe’s Pizza, Times Square",
+   "addr": "1435 Broadway",
+   "q": "Joe's Pizza, 1435 Broadway, New York",
+   "lat": 40.7547,
+   "lng": -73.987,
+   "r": 4.4,
+   "c": 28127,
+   "price": "About $5 a slice",
+   "hours": "10 AM to 3 AM or later",
+   "veg": "Cheese slice",
+   "chicken": "Cheese slice. Pepperoni is pork and beef"
   },
   {
    "area": "Desserts",
@@ -1854,6 +1926,24 @@ window.NYC={
     ]
    },
    {
+    "t": "Cheap Broadway tickets",
+    "l": [
+     "Great Gatsby: $25 student rush at 1681 Broadway from 10 AM, same day. $40 without ID.",
+     "SIX: $35 student rush from 10 AM. Book of Mormon: $53 on TodayTix at 9 AM.",
+     "TKTS booth at 47th St sells same-day seats at a discount. Open Mon to Wed 11 to 8, shut Thu Dec 31.",
+     "Most rush tickets are two per person. Holiday weeks sell out faster."
+    ]
+   },
+   {
+    "t": "Fallon, SNL and the Late Show",
+    "l": [
+     "Fallon and SNL are both made inside 30 Rock, 30 Rockefeller Plaza.",
+     "Neither is filming while you are here. Fallon’s last new show was Dec 17. SNL is due back Jan 23.",
+     "You can still see the studios on the NBC tour. About $48, daily 9 to 5.",
+     "The Late Show ended in May 2026. Its Ed Sullivan Theater is at 1697 Broadway, right by the Gatsby theatre."
+    ]
+   },
+   {
     "t": "Is Staten Island worth it?",
     "l": [
      "For the ferry, yes. It is free and passes the Statue.",
@@ -1861,10 +1951,11 @@ window.NYC={
     ]
    },
    {
-    "t": "Book these today",
+    "t": "Book these now",
     "l": [
-     "Rockefeller rink, for this afternoon.",
-     "Comedy Cellar, Monday, the show nearest 7:30 PM.",
+     "Rockefeller rink, Sunday about 3:15 PM.",
+     "Great Gatsby $45 lottery at rush.telecharge.com, for Monday. Closes Sunday at 3 PM.",
+     "Comedy Cellar, Friday, the show nearest 7:30 PM.",
      "Edge, Tuesday 3:15 PM.",
      "Rangers v Red Wings, Tuesday 7 PM.",
      "SUMMIT One Vanderbilt, Thursday 10:15 AM.",
