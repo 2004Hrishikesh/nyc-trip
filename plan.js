@@ -228,9 +228,21 @@ window.NYC={
      "do": "Falafel for the vegetarian, chicken kebab for you two. The shawarma is lamb.",
      "q": "Mamoun's Falafel, 119 MacDougal St, New York",
      "cost": "About $14"
+    },
+    {
+     "n": "Party: Pianos",
+     "lat": 40.721,
+     "lng": -73.9877,
+     "t": "20:45",
+     "m": 180,
+     "do": "DJs, live music and a young crowd, on a street full of bars. Open to 4 AM.",
+     "q": "Pianos, 158 Ludlow St, New York",
+     "how": "F from W 4 St to 2 Av",
+     "cost": "Pay for drinks",
+     "skip": "Dead inside? The Skinny at 174 Orchard St is one block away, also open to 4."
     }
    ],
-   "night": "You end up in the Village, with bars on every corner. D train straight home from W 4 St.",
+   "night": "Late option: private karaoke rooms at Sing Sing, 9 St Marks Pl, to 4 AM. Go home on the F, then the D at W 4 St.",
    "planB": "Rink sold out? Watch from the rail for free, then go downtown early."
   },
   {
@@ -334,9 +346,21 @@ window.NYC={
      "q": "Broadway Theatre, 1681 Broadway, New York",
      "key": true,
      "cost": "From $25"
+    },
+    {
+     "n": "Party: Sing Sing karaoke",
+     "lat": 40.7294,
+     "lng": -73.9892,
+     "t": "22:00",
+     "m": 120,
+     "do": "Your own room, your own songs. Best thing open late on a wet Monday.",
+     "q": "Sing Sing Karaoke, 9 St Marks Pl, New York",
+     "how": "R or W from 49 St to 8 St-NYU",
+     "cost": "Room by the hour",
+     "skip": "Most clubs are shut on Mondays. This is open to 4 AM."
     }
    ],
-   "night": "Drinks near Times Square after the show, then the D home from 7 Av.",
+   "night": "Next door bars on St Marks Place stay open late. Go home on the D from Broadway-Lafayette.",
    "planB": "No Gatsby tickets? Try the TKTS booth at 47th St, or the Book of Mormon rush on TodayTix at 9 AM. Prefer dinosaurs to art? Swap the Met for the Natural History museum."
   },
   {
@@ -453,7 +477,7 @@ window.NYC={
      "cost": "Free"
     }
    ],
-   "night": "Times Square after the game, then a slice at Joe’s, 1435 Broadway, open to 3 AM. A home from 42 St.",
+   "night": "Rangers, Times Square, then Pianos at 158 Ludlow St until 4 AM. F from 42 St to 2 Av. Joe’s at 1435 Broadway is open to 3.",
    "planB": "Too windy for Edge? SUMMIT One Vanderbilt is the indoor one, with mirror rooms."
   },
   {
@@ -573,7 +597,7 @@ window.NYC={
      "skip": "First thing to drop if you are tired. The D goes all the way home."
     }
    ],
-   "night": "Barcade at 388 Union Ave has old arcade games and beer until 2 AM, if you skip the lights.",
+   "night": "Skip the lights and go to Up Stairs karaoke, 59 Canal St, Chinatown. Dive bar, open to 2:30 AM.",
    "planB": "Too cold? Do the bridge, lunch and Lisbonata, and drop the rest."
   },
   {
@@ -658,7 +682,7 @@ window.NYC={
      "skip": "View from here is not guaranteed, and weather can cancel it. Check in the afternoon."
     }
    ],
-   "night": "Harlem or Upper West Side bars before and after. Phone by Tuesday to ask about cover. The ball drop means nine hours in a pen, no toilets, no bags.",
+   "night": "After the fireworks, take the D to Grand St. The Delancey has a ticketed after party from 1 AM to 8 AM. Want a party at midnight instead? Ray’s Bar, 177 Chrystie St, was selling $35 tickets.",
    "planB": "If someone is frozen or broke, watch from home and go out at 11:30 to a bar near 125th."
   },
   {
@@ -668,68 +692,89 @@ window.NYC={
    "num": 7,
    "c": "#8a5a2b",
    "on": "#fff",
-   "name": "Polar plunge, the Whitney, comedy",
-   "leave": "9:45",
+   "name": "Manhattan day: Chinatown, graffiti, party",
+   "leave": "11:30",
    "wx": "Cloudy, 45°F",
    "wear": "Overcoat, hoodie, gloves.",
-   "warn": "Trains run a Sunday schedule, so no B. If you swim, bring a towel, dry clothes and shoes for the sand. Do not swim after drinking.",
+   "warn": "Late start on purpose. Trains run a Sunday schedule, so no B. Bring cash for dumplings.",
    "stops": [
     {
-     "n": "Coney Island polar plunge",
-     "lat": 40.5723,
-     "lng": -73.9799,
-     "t": "11:15",
-     "m": 110,
-     "do": "Thousands of people in costume run into the ocean. Join in or just watch, both are free.",
-     "q": "Coney Island Beach, Stillwell Ave, Brooklyn, NY",
-     "key": true,
-     "out": true,
-     "how": "D from 125 St all the way to Coney Island-Stillwell Av, about 80 min",
-     "cost": "Free, sign up online",
-     "skip": "Runs 11 to 1:30. Sign-up shuts at 1."
+     "n": "Lunch: Shu Jiao Fu Zhou",
+     "lat": 40.7174,
+     "lng": -73.9921,
+     "t": "12:15",
+     "m": 45,
+     "do": "Veggie dumplings with egg for the vegetarian, chicken and cabbage dumplings for you two. Peanut noodles for all.",
+     "q": "Shu Jiao Fu Zhou, 295 Grand St, New York",
+     "how": "D from 125 St to Grand St",
+     "cost": "About $10, cash only"
     },
     {
-     "n": "Boardwalk and Nathan’s fries",
-     "lat": 40.5753,
-     "lng": -73.9815,
-     "t": "13:10",
-     "m": 35,
-     "do": "Hot fries for everyone. Proper food comes next.",
-     "q": "Nathan's Famous, 1310 Surf Ave, Brooklyn, NY",
-     "cost": "About $10"
+     "n": "Chinatown",
+     "lat": 40.7144,
+     "lng": -73.9979,
+     "t": "13:15",
+     "m": 65,
+     "do": "Mott St, Pell St, then crooked little Doyers St. Play a round at the old Chinatown Fair arcade, 8 Mott St.",
+     "q": "Doyers Street, New York",
+     "key": true,
+     "out": true,
+     "cost": "Free"
+    },
+    {
+     "n": "Freeman Alley graffiti",
+     "lat": 40.7217,
+     "lng": -73.9926,
+     "t": "14:40",
+     "m": 20,
+     "do": "A hidden alley covered in street art from ground to roof.",
+     "q": "Freeman Alley, 12 Rivington St, New York",
+     "out": true,
+     "cost": "Free"
+    },
+    {
+     "n": "Bowery Mural",
+     "lat": 40.7243,
+     "lng": -73.9927,
+     "t": "15:05",
+     "m": 10,
+     "do": "The giant wall that famous street artists take turns to paint.",
+     "q": "Bowery Mural, 76 E Houston St, New York",
+     "out": true,
+     "cost": "Free"
+    },
+    {
+     "n": "Physical Graffiti buildings",
+     "lat": 40.7272,
+     "lng": -73.9848,
+     "t": "15:30",
+     "m": 20,
+     "do": "The real buildings from the Led Zeppelin album cover, at 96 and 98 St Marks Place.",
+     "q": "96 St Marks Place, New York",
+     "key": true,
+     "out": true,
+     "cost": "Free"
     },
     {
      "n": "Washington Square Park",
      "lat": 40.7312,
      "lng": -73.9973,
-     "t": "15:00",
-     "m": 25,
+     "t": "16:15",
+     "m": 30,
      "do": "The arch, chess players, buskers.",
      "q": "Washington Square Arch, New York",
      "out": true,
-     "how": "D from Coney Island to W 4 St",
      "cost": "Free"
     },
     {
-     "n": "Late lunch: Westville",
+     "n": "Dinner: Westville",
      "lat": 40.7272,
      "lng": -74.0075,
-     "t": "15:40",
+     "t": "17:05",
      "m": 65,
      "do": "Falafel or mac and cheese for the vegetarian, chicken for you two.",
      "q": "Westville Hudson, 333 Hudson St, New York",
      "cost": "About $19"
-    },
-    {
-     "n": "Whitney Museum, free night",
-     "lat": 40.7396,
-     "lng": -74.0089,
-     "t": "17:10",
-     "m": 80,
-     "do": "Free from 5 to 10. Go for the open terraces over the Hudson at night.",
-     "q": "Whitney Museum, 99 Gansevoort St, New York",
-     "cost": "Free",
-     "skip": "Check whitney.org for the free ticket first."
     },
     {
      "n": "Comedy Cellar",
@@ -742,10 +787,21 @@ window.NYC={
      "key": true,
      "cost": "Cover plus two items",
      "skip": "Sold out? Houston Hall has long shared tables and ping-pong."
+    },
+    {
+     "n": "Party: Deluxx Fluxx",
+     "lat": 40.7317,
+     "lng": -73.9891,
+     "t": "22:00",
+     "m": 180,
+     "do": "Dance floor plus glowing custom arcade games. Best rated club on this list.",
+     "q": "Deluxx Fluxx, 125 E 11th St, New York",
+     "key": true,
+     "cost": "Check for a cover"
     }
    ],
-   "night": "You finish on MacDougal St with bars on both sides. The D takes you straight home.",
-   "planB": "Too hungover for the beach? Start at 3 with the Village and the Whitney."
+   "night": "Second club: Rumpus Room, 249 Eldridge St, 10 PM to 4 AM. Check both are open on New Year’s Day before you go.",
+   "planB": "Up early? The Coney Island polar plunge is free to join or watch, 11 to 1:30. D train to the last stop. Or the Whitney, free from 5 to 10."
   },
   {
    "date": "2027-01-02",
@@ -805,9 +861,22 @@ window.NYC={
      "q": "Bareburger, 366 W 46th St, New York",
      "how": "Bus back, or the ferry from Port Imperial to W 39th St, about $11",
      "cost": "About $18"
+    },
+    {
+     "n": "Party: House of Yes",
+     "lat": 40.7067,
+     "lng": -73.9236,
+     "t": "22:00",
+     "m": 240,
+     "do": "Brooklyn’s wildest club. Costumes, aerial acts and dancing until 4 AM. Queer-friendly and a bit naked.",
+     "q": "House of Yes, 2 Wyckoff Ave, Brooklyn, NY",
+     "key": true,
+     "how": "A, C or E from 42 St to 14 St, then the L to Jefferson St",
+     "cost": "About $16 to $24",
+     "skip": "Buy ahead. Dress up a bit. 21 and over, so bring ID."
     }
    ],
-   "night": "Last one: Jake’s Dilemma on Amsterdam. Foosball, pool, DJ, and an easy uptown 1 home.",
+   "night": "If you are still in town, this is the big one. L to 8 Av, then the A home.",
    "planB": "Bus trouble? Take the PATH train from 33 St to Hoboken and walk to Pier A for the same kind of view."
   }
  ],
@@ -1207,6 +1276,20 @@ window.NYC={
    "hours": "10 AM to 3 AM or later",
    "veg": "Cheese slice",
    "chicken": "Cheese slice. Pepperoni is pork and beef"
+  },
+  {
+   "area": "Chinatown",
+   "n": "Shu Jiao Fu Zhou",
+   "addr": "295 Grand St",
+   "q": "Shu Jiao Fu Zhou, 295 Grand St, New York",
+   "lat": 40.7174,
+   "lng": -73.9921,
+   "r": 4.6,
+   "c": 3446,
+   "price": "About $10, cash only",
+   "hours": "8 AM to 8 PM",
+   "veg": "Veggie dumplings with egg, peanut noodles",
+   "chicken": "Chicken and cabbage dumplings"
   },
   {
    "area": "Desserts",
@@ -1803,6 +1886,66 @@ window.NYC={
  ],
  "NIGHTS": [
   {
+   "n": "Deluxx Fluxx",
+   "area": "125 E 11th St, East Village",
+   "lat": 40.7317,
+   "lng": -73.9891,
+   "hours": "Thu to Sat, 10 PM to 4 AM",
+   "cost": "Check for a cover",
+   "why": "Dance floor and glowing arcade games. 4.7 stars.",
+   "q": "Deluxx Fluxx, 125 E 11th St, New York"
+  },
+  {
+   "n": "House of Yes",
+   "area": "2 Wyckoff Ave, Brooklyn",
+   "lat": 40.7068,
+   "lng": -73.9236,
+   "hours": "Fri and Sat to 4 AM",
+   "cost": "$16 to $24",
+   "why": "Wild costumes, aerial acts, big dance floor. Queer-friendly and a bit naked.",
+   "q": "House of Yes, 2 Wyckoff Ave, Brooklyn, New York"
+  },
+  {
+   "n": "Rumpus Room",
+   "area": "249 Eldridge St, Lower East Side",
+   "lat": 40.7229,
+   "lng": -73.9897,
+   "hours": "Fri and Sat, 10 PM to 4 AM",
+   "cost": "Check for a cover",
+   "why": "Small, sweaty, good for dancing.",
+   "q": "Rumpus Room, 249 Eldridge St, New York"
+  },
+  {
+   "n": "Pianos",
+   "area": "158 Ludlow St, Lower East Side",
+   "lat": 40.721,
+   "lng": -73.9877,
+   "hours": "To 4 AM, shut Mondays",
+   "cost": "Bar prices",
+   "why": "DJs and live music with a young crowd.",
+   "q": "Pianos, 158 Ludlow St, New York"
+  },
+  {
+   "n": "Up Stairs karaoke",
+   "area": "59 Canal St, Chinatown",
+   "lat": 40.7152,
+   "lng": -73.992,
+   "hours": "Wed to Sun, to 2:30 AM or later",
+   "cost": "Bar prices",
+   "why": "Tiny dive where the whole room sings.",
+   "q": "Up Stairs karaoke, 59 Canal St, New York"
+  },
+  {
+   "n": "Sing Sing karaoke",
+   "area": "9 St Marks Pl, East Village",
+   "lat": 40.7294,
+   "lng": -73.9892,
+   "hours": "Every night, 6 PM to 4 AM",
+   "cost": "Room by the hour",
+   "why": "Private room, open even on Mondays.",
+   "q": "Sing Sing karaoke, 9 St Marks Pl, New York"
+  },
+  {
    "n": "Ace Bar",
    "area": "531 E 5th St, East Village",
    "lat": 40.7248,
@@ -1959,7 +2102,7 @@ window.NYC={
      "Edge, Tuesday 3:15 PM.",
      "Rangers v Red Wings, Tuesday 7 PM.",
      "SUMMIT One Vanderbilt, Thursday 10:15 AM.",
-     "Coney Island plunge sign-up and the free Whitney ticket, Friday."
+     "House of Yes, Saturday 10 PM. New Year’s Eve party, if you want one."
     ]
    },
    {
