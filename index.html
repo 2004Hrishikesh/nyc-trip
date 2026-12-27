@@ -125,7 +125,7 @@ form{display:grid;gap:12px;margin-top:10px}label{display:grid;gap:5px;font-weigh
  <a href="#more"><svg viewBox="0 0 32 32"><path d="M4 8h24M4 16h24M4 24h24"/></svg>More</a>
 </div></nav>
 
-<script src="plan.js?v=5"></script>
+<script src="plan.js?v=6"></script>
 <script>{
 const {DAYS,EAT,WARM,WC,NIGHTS,INFO,CHECKED}=window.NYC,$=s=>document.querySelector(s),esc=t=>String(t??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 /* saved on this phone only */
@@ -186,7 +186,7 @@ function drawEat(){const A=['Near next stop',...new Set(EAT.map(x=>x.area))];if(
  $('#eatlist').innerHTML=(S.eat===A[0]?near(EAT.filter(x=>!x.sweet),8):EAT.filter(x=>x.area===S.eat)).map(eatRow).join('')}
 function drawWarm(){document.querySelectorAll('[data-w]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.w===S.w));$('#wlist').innerHTML=near(S.w==='wc'?WC:WARM,12).map(warmRow).join('')}
 const nightRow=x=>`<li>${go(x,'transit')}<h3>${esc(x.n)}</h3><p class="sm mute">${esc([x.area,x.hours,x.cost].filter(Boolean).join(' · '))}</p><p>${esc(x.why)}</p></li>`;
-$('#morebox').innerHTML=`<details><summary>Warm, social nights</summary><div><p class="mute">Bring physical ID, all three of you. Be easy to talk to, buy your own round, take no for an answer.</p><ul class="list">${NIGHTS.map(nightRow).join('')}</ul></div></details>`+INFO.more.map(m=>`<details><summary>${esc(m.t)}</summary><div><ul class="p">${m.l.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></details>`).join('');
+$('#morebox').innerHTML=`<details><summary>Bars and clubs</summary><div><p class="mute">Bring physical ID, all three of you. Be easy to talk to, buy your own round, take no for an answer.</p><ul class="list">${NIGHTS.map(nightRow).join('')}</ul></div></details>`+INFO.more.map(m=>`<details><summary>${esc(m.t)}</summary><div><ul class="p">${m.l.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></details>`).join('');
 $('#foot').textContent=CHECKED;
 /* Money: reads and updates the expenses already saved by the first version of this site, so nothing is lost */
 const OLD='nyc3-trip-v1',old=()=>{try{const o=JSON.parse(localStorage.getItem(OLD));return o&&o.v===1?o:null}catch{return null}};
