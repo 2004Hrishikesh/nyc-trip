@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f5f5ef">
+<meta name="robots" content="noindex">
+<title>Tally · Split expenses</title>
+<link rel="manifest" href="tally.webmanifest">
+<style>
+:root{--paper:#f5f5ef;--ink:#142e28;--green:#11654f;--muted:#546962;--line:#d7dfd9;--lime:#dcf88a;--light:#eef3eb;--red:#a33923}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums;padding:0 17px 50px}
+button,input,select,textarea{font:inherit;color:inherit}
+button,select,summary{cursor:pointer;touch-action:manipulation}
+button,a,summary,input,select{outline-offset:3px}
+:focus-visible{outline:3px solid #d37d3a}
+button{background:var(--light);border:none;border-radius:12px;padding:0 15px;min-height:44px;font-size:15px;font-weight:650}
+button:active{transform:translateY(1px)}
+h1,h2,p,fieldset{margin:0}
+h1,h2{line-height:1.15;letter-spacing:-.04em}
+h1{font-size:32px;display:flex;align-items:center;gap:9px;font-weight:800}
+h2{font-size:23px}
+header,main,body>aside,footer{max-width:1020px;margin:auto}
+header,.row,.spread,.person,.due{display:flex;align-items:center;gap:10px}
+header,.spread,.person,.due{justify-content:space-between}
+header{padding:calc(18px + env(safe-area-inset-top)) 0 18px}
+header button{background:white;border:1px solid var(--line);display:flex;align-items:center;gap:7px}
+svg{display:block}
+main{display:grid;grid-template-areas:"balance form" "history form";grid-template-columns:4fr 5fr;gap:20px 28px;align-items:start;grid-template-rows:auto 1fr}
+.card{padding:24px;border:1px solid var(--line);border-radius:21px;background:white}
+#summary{grid-area:balance;background:var(--ink);color:white;border:none}
+#entry{grid-area:form}
+#ledger{grid-area:history}
+.eyebrow{font-weight:700;font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+#summary .eyebrow{color:var(--lime)}
+#spent{font-size:clamp(34px,10vw,46px);letter-spacing:-.055em;font-weight:700}
+#summary button{background:var(--lime);color:var(--ink);display:flex;align-items:center;gap:6px}
+#summary .due{border-top:1px solid #ffffff36;padding-top:12px;margin-top:12px}
+#summary .due button{background:#ffffff18;color:white;font-size:14px;flex:none}
+#summary p{color:#d4e2d9;font-size:15px;margin-top:3px}
+#summary .row{flex-wrap:wrap}
+#summary .row b{color:var(--lime)}
+.muted,small,footer{font-size:14px;color:var(--muted)}
+form,.stack{display:grid;gap:18px}
+label,legend{font-size:15px;font-weight:650}
+label{display:grid;gap:6px}
+fieldset,legend{padding:0;border:0}
+legend{margin-bottom:7px}
+input,select,textarea{background:#fff;border:1px solid #c5d0ca;border-radius:11px;padding:10px 12px;font-size:16px;font-weight:450;width:100%;min-height:46px}
+input::placeholder{color:#78837f}
+input[inputmode]{text-align:right}
+.pair{display:grid;grid-template-columns:1.2fr 1fr;gap:12px}
+#participants{display:flex;gap:7px;flex-wrap:wrap}
+#participants label{display:flex;align-items:center;border:1px solid var(--line);border-radius:30px;padding:0 8px;min-height:44px;font-size:14px;cursor:pointer}
+#participants label:has(:checked){background:#e7f4e9;color:#155a42;border-color:#a4ccae}
+#participants input{width:16px;height:16px;min-height:0;accent-color:var(--green);margin:0;flex:none}
+.modes{background:#eef1ec;display:flex;padding:4px;border-radius:13px;gap:3px;margin-bottom:10px}
+.modes button{flex:1;padding:5px 2px;color:var(--muted);background:transparent;font-size:14px}
+.modes button[aria-pressed=true]{background:white;color:var(--ink);box-shadow:0 1px 4px #19382426}
+.person{display:flex;font-weight:500;font-size:16px}
+.person input{max-width:45%;flex:none}
+.individual{display:grid;gap:7px}
+#preview,.receipt{background:#f4f6f2;border-radius:13px;padding:14px}
+table{font-size:14px;text-align:right;border-collapse:collapse;width:100%}
+th,td{padding:6px 0 6px 5px}
+th{font-size:12px;color:var(--muted);font-weight:600}
+th:first-child,td:first-child{padding-left:0;text-align:left}
+td:last-child{font-weight:700}
+td:not(:first-child){white-space:nowrap}
+tfoot{border-top:1px dashed #bacbbf;font-weight:700}
+.table{overflow:auto}
+.primary{background:var(--green);color:white;min-height:52px;width:100%;font-size:17px}
+.link{background:transparent;text-decoration:underline;text-underline-offset:3px;color:var(--green);padding:0 4px}
+.warning,.error{color:var(--red)}
+.error:empty,#status:empty,[hidden]{display:none!important}
+#status{background:#e3f2d9;padding:13px 15px;border-radius:12px;margin-bottom:14px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+#status.error{background:#ffebe3}
+#ledger h2{margin-bottom:15px}
+details{border-top:1px solid var(--line)}
+summary{list-style:none;display:flex;gap:9px;align-items:center;min-height:72px;line-height:1.35}
+summary::-webkit-details-marker{display:none}
+summary>span:first-child{flex:1}
+summary:after{content:"+";font-size:22px;color:var(--muted)}
+details[open] summary:after{content:"−"}
+details small{display:block;margin-top:3px}
+details .link{margin:5px 0}
+p,b,span,small,label,td:first-child{overflow-wrap:anywhere}
+footer{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;padding:22px 2px}
+a{color:inherit}
+dialog{width:min(420px,94%);border:none;border-radius:20px;padding:22px;color:var(--ink)}
+dialog::backdrop{background:#0c251fc2}
+dialog .row>*{flex:1}
+#names{gap:10px}
+#names label{display:flex;align-items:center;gap:9px}
+#names button{flex:none}
+@media(max-width:760px){
+ main{display:flex;flex-direction:column;gap:15px}
+ main>*,header,footer,body>aside{width:100%;max-width:540px;margin-inline:auto}
+ .card{padding:18px}
+ header{padding-block:16px}
+ #summary .spread{flex-wrap:wrap}
+ #preview,.receipt{padding:10px}
+ body{padding-inline:12px}
+}
+@media(max-width:380px){.card{padding:14px}table{font-size:13px}}
+</style>
+</head>
+<body>
+<header>
+ <h1><svg width="36" height="36" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#11654f"/><path stroke="#dcf88a" stroke-width="2.8" stroke-linecap="round" d="M10 10v20m7-20v20m6-20v20m7-20v20M6 26l28-12"/></svg>Tally</h1>
+ <button id="group"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21v-2a7 5 0 0 1 14 0v2M16 4a4 4 0 0 1 0 8m2 3q4 1 4 6"/></svg>Edit group</button>
+</header>
+<aside id="status" role="status"></aside>
+<main>
+ <section id="summary" class="card" aria-label="Balances">
+  <div class="spread">
+   <div><div class="eyebrow">Group spending</div><div id="spent">$0.00</div></div>
+   <button id="share"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V2m-5 5 5-5 5 5M5 10H3v11h18V10h-2"/></svg>Share</button>
+  </div>
+  <div id="owed"></div>
+ </section>
+ <section id="entry" class="card">
+  <form id="expense">
+   <h2>New expense</h2>
+   <div class="pair">
+    <label>What for?<input id="description" placeholder="Dinner, cab, tickets…" maxlength="100"></label>
+    <label>Paid by<select id="payer"></select></label>
+   </div>
+   <fieldset><legend>Split between</legend><div id="participants"></div></fieldset>
+   <fieldset>
+    <legend>Meal or expense</legend>
+    <div class="modes" id="mealMode">
+     <button type="button" data-mode="equal" aria-pressed="true">Equally</button>
+     <button type="button" data-mode="exact" aria-pressed="false">By person</button>
+    </div>
+    <label class="person" id="subtotalRow">Before tax ($)<input id="subtotal" inputmode="decimal" placeholder="0.00"></label>
+    <div class="individual" id="meals" hidden></div>
+   </fieldset>
+   <fieldset>
+    <legend>Tax</legend>
+    <div class="modes" id="taxMode">
+     <button type="button" data-mode="weighted" aria-pressed="true">By meal</button>
+     <button type="button" data-mode="equal" aria-pressed="false">Equally</button>
+     <button type="button" data-mode="exact" aria-pressed="false">By person</button>
+    </div>
+    <label class="person" id="taxRow">Tax on receipt ($)<input id="tax" inputmode="decimal" placeholder="0.00"></label>
+    <div class="individual" id="taxes" hidden></div>
+    <small id="taxNote"></small>
+   </fieldset>
+   <label class="person">Tip ($) · by meal<input id="tip" inputmode="decimal" placeholder="0.00"></label>
+   <div id="preview" aria-live="polite"></div>
+   <p id="error" class="error" role="alert"></p>
+   <button class="primary">Save expense</button>
+  </form>
+ </section>
+ <section id="ledger" class="card"><h2>Activity</h2><div id="history"></div></section>
+</main>
+<footer><span>Saved in this browser. Share an updated link after changes.</span><a href="./#more">NYC trip guide</a></footer>
+<dialog id="editor">
+ <form id="groupForm">
+  <h2>Edit group</h2>
+  <p class="muted">Use the same names on every phone. Renaming someone also updates past bills.</p>
+  <div class="stack" id="names"></div>
+  <button type="button" id="add">+ Add person</button>
+  <p id="groupError" class="error" role="alert"></p>
+  <div class="row"><button type="button" data-close>Cancel</button><button class="primary">Save group</button></div>
+ </form>
+</dialog>
+<dialog id="confirmBox">
+ <div class="stack">
+  <h2 id="heading"></h2><p id="message"></p>
+  <div class="row"><button data-close>Cancel</button><button class="primary" id="accept"></button></div>
+ </div>
+</dialog>
+<dialog id="sharing">
+ <div class="stack">
+  <h2>Share Tally</h2>
+  <p>Anyone with the link can read the names, bills and payments. Send it only to your group. Open each new link to merge changes.</p>
+  <button class="primary" id="send">Share link</button>
+  <button id="copy">Copy link</button>
+  <textarea id="manual" aria-label="Group link" readonly hidden></textarea>
+  <p id="shareNote" class="muted" role="status"></p>
+  <button data-close>Done</button>
+ </div>
+</dialog>
+<script src="tally.js"></script>
+<script src="tally-ui.js"></script>
+</body>
+</html>

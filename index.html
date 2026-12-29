@@ -97,23 +97,16 @@ section{padding-block:26px}section[hidden]{display:none}
 details{border-top:2px solid var(--rule)}details:last-child{border-bottom:2px solid var(--rule)}summary{min-height:68px;display:flex;align-items:center;justify-content:space-between;font-weight:800;font-size:21px;cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}summary::after{content:"+";font-size:32px}details[open]>summary::after{content:"−"}
 details>div{padding-bottom:22px}details ul.p{padding-left:20px}details ul.p li{margin-bottom:8px}
 form{display:grid;gap:12px;margin-top:10px}label{display:grid;gap:5px;font-weight:700}input,select{min-height:56px;border:2px solid var(--rule);border-radius:12px;background:var(--bg);padding:0 14px;font-size:18px;width:100%}
-.who{display:flex;gap:8px}.who label{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;min-height:56px;background:var(--soft);border-radius:12px}.who input{width:22px;min-height:22px}
-.exp{list-style:none;margin-top:14px}.exp li{display:flex;gap:12px;align-items:center;border-top:1px solid var(--rule);padding:8px 0}.exp span{flex:1}.exp button{min-height:48px;border:0;border-radius:10px;background:var(--soft);padding:0 14px;font-weight:700}
 </style>
-<section id="v-more" hidden><div class="w"><h2 style="margin-bottom:16px">Nights, rain, money</h2><div id="morebox"></div>
- <details id="d-money"><summary>Split the money</summary><div>
-  <div id="bal" class="note"></div>
-  <form id="ex"><label>What for<input id="exd" required placeholder="Pizza"></label><label>Dollars<input id="exa" required inputmode="decimal" placeholder="24.50"></label><label>Paid by<select id="exp"></select></label><fieldset style="border:0;padding:0;margin:0"><legend style="font-weight:700;margin-bottom:5px">Shared by</legend><div class="who" id="exs"></div></fieldset><p id="exmsg" role="alert" class="sm"></p><button class="b k">Add</button></form>
-  <ul class="exp" id="exl"></ul><button class="b k" id="share" style="margin-top:12px">Send my list to the others</button><p id="shmsg" role="status" class="mute sm" style="margin-top:8px">Bills do not update by themselves. Send the link after you add one, and each friend taps it to add your bills to their phone.</p>
- </div></details>
- <details><summary>Your phone</summary><div><div class="seg" id="mapseg" role="group" aria-label="Maps app"><button data-map="google">Google Maps</button><button data-map="apple">Apple Maps</button></div><p class="mute" style="margin-top:12px">Names and address stay on this phone. The address makes "Take us home" exact.</p><form onsubmit="return false"><label>Home address<input id="home" autocomplete="off" placeholder="Street address"></label><label>Friend 1<input id="nm0"></label><label>Friend 2<input id="nm1"></label><label>Friend 3<input id="nm2"></label></form></div></details>
+<section id="v-more" hidden><div class="w"><h2 style="margin-bottom:16px">Nights, rain, money</h2><a class="b k" style="margin-bottom:18px" href="tally.html">Tally · Split the money</a><div id="morebox"></div>
+ <details><summary>Your phone</summary><div><div class="seg" id="mapseg" role="group" aria-label="Maps app"><button data-map="google">Google Maps</button><button data-map="apple">Apple Maps</button></div><p class="mute" style="margin-top:12px">Your address stays on this phone. The address makes "Take us home" exact.</p><form onsubmit="return false"><label>Home address<input id="home" autocomplete="off" placeholder="Street address"></label></form></div></details>
  <div id="foot" class="mute sm" style="padding-top:22px"></div>
 </div></section>
 </main>
 
 <style>
 #bar{position:fixed;inset:auto 0 0;background:#111;color:#fff;padding-bottom:env(safe-area-inset-bottom,0px);z-index:9}
-#bar div{display:grid;grid-template-columns:repeat(5,1fr);max-width:860px;margin:auto}
+#bar div{display:grid;grid-template-columns:repeat(6,1fr);max-width:860px;margin:auto}
 #bar a{min-height:76px;display:grid;place-content:center;justify-items:center;gap:4px;color:#fff;text-decoration:none;font-weight:700;font-size:15px;border-top:6px solid transparent}
 #bar a[aria-current]{background:#fff;color:#111}#bar svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.800;stroke-linecap:round;stroke-linejoin:round}
 </style>
@@ -122,6 +115,7 @@ form{display:grid;gap:12px;margin-top:10px}label{display:grid;gap:5px;font-weigh
  <a href="#plan"><svg viewBox="0 0 32 32"><circle cx="8" cy="6" r="3"/><circle cx="8" cy="26" r="3"/><path d="M8 9v14M16 6h12M16 16h12M16 26h12"/></svg>Plan</a>
  <a href="#eat"><svg viewBox="0 0 32 32"><path d="M9 3v26M5 3v7q0 4 4 4t4-4V3M23 29V3q-5 3-5 13h5"/></svg>Eat</a>
  <a href="#warm"><svg viewBox="0 0 32 32"><path d="M5 13h18v7q0 8-8 8h-2q-8 0-8-8zM23 15h2q4 0 4 4t-4 4h-2M10 3v5M18 3v5"/></svg>Warm</a>
+ <a href="tally.html"><svg viewBox="0 0 32 32"><path d="M6 6v20M13 6v20M19 6v20M26 6v20M3 22l26-12"/></svg>Tally</a>
  <a href="#more"><svg viewBox="0 0 32 32"><path d="M4 8h24M4 16h24M4 24h24"/></svg>More</a>
 </div></nav>
 
@@ -188,33 +182,12 @@ function drawWarm(){document.querySelectorAll('[data-w]').forEach(b=>b.setAttrib
 const nightRow=x=>`<li>${go(x,'transit')}<h3>${esc(x.n)}</h3><p class="sm mute">${esc([x.area,x.hours,x.cost].filter(Boolean).join(' · '))}</p><p>${esc(x.why)}</p></li>`;
 $('#morebox').innerHTML=`<details><summary>Bars and clubs</summary><div><p class="mute">Bring physical ID, all three of you. Be easy to talk to, buy your own round, take no for an answer.</p><ul class="list">${NIGHTS.map(nightRow).join('')}</ul></div></details>`+INFO.more.map(m=>`<details><summary>${esc(m.t)}</summary><div><ul class="p">${m.l.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></details>`).join('');
 $('#foot').textContent=CHECKED;
-/* Money: reads and updates the expenses already saved by the first version of this site, so nothing is lost */
-const OLD='nyc3-trip-v1',old=()=>{try{const o=JSON.parse(localStorage.getItem(OLD));return o&&o.v===1?o:null}catch{return null}};
-const purse=()=>{const o=old();return{p:o?.people?.length===3?o.people:(S.people||['Friend 1','Friend 2','Friend 3']),x:o?(o.exp||[]).filter(e=>!e.sm):(S.exp||[])}};
-const putExp=f=>{const o=old();if(o){o.exp=f(o.exp||[]);try{localStorage.setItem(OLD,JSON.stringify(o))}catch{}}else{S.exp=f(S.exp||[]);save()}drawMoney()};
-const usd=n=>'$'+n.toFixed(2);
-function drawMoney(){const{p,x}=purse(),b=[0,0,0];x.forEach(e=>{b[e.p]+=+e.a;e.s.forEach(i=>b[i]-=e.a/e.s.length)});
- const r=b.map((v,i)=>({i,v:Math.round(v*100)})),out=[];
- for(let n=0;n<4;n++){const lo=r.reduce((a,c)=>c.v<a.v?c:a),hi=r.reduce((a,c)=>c.v>a.v?c:a),m=Math.min(-lo.v,hi.v);if(m<2)break;out.push(`${esc(p[lo.i])} pays ${esc(p[hi.i])} ${usd(m/100)}`);lo.v+=m;hi.v-=m}
- $('#bal').innerHTML=`<h3>${x.length?usd(x.reduce((a,e)=>a+ +e.a,0))+' spent':'Nothing added yet'}</h3><p>${x.length?(out.join('<br>')||'All square.'):'Add what someone paid and who shared it. The site works out who owes whom.'}</p>`;
- $('#exl').innerHTML=x.map(e=>`<li><span><b>${esc(e.d)}</b><br><span class="mute sm">${esc(p[e.p])} paid ${usd(+e.a)}, shared by ${e.s.length}</span></span><button data-del="${esc(e.id)}">Remove</button></li>`).join('');
- const keep=$('#exp').value;$('#exp').innerHTML=p.map((n,i)=>`<option value="${i}">${esc(n)}</option>`).join('');if(keep)$('#exp').value=keep;
- if(!$('#exs').children.length)$('#exs').innerHTML=p.map((n,i)=>`<label><input type="checkbox" id="sh${i}" checked>${esc(n)}</label>`).join('');
- [0,1,2].forEach(i=>{const e=$('#nm'+i);if(document.activeElement!==e)e.value=p[i]})}
-$('#ex').addEventListener('submit',e=>{e.preventDefault();const a=parseFloat($('#exa').value.replace(/[$,\s]/g,'')),s=[0,1,2].filter(i=>$('#sh'+i).checked);if(!(a>0)||!s.length){$('#exmsg').textContent=a>0?'Tick at least one person.':'Enter a dollar amount above zero.';return}$('#exmsg').textContent='';const r={id:'m'+Date.now()+Math.random().toString(36).slice(2,6),d:$('#exd').value.trim(),a:Math.round(a*100)/100,c:'Other',p:+$('#exp').value,s};putExp(l=>[r,...l]);$('#exd').value=$('#exa').value=''});
-$('#exl').addEventListener('click',e=>{const k=e.target.dataset.del;if(!k)return;(S.gone=S.gone||{})[k]=1;save();const r=purse().x.find(r=>r.id===k);putExp(l=>l.filter(r=>r.id!==k));const u=document.createElement('li');u.innerHTML='<span>Removed</span><button>Put it back</button>';u.lastChild.onclick=()=>{delete S.gone[k];save();putExp(l=>[r,...l])};$('#exl').prepend(u)});
-[0,1,2].forEach(i=>$('#nm'+i).addEventListener('change',e=>{const n=e.target.value.trim()||'Friend '+(i+1),o=old(),q=purse().p.slice();q[i]=n;if(o?.people?.length===3){o.people=q;try{localStorage.setItem(OLD,JSON.stringify(o))}catch{}}else{S.people=q;save()}$('#exs').innerHTML='';drawMoney()}));
 $('#home').value=S.home||'';$('#home').addEventListener('change',e=>{S.home=e.target.value.trim();save();draw()});
-drawMoney();
-/* share bills by link: the list travels in the link itself, no server */
-const pack=o=>btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''),unpack=t=>JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(t.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0))));
-const shareMoney=async b=>{const{p,x}=purse(),url=location.origin+location.pathname+'#bills='+pack({p,x:x.map(e=>[e.id,e.d,e.a,e.p,e.s]),g:Object.keys(S.gone||{})});try{if(navigator.share)await navigator.share({title:'NYC bills',url});else{await navigator.clipboard.writeText(url);$('#shmsg').textContent='Link copied. Paste it in your group chat.'}}catch(e){if(e.name!=='AbortError')$('#shmsg').textContent='Could not share here. Open the site in your normal browser and try again.'}};
-const takeBills=()=>{const m=location.hash.match(/^#bills=(.+)/);if(!m)return;let t='That bills link is damaged. Ask for a new one.';try{const o=unpack(m[1]),me=purse(),lc=a=>a.map(n=>String(n).trim().toLowerCase()),fresh=!me.x.length;let ix=[0,1,2];
- if(!Array.isArray(o.p)||o.p.length!==3||!Array.isArray(o.x))throw 0;const from=lc(o.p),to=lc(me.p);
- if(from.join()!==to.join()){if(from.every(n=>to.includes(n))&&new Set(from).size===3)ix=from.map(n=>to.indexOf(n));else if(fresh){const n=o.p.map(v=>String(v).slice(0,30)),q=old();if(q){q.people=n;localStorage.setItem(OLD,JSON.stringify(q))}else{S.people=n;save()}$('#exs').innerHTML=''}else ix=null}
- if(!ix)t='Names do not match. Set the same three names on every phone under Your phone, then tap the link again.';else{const have=new Set(me.x.map(e=>e.id)),gone={...(S.gone||{})};(o.g||[]).forEach(k=>gone[String(k)]=1);const add=o.x.filter(e=>Array.isArray(e)&&!have.has(e[0])&&!gone[e[0]]&&e[2]>0&&e[2]<1e5&&[0,1,2].includes(e[3])&&Array.isArray(e[4])&&e[4].length&&e[4].every(i=>[0,1,2].includes(i))).map(e=>({id:String(e[0]),d:String(e[1]).slice(0,60),a:+e[2],c:'Other',p:ix[e[3]],s:[...new Set(e[4])].map(i=>ix[i])}));S.gone=gone;save();putExp(l=>[...add,...l].filter(e=>!gone[e.id]));t=add.length?`Added ${add.length} new ${add.length===1?'bill':'bills'} from your friend.`:o.x.length?'You already have all of these.':'That link has no bills in it.'}}catch{}
- history.replaceState(null,'','#more');$('#d-money').open=true;$('#shmsg').textContent=t;setTimeout(()=>$('#d-money').scrollIntoView(),50)};takeBills();
-
+// Route existing group links to Tally, including on phones that already have the guide open.
+function takeBills(){
+ if(location.hash.startsWith('#bills='))location.replace('tally.html'+location.hash);
+}
+takeBills();
 const views=['now','plan','eat','warm','more'];
 function draw(){let v=location.hash.slice(1);if(!views.includes(v))v='now';views.forEach(x=>$('#v-'+x).hidden=x!==v);document.querySelectorAll('#bar a').forEach(a=>a.hash==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));drawDays();drawNow();drawPlan();drawEat();drawWarm();document.querySelectorAll('[data-map]').forEach(b=>b.setAttribute('aria-pressed',(S.map||'google')===b.dataset.map))}
 addEventListener('hashchange',()=>{takeBills();draw();scrollTo(0,0)});
@@ -229,7 +202,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  else if(x.act){const n=nextI(),st=DAYS[D].stops;if(x.act==='done')S.done[id(D,n)]=1;if(x.act==='jump')for(let i=n;i<+x.j;i++)S.done[id(D,i)]=1;if(x.act==='back'){const k=n<0?st.length-1:n-1;if(k>=0)delete S.done[id(D,k)]}if(x.act==='reset')st.forEach((_,i)=>delete S.done[id(D,i)]);gps=null;save();draw();if(x.act!=='reset')scrollTo(0,0);if(x.act==='done'&&talk)say()}
  else if(b.id==='say'){const y=window.speechSynthesis;if(y.speaking){y.cancel();talk=false;b.textContent='Read it to me'}else{talk=true;say()}}
  else if('map2'in x){mapOn=!mapOn;drawPlan()}
- else if(b.id==='share')shareMoney(b)});
+});
 let was=ny().d;setInterval(()=>{const n=ny().d;if(n!==was){was=n;D=today();draw()}else if(!$('#v-now').hidden&&!sos&&!window.speechSynthesis?.speaking)drawNow()},60000);
 draw();addEventListener('load',()=>{if(location.hash!=='#more')scrollTo(0,0)});
 if('serviceWorker'in navigator&&/github\.io$/.test(location.hostname))navigator.serviceWorker.register('sw.js').then(()=>navigator.serviceWorker.ready).then(()=>{$('#foot').textContent='Saved on this phone. Opens with no signal. '+CHECKED}).catch(()=>{});
