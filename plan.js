@@ -373,115 +373,305 @@ window.NYC={
    "num": 4,
    "c": "#a62b9b",
    "on": "#fff",
-   "name": "High Line, Edge at sunset, Rangers",
-   "leave": "9:40",
-   "wx": "Partly cloudy, 44°F, breezy",
-   "wear": "Overcoat, hoodie, hat, gloves.",
-   "warn": "Big day, dry all day. Book Edge for 3:15 and buy Rangers tickets before you leave.",
+   "name": "Edge to MSG via the High Line",
+   "leave": "09:55",
+   "wx": "Partly sunny and breezy · high near 51°F / 11°C",
+   "wear": "Layers, windproof shell and gloves. The deck and the High Line are exposed.",
+   "warn": "All three bring student IDs. Ask for the next entry and the total with fees before paying. Keep Edge and hockey within your remaining $500 per person trip budget.",
    "stops": [
     {
-     "n": "Flatiron Building",
-     "lat": 40.7411,
-     "lng": -73.9897,
-     "t": "10:25",
-     "m": 30,
-     "do": "The thin triangle, plus the best street view of the Empire State Building.",
-     "q": "Flatiron Building, New York",
-     "out": true,
-     "how": "D from 125 St to 34 St-Herald Sq, then the F or M to 23 St",
-     "cost": "Free"
+     "n": "Edge · Level 4 Guest Services",
+     "lat": 40.7538,
+     "lng": -74.0009,
+     "q": "Edge, 30 Hudson Yards, New York",
+     "t": "11:00",
+     "m": 15,
+     "do": "Ask for 20% off General Admission in person. Show valid student IDs before buying. Up to four tickets per order, subject to availability. Check visibility first.",
+     "key": true,
+     "link": [
+      "Student offer",
+      "https://www.edgenyc.com/student-discount-at-edge/"
+     ],
+     "how": "Take the 1 to Times Sq and transfer to the 7 west to 34 St–Hudson Yards. Follow signs for the Shops."
+    },
+    {
+     "n": "Edge observation deck",
+     "lat": 40.7538,
+     "lng": -74.0009,
+     "q": "Edge, 30 Hudson Yards, New York",
+     "t": "11:15",
+     "m": 105,
+     "do": "Allow for security and elevators. Start indoors, then go out for the skyline. Use your actual ticket time.",
+     "key": true,
+     "when": [
+      "edge",
+      "early"
+     ]
+    },
+    {
+     "n": "Vessel plaza",
+     "lat": 40.7538,
+     "lng": -74.0022,
+     "q": "The Vessel, Hudson Yards, New York",
+     "t": "13:00",
+     "m": 15,
+     "do": "Free from the plaza. If your slot is ready, go straight upstairs.",
+     "key": false,
+     "when": [
+      "edge",
+      "early"
+     ]
+    },
+    {
+     "n": "Shake Shack · Hudson Yards",
+     "lat": 40.7537,
+     "lng": -74.0016,
+     "q": "Shake Shack 20 Hudson Yards New York",
+     "t": "13:15",
+     "m": 50,
+     "do": "Level 4. Try a Chicken Shack with sauce on the side or a grilled cheese. Allow $15–20 each. Check cooking fat if avoiding beef or pork.",
+     "key": false,
+     "when": [
+      "edge",
+      "early"
+     ]
+    },
+    {
+     "n": "High Line · W 30th entrance",
+     "lat": 40.7523,
+     "lng": -74.0029,
+     "q": "High Line W 30th St and 10th Ave New York",
+     "t": "14:15",
+     "m": 40,
+     "do": "Walk south. Pause at the 10th Avenue overlook at W 17th. Exit at W 14th for the L.",
+     "key": false,
+     "when": [
+      "edge",
+      "early"
+     ]
+    },
+    {
+     "n": "Vessel plaza",
+     "lat": 40.7538,
+     "lng": -74.0022,
+     "q": "The Vessel, Hudson Yards, New York",
+     "t": "11:15",
+     "m": 25,
+     "do": "Free from the plaza. If your slot is ready, go straight upstairs.",
+     "key": false,
+     "when": [
+      "edge",
+      "late"
+     ]
+    },
+    {
+     "n": "Shake Shack · Hudson Yards",
+     "lat": 40.7537,
+     "lng": -74.0016,
+     "q": "Shake Shack 20 Hudson Yards New York",
+     "t": "11:50",
+     "m": 55,
+     "do": "Level 4. Try a Chicken Shack with sauce on the side or a grilled cheese. Allow $15–20 each. Check cooking fat if avoiding beef or pork.",
+     "key": false,
+     "when": [
+      "edge",
+      "late"
+     ]
+    },
+    {
+     "n": "Edge observation deck",
+     "lat": 40.7538,
+     "lng": -74.0009,
+     "q": "Edge, 30 Hudson Yards, New York",
+     "t": "13:00",
+     "m": 100,
+     "do": "Allow for security and elevators. Start indoors, then go out for the skyline. Use your actual ticket time.",
+     "key": true,
+     "when": [
+      "edge",
+      "late"
+     ]
+    },
+    {
+     "n": "High Line · W 30th entrance",
+     "lat": 40.7523,
+     "lng": -74.0029,
+     "q": "High Line W 30th St and 10th Ave New York",
+     "t": "14:50",
+     "m": 22,
+     "do": "Short walk south to W 23rd. Walk southeast to Union Square. Skip Strand if delayed.",
+     "key": false,
+     "when": [
+      "edge",
+      "late"
+     ]
+    },
+    {
+     "n": "High Line · W 14th exit",
+     "lat": 40.7421,
+     "lng": -74.0078,
+     "q": "High Line 14th Street New York",
+     "t": "14:55",
+     "m": 10,
+     "do": "Washroom break near the exit. Walk east to Eighth Avenue.",
+     "key": false,
+     "when": [
+      "edge",
+      "early"
+     ]
+    },
+    {
+     "n": "High Line · W 23rd exit",
+     "lat": 40.7479,
+     "lng": -74.0046,
+     "q": "High Line West 23rd Street New York",
+     "t": "15:12",
+     "m": 3,
+     "do": "Use the stairs or elevator here for the short route.",
+     "key": false,
+     "when": [
+      "edge",
+      "late"
+     ]
+    },
+    {
+     "n": "Union Square",
+     "lat": 40.7359,
+     "lng": -73.9911,
+     "q": "Union Square Park New York",
+     "t": "15:30",
+     "m": 15,
+     "do": "Walk the south side of the park, then follow Broadway to 12th Street.",
+     "key": false,
+     "how": "L from 8 Av to Union Sq or walk east on 14th.",
+     "when": [
+      "edge",
+      "early"
+     ]
     },
     {
      "n": "Union Square and Strand books",
      "lat": 40.7333,
      "lng": -73.9909,
-     "t": "11:10",
-     "m": 45,
-     "do": "Eighteen miles of books, warm, good cheap gifts.",
      "q": "Strand Bookstore, 828 Broadway, New York",
-     "cost": "Free"
+     "t": "15:50",
+     "m": 40,
+     "do": "Browse Strand’s sidewalk carts and the shelves inside. Leave by 4:35 for Herald Square.",
+     "key": false,
+     "when": [
+      "edge",
+      "early"
+     ]
     },
     {
-     "n": "Chelsea Market lunch",
-     "lat": 40.7424,
-     "lng": -74.0061,
-     "t": "12:15",
-     "m": 65,
-     "do": "Los Tacos No. 1 inside covers all three: cactus and cheese, or chicken. Then wander for dessert.",
-     "q": "Chelsea Market, 75 9th Ave, New York",
-     "how": "L from 14 St-Union Sq to 8 Av",
-     "cost": "About $17"
+     "n": "Union Square",
+     "lat": 40.7359,
+     "lng": -73.9911,
+     "q": "Union Square Park New York",
+     "t": "15:55",
+     "m": 15,
+     "do": "Walk the south side of the park, then follow Broadway to 12th Street.",
+     "key": false,
+     "how": "From W 23rd use live transit or walk southeast via Broadway.",
+     "when": [
+      "edge",
+      "late"
+     ]
     },
     {
-     "n": "Walk the High Line north",
-     "lat": 40.7431,
-     "lng": -74.0073,
-     "t": "13:25",
-     "m": 60,
-     "do": "Old rail line above the streets, straight to Hudson Yards. Go in the cold with a coffee, it takes 40 minutes.",
-     "q": "The High Line, 10th Ave and W 14th St, New York",
-     "out": true,
-     "cost": "Free"
+     "n": "Union Square and Strand books",
+     "lat": 40.7333,
+     "lng": -73.9909,
+     "q": "Strand Bookstore, 828 Broadway, New York",
+     "t": "16:15",
+     "m": 20,
+     "do": "Browse Strand’s sidewalk carts and the shelves inside. Leave by 4:35 for Herald Square.",
+     "key": false,
+     "when": [
+      "edge",
+      "late"
+     ]
     },
     {
-     "n": "The Vessel, then warm up",
-     "lat": 40.7538,
-     "lng": -74.0022,
-     "t": "14:30",
-     "m": 35,
-     "do": "Photo outside, then thaw in the mall next door. Toilets upstairs.",
-     "q": "The Vessel, Hudson Yards, New York",
-     "cost": "Free"
-    },
-    {
-     "n": "Edge at sunset",
-     "lat": 40.7538,
-     "lng": -74.0009,
-     "t": "15:15",
-     "m": 95,
-     "do": "Glass floor, city going gold and then lit. Sun sets 4:36.",
-     "q": "Edge, 30 Hudson Yards, New York",
-     "key": true,
-     "out": true,
-     "cost": "From about $44",
-     "skip": "If you cannot see the top of the tower from the street, do not pay."
-    },
-    {
-     "n": "Dinner: Turco",
-     "lat": 40.7592,
-     "lng": -73.9918,
-     "t": "17:15",
+     "n": "Herald Square · Macy’s",
+     "lat": 40.7508,
+     "lng": -73.9894,
+     "q": "Macys Herald Square New York",
+     "t": "17:00",
      "m": 45,
-     "do": "Falafel plate for the vegetarian, chicken kebab or shawarma for you two. Warm, with rice and salad.",
-     "q": "Turco Mediterranean Grill, 604 9th Ave, New York",
-     "cost": "About $17"
+     "do": "Look up Broadway at the lights. Only go inside if time allows. Eat before the game and leave by 5:45.",
+     "key": false,
+     "how": "Walk back to Union Square. Take an uptown N, Q, R or W to 34 St–Herald Sq."
     },
     {
      "n": "Madison Square Garden",
      "lat": 40.7505,
      "lng": -73.9934,
-     "t": "18:20",
-     "m": 200,
-     "do": "Rangers v Red Wings, 7 PM. Go in. Doors early for warm-ups against the glass.",
      "q": "Madison Square Garden, New York",
+     "t": "18:10",
+     "m": 175,
+     "do": "Enter at the gate on your ticket. Doors at 6 PM, aim to clear security by 6:30. Rangers vs Detroit starts at 7. Finish time approximate.",
      "key": true,
-     "cost": "Ticket"
+     "link": [
+      "Game details",
+      "https://www.msg.com/events-tickets/new-york-rangers-detroit-red-wings-madison-square-garden-december-2026/3B0064F1B1E24472"
+     ],
+     "when": [
+      "game",
+      "ticket"
+     ]
     },
     {
-     "n": "Times Square",
-     "lat": 40.758,
-     "lng": -73.9855,
-     "t": "22:00",
-     "m": 40,
-     "do": "Red steps, screens, photos, then out. Do not take a free CD or pose with characters.",
-     "q": "TKTS Red Steps, Times Square, New York",
-     "key": true,
-     "out": true,
-     "cost": "Free"
+     "n": "Madison Square Garden",
+     "lat": 40.7505,
+     "lng": -73.9934,
+     "q": "Madison Square Garden, New York",
+     "t": "18:10",
+     "m": 15,
+     "do": "See the marquee from Seventh Avenue for free. No ticket needed outside. Walk east on 32nd for dinner.",
+     "key": false,
+     "link": [
+      "Game and ticket info",
+      "https://www.msg.com/events-tickets/new-york-rangers-detroit-red-wings-madison-square-garden-december-2026/3B0064F1B1E24472"
+     ],
+     "when": [
+      "game",
+      "outside"
+     ]
     }
    ],
-   "night": "Rangers, Times Square, then Pianos at 158 Ludlow St until 4 AM. F from 42 St to 2 Av. Joe’s at 1435 Broadway is open to 3.",
-   "planB": "Too windy for Edge? SUMMIT One Vanderbilt is the indoor one, with mirror rooms."
+   "night": "Rangers vs Detroit at 7 PM if ticketed. Otherwise see the arena exterior and grab dinner in Koreatown on W 32nd.",
+   "planB": "If the deck is fogged in, sold out or too expensive, keep the free Vessel view and High Line. If you exit after 3 PM, use the short route. After 4 PM on game night go straight to Herald Square.",
+   "options": [
+    {
+     "id": "edge",
+     "title": "Edge entry",
+     "choices": [
+      [
+       "early",
+       "Before lunch"
+      ],
+      [
+       "late",
+       "After lunch"
+      ]
+     ]
+    },
+    {
+     "id": "game",
+     "title": "Evening",
+     "choices": [
+      [
+       "outside",
+       "MSG exterior"
+      ],
+      [
+       "ticket",
+       "Game tickets"
+      ]
+     ]
+    }
+   ]
   },
   {
    "date": "2026-12-30",
@@ -490,118 +680,192 @@ window.NYC={
    "num": 5,
    "c": "#0039a6",
    "on": "#fff",
-   "name": "Full Brooklyn day",
-   "leave": "9:30",
-   "wx": "Partly cloudy, 42°F, breezy",
-   "wear": "Overcoat, hoodie, hat, gloves. Edge is an open deck about 100 floors up.",
-   "warn": "A whole day for Brooklyn, dry and clear. Hat and gloves for the bridge.",
+   "name": "Brooklyn Bridge, DUMBO & Dyker Heights",
+   "leave": "10:40",
+   "wx": "Breezy with some sun · high near 47°F / 8°C",
+   "wear": "Gloves, beanie and windproof outer layer. Warm up before sunset.",
+   "warn": "Protect the 4:15 PM waterfront spot. The optional murals and Chinatown are also on Jan 1. Only add them if dry and ahead of schedule.",
    "stops": [
+    {
+     "n": "Bowery Mural",
+     "lat": 40.7243,
+     "lng": -73.9927,
+     "q": "Bowery Mural, 76 E Houston St, New York",
+     "t": "11:45",
+     "m": 5,
+     "do": "Start at the north end for a straight walk south. The artwork changes.",
+     "key": false,
+     "how": "Take the subway to Broadway–Lafayette and walk east on Houston.",
+     "when": [
+      "alley",
+      "extra"
+     ]
+    },
+    {
+     "n": "Freeman Alley graffiti",
+     "lat": 40.7217,
+     "lng": -73.9926,
+     "q": "Freeman Alley, 12 Rivington St, New York",
+     "t": "11:57",
+     "m": 8,
+     "do": "A quick street-art stop off Rivington. Head south via Bowery.",
+     "key": false,
+     "when": [
+      "alley",
+      "extra"
+     ]
+    },
+    {
+     "n": "Chinatown",
+     "lat": 40.7144,
+     "lng": -73.9979,
+     "q": "Doyers Street, New York",
+     "t": "12:20",
+     "m": 10,
+     "do": "Pell and Doyers streets, then head down Centre Street. Skip the arcade today.",
+     "key": false,
+     "when": [
+      "alley",
+      "extra"
+     ]
+    },
     {
      "n": "Walk the Brooklyn Bridge",
      "lat": 40.7127,
      "lng": -74.0043,
-     "t": "10:15",
-     "m": 65,
-     "do": "Start at City Hall and walk to Brooklyn. Stop at both towers.",
      "q": "Brooklyn Bridge Pedestrian Walkway, Centre St, New York",
+     "t": "11:45",
+     "m": 70,
+     "do": "Use a restroom before crossing. Enter by City Hall, follow the pedestrian path and take the Washington Street stairs on the Brooklyn side.",
      "key": true,
-     "out": true,
-     "how": "A or C from 125 St to Chambers St",
-     "cost": "Free"
+     "how": "1 to Chambers St, then walk east to City Hall.",
+     "when": [
+      "alley",
+      "direct"
+     ]
+    },
+    {
+     "n": "Walk the Brooklyn Bridge",
+     "lat": 40.7127,
+     "lng": -74.0043,
+     "q": "Brooklyn Bridge Pedestrian Walkway, Centre St, New York",
+     "t": "12:45",
+     "m": 50,
+     "do": "Use a restroom before crossing. Enter by City Hall, follow the pedestrian path and take the Washington Street stairs on the Brooklyn side.",
+     "key": true,
+     "when": [
+      "alley",
+      "extra"
+     ]
+    },
+    {
+     "n": "Lunch · Time Out Market",
+     "lat": 40.7034,
+     "lng": -73.9921,
+     "q": "Time Out Market New York, 55 Water St, Brooklyn",
+     "t": "13:15",
+     "m": 55,
+     "do": "55 Water St. Split up to order and regroup indoors. Try chicken or plant-based noodles after checking stock and cooking fat. Budget about $18–25. Check the rooftop if open.",
+     "key": false,
+     "when": [
+      "alley",
+      "direct"
+     ]
+    },
+    {
+     "n": "Lunch · Time Out Market",
+     "lat": 40.7034,
+     "lng": -73.9921,
+     "q": "Time Out Market New York, 55 Water St, Brooklyn",
+     "t": "13:50",
+     "m": 40,
+     "do": "55 Water St. Split up to order and regroup indoors. Try chicken or plant-based noodles after checking stock and cooking fat. Budget about $18–25. Check the rooftop if open.",
+     "key": false,
+     "when": [
+      "alley",
+      "extra"
+     ]
     },
     {
      "n": "Manhattan Bridge photo",
      "lat": 40.7033,
      "lng": -73.9894,
-     "t": "11:30",
-     "m": 30,
-     "do": "Washington and Water St. The Empire State Building sits inside the bridge leg.",
      "q": "Washington Street and Water Street, Brooklyn, NY",
-     "key": true,
-     "out": true,
-     "cost": "Free"
-    },
-    {
-     "n": "Lunch: Westville",
-     "lat": 40.7019,
-     "lng": -73.9895,
-     "t": "12:05",
-     "m": 60,
-     "do": "Falafel sandwich or four-vegetable plate for the vegetarian, chicken for you two. Warm and sit-down.",
-     "q": "Westville Dumbo, 81 Washington St, Brooklyn, NY",
-     "cost": "About $19"
+     "t": "14:40",
+     "m": 15,
+     "do": "Washington at Water Street, the Once Upon a Time in America poster view. Frame the Manhattan Bridge from the sidewalk.",
+     "key": false
     },
     {
      "n": "Jane’s Carousel and the waterfront",
      "lat": 40.7045,
      "lng": -73.9924,
-     "t": "13:15",
-     "m": 45,
-     "do": "Old carousel in a glass box between the two bridges.",
      "q": "Jane's Carousel, Old Dock St, Brooklyn, NY",
-     "out": true,
-     "cost": "About $4"
+     "t": "15:05",
+     "m": 25,
+     "do": "See the glass carousel pavilion even if rides are closed. Follow the river toward Main Street.",
+     "key": false
     },
     {
-     "n": "Brooklyn Heights Promenade",
-     "lat": 40.6961,
-     "lng": -73.9976,
-     "t": "14:25",
-     "m": 45,
-     "do": "The whole Wall Street skyline from one long bench.",
-     "q": "Brooklyn Heights Promenade, Brooklyn, NY",
-     "out": true,
-     "cost": "Free"
+     "n": "Jacques Torres · DUMBO",
+     "lat": 40.7033,
+     "lng": -73.9916,
+     "q": "Jacques Torres Chocolate 66 Water St Brooklyn",
+     "t": "15:35",
+     "m": 25,
+     "do": "Optional warm-up. Share a Wicked hot chocolate. If the line runs past 4, go to the beach.",
+     "key": false
     },
     {
      "n": "Sunset at Pebble Beach",
      "lat": 40.7044,
      "lng": -73.9905,
-     "t": "15:45",
-     "m": 65,
-     "do": "Both bridges light up. Sun sets 4:37.",
      "q": "Pebble Beach, Brooklyn Bridge Park, Brooklyn, NY",
-     "key": true,
-     "out": true,
-     "cost": "Free"
-    },
-    {
-     "n": "Dinner: Time Out Market",
-     "lat": 40.7034,
-     "lng": -73.9921,
-     "t": "16:55",
-     "m": 60,
-     "do": "Rogue Panda noodles or veggie pizza for the vegetarian, Jacob’s Pickles chicken for you two. Go up to the roof.",
-     "q": "Time Out Market New York, 55 Water St, Brooklyn",
-     "cost": "About $18"
-    },
-    {
-     "n": "Lisbonata egg tarts",
-     "lat": 40.6726,
-     "lng": -73.9577,
-     "t": "18:35",
+     "t": "16:15",
      "m": 30,
-     "do": "Portuguese tarts, warm. Get pistachio and plain. Open to 8.",
-     "q": "Lisbonata, 619 St Johns Pl, Brooklyn, NY",
-     "how": "2 or 3 from Clark St to Franklin Av",
-     "skip": "This is the only full evening it is open all week."
+     "do": "Sunset at 4:37 PM. Claim a spot facing Lower Manhattan by 4:15. Stay through the first skyline lights.",
+     "key": true
+    },
+    {
+     "n": "Brooklyn Heights Promenade · north end",
+     "lat": 40.7001,
+     "lng": -73.9961,
+     "q": "Columbia Heights and Orange St Brooklyn NY",
+     "t": "17:05",
+     "m": 18,
+     "do": "Walk via the Squibb Park Bridge if open. Get a skyline shot and head to Court St. Skip this if delayed.",
+     "key": false
     },
     {
      "n": "Dyker Heights Christmas lights",
      "lat": 40.6188,
      "lng": -74.0131,
-     "t": "20:05",
-     "m": 50,
-     "do": "Whole streets of houses gone mad with lights.",
      "q": "Dyker Heights Christmas Lights, 1130 84th St, Brooklyn, NY",
-     "out": true,
-     "how": "4 from Franklin Av to Atlantic Av, then the D to 79 St and walk 15 min",
-     "cost": "Free",
-     "skip": "First thing to drop if you are tired. The D goes all the way home."
+     "t": "18:35",
+     "m": 85,
+     "do": "Explore 83rd to 86th Streets between 11th and 13th avenues. Start near 84th and 12th. Stay on sidewalks and off private property.",
+     "key": true,
+     "how": "Leave by 5:25. Walk to Court St, take a Bay Ridge R to 86 St, then walk east about 20–25 minutes. Allow 70–85 minutes including waits."
     }
    ],
-   "night": "Skip the lights and go to Up Stairs karaoke, 59 Canal St, Chinatown. Dive bar, open to 2:30 AM.",
-   "planB": "Too cold? Do the bridge, lunch and Lisbonata, and drop the rest."
+   "night": "Walk the lights until 8. Return via D at 79 St or R at 86 St, whichever works best from your last block.",
+   "planB": "If the bridge is too wet or windy, take the F to York St and walk to lunch. If running late, cut the promenade first. Leave the waterfront by 5:30 for Dyker.",
+   "options": [
+    {
+     "id": "alley",
+     "title": "Start in Manhattan",
+     "choices": [
+      [
+       "direct",
+       "Direct to bridge"
+      ],
+      [
+       "extra",
+       "Add 3 detours"
+      ]
+     ]
+    }
+   ]
   },
   {
    "date": "2026-12-31",
@@ -610,94 +874,173 @@ window.NYC={
    "num": 6,
    "c": "#fccc0a",
    "on": "#111",
-   "name": "SUMMIT, Caffè Panna, midnight",
-   "leave": "9:30",
-   "wx": "Clear, 46°F, cold by midnight",
-   "wear": "Overcoat plus every layer you have tonight. You will be standing still.",
-   "warn": "Be out of Midtown by 2:30 PM unless you want the ball drop. Shops close early.",
+   "name": "Coke float, Grand Central & NYE",
+   "leave": "11:00",
+   "wx": "Plan for a cold wait outdoors at midnight. Recheck before leaving.",
+   "wear": "Warm layers and gloves. Charge your phone and pack a power bank.",
+   "warn": "Check holiday hours before leaving for Lexington. If closed, skip straight to lunch. Keep the entire afternoon after Grand Central free.",
    "stops": [
     {
-     "n": "SUMMIT One Vanderbilt",
-     "lat": 40.7528,
-     "lng": -73.9787,
-     "t": "10:15",
-     "m": 90,
-     "do": "Mirror rooms and glass boxes over the street. The Empire State Building is right in front of you.",
-     "q": "SUMMIT One Vanderbilt, 45 E 42nd St, New York",
-     "key": true,
-     "how": "B or D from 125 St to 42 St-Bryant Park, then walk 8 min",
-     "cost": "From $44",
-     "skip": "Paid for Edge already? Skip it and go straight to 34th St. Book ahead."
+     "n": "Lexington Candy Shop",
+     "lat": 40.7775,
+     "lng": -73.958,
+     "q": "Lexington Candy Shop 1226 Lexington Ave New York",
+     "t": "12:00",
+     "m": 35,
+     "do": "Order a Coke float at the old soda fountain. Leave by 12:35. Skip if the queue is longer than 15 minutes.",
+     "key": false,
+     "link": [
+      "Check the diner",
+      "https://www.lexingtoncandyshop.com/"
+     ],
+     "how": "Use live transit to 86 St on Lexington. Walk south to 83rd.",
+     "when": [
+      "float",
+      "yes"
+     ]
+    },
+    {
+     "n": "Lunch · Los Tacos No. 1",
+     "lat": 40.7515,
+     "lng": -73.9777,
+     "q": "Los Tacos No. 1, 125 Park Ave, New York",
+     "t": "13:05",
+     "m": 45,
+     "do": "125 Park Ave. Order chicken or cactus on corn tortillas. Confirm no lard, beef or pork. Allow $15–20 each and check holiday hours.",
+     "key": false,
+     "how": "Take the downtown 4, 5 or 6 from 86 St to Grand Central.",
+     "when": [
+      "float",
+      "yes"
+     ]
+    },
+    {
+     "n": "Lunch · Los Tacos No. 1",
+     "lat": 40.7515,
+     "lng": -73.9777,
+     "q": "Los Tacos No. 1, 125 Park Ave, New York",
+     "t": "13:05",
+     "m": 45,
+     "do": "125 Park Ave. Order chicken or cactus on corn tortillas. Confirm no lard, beef or pork. Allow $15–20 each and check holiday hours.",
+     "key": false,
+     "how": "Take the 1 to Times Sq and the shuttle to Grand Central.",
+     "when": [
+      "float",
+      "no"
+     ]
     },
     {
      "n": "Grand Central",
      "lat": 40.7527,
      "lng": -73.9772,
-     "t": "11:50",
-     "m": 20,
-     "do": "Star ceiling, then whisper into opposite corners by the Oyster Bar.",
      "q": "Grand Central Terminal, New York",
-     "cost": "Free",
-     "skip": "The deck entrance is inside this building."
-    },
-    {
-     "n": "Empire State Building and Macy’s",
-     "lat": 40.7484,
-     "lng": -73.9857,
-     "t": "12:25",
-     "m": 20,
-     "do": "Look up from 34th St, see the gold lobby, thaw in Macy’s.",
-     "q": "Empire State Building, New York",
-     "key": true,
-     "cost": "Free"
-    },
-    {
-     "n": "Lunch: Bareburger",
-     "lat": 40.7432,
-     "lng": -73.9802,
-     "t": "12:55",
-     "m": 50,
-     "do": "Black bean burger for the vegetarian, chicken sandwich for you two.",
-     "q": "Bareburger, 430 3rd Ave, New York",
-     "cost": "About $18"
-    },
-    {
-     "n": "Caffè Panna",
-     "lat": 40.737,
-     "lng": -73.9867,
      "t": "14:00",
-     "m": 30,
-     "do": "Ice cream with fresh whipped cream on top.",
-     "q": "Caffe Panna, 77 Irving Pl, New York",
-     "skip": "Opens 1:30. Closed Mondays."
+     "m": 40,
+     "do": "Look up at the ceiling, see the clock and try the whispering gallery by the Oyster Bar. Lower-level restrooms before heading home.",
+     "key": true
     },
     {
      "n": "Go home, charge phones, nap",
      "lat": 40.8157,
      "lng": -73.9583,
-     "t": "15:20",
-     "m": 410,
-     "do": "Not optional. Eat before 8 at Yemeni Restaurant on 125th, or giant slices at Koronet Pizza.",
      "q": "125 St station, Broadway, New York",
-     "how": "N, Q or R from 14 St-Union Sq to 34 St, then the D to 125 St"
+     "t": "15:30",
+     "m": 330,
+     "do": "Nap, charge phones and have dinner. Check event updates, pack physical ID and use the restroom. Set a 9 PM departure alarm.",
+     "key": false,
+     "home": true,
+     "how": "Head back by 2:45 PM. Follow live transit home around Midtown street closures."
     },
     {
-     "n": "Midnight fireworks, Central Park",
-     "lat": 40.7709,
-     "lng": -73.975,
-     "t": "22:45",
-     "m": 95,
-     "do": "Free, about 20 minutes from midnight. The 72nd St Transverse shuts at 7:15 PM, so stay well south of it near Sheep Meadow and follow police directions.",
-     "q": "Sheep Meadow, Central Park, New York",
+     "n": "Prospect Park · Grand Army Plaza",
+     "lat": 40.6738,
+     "lng": -73.9701,
+     "q": "Grand Army Plaza Brooklyn NY",
+     "t": "22:30",
+     "m": 105,
+     "do": "Free celebration from 10 PM to 12:30 AM. Fireworks at midnight. Pick a meeting point before entering and follow posted access signs.",
      "key": true,
-     "out": true,
-     "how": "A or D from 125 St to 59 St-Columbus Circle, then walk north",
-     "cost": "Free",
-     "skip": "View from here is not guaranteed, and weather can cancel it. Check in the afternoon."
+     "link": [
+      "NYC Parks event",
+      "https://nycgovparks.org/parks/grand-army-plaza/events/2026/12/31/new-years-eve-celebration-in-prospect-park"
+     ],
+     "how": "Leave around 9 PM. Take the 1 to 96 St and transfer to a Brooklyn-bound 2 or 3 to Grand Army Plaza. Check live service."
+    },
+    {
+     "n": "Friends & Lovers · Love Supreme",
+     "lat": 40.678,
+     "lng": -73.9593,
+     "q": "Friends and Lovers 641 Classon Ave Brooklyn NY",
+     "t": "25:15",
+     "m": 100,
+     "do": "Jan 1. Limited $30 tickets after 1 AM ($90 for three before fees). Ends at 4 AM. Confirm availability and ID policy before leaving the plaza.",
+     "key": false,
+     "link": [
+      "Event and tickets",
+      "https://www.fnlbk.com/upcoming/2026/12/31/love-supreme-the-friends-lovers-nye-celebration"
+     ],
+     "how": "Stay in Brooklyn. Check local transit before leaving the plaza.",
+     "when": [
+      "party",
+      "friends"
+     ]
+    },
+    {
+     "n": "The Delancey",
+     "lat": 40.7183,
+     "lng": -73.985,
+     "q": "The Delancey 168 Delancey St New York",
+     "t": "25:30",
+     "m": 90,
+     "do": "Jan 1. 21+ with valid ID. Confirm afterparty wristband and cost. More travel than staying in Brooklyn, so skip if there is a cover or long line.",
+     "key": false,
+     "link": [
+      "Check venue",
+      "https://thedelancey.com/"
+     ],
+     "how": "Allow an hour or more across the river. Check current subway service before leaving.",
+     "when": [
+      "party",
+      "del"
+     ]
     }
    ],
-   "night": "After the fireworks, take the D to Grand St. The Delancey has a ticketed after party from 1 AM to 8 AM. Want a party at midnight instead? Ray’s Bar, 177 Chrystie St, was selling $35 tickets.",
-   "planB": "If someone is frozen or broke, watch from home and go out at 11:30 to a bar near 125th."
+   "night": "Free midnight fireworks at Grand Army Plaza in Brooklyn. Meet outside the densest crowd if separated. Check MTA changes before both rides.",
+   "planB": "If the event changes or everyone is exhausted, celebrate at the apartment. No need to commit to a cover charge. Check last entry before paying for any party.",
+   "options": [
+    {
+     "id": "float",
+     "title": "Lunch route",
+     "choices": [
+      [
+       "yes",
+       "Coke float first"
+      ],
+      [
+       "no",
+       "Lunch only"
+      ]
+     ]
+    },
+    {
+     "id": "party",
+     "title": "After midnight",
+     "choices": [
+      [
+       "end",
+       "Home after fireworks"
+      ],
+      [
+       "friends",
+       "Friends & Lovers"
+      ],
+      [
+       "del",
+       "The Delancey"
+      ]
+     ]
+    }
+   ]
   },
   {
    "date": "2027-01-01",
@@ -1874,6 +2217,20 @@ window.NYC={
    "lat": 40.75265,
    "lng": -73.97726,
    "hours": "Follow the lower-level signs. Check access on arrival."
+  },
+  {
+   "n": "Shops at Hudson Yards",
+   "lat": 40.7537,
+   "lng": -74.0016,
+   "q": "20 Hudson Yards New York",
+   "hours": "During mall hours. Follow restroom signs inside."
+  },
+  {
+   "n": "Main Street · Brooklyn Bridge Park",
+   "lat": 40.7044,
+   "lng": -73.9896,
+   "q": "99 Plymouth Street Brooklyn New York",
+   "hours": "Check posted winter hours at the park building."
   }
  ],
  "NIGHTS": [
@@ -2053,11 +2410,9 @@ window.NYC={
    {
     "t": "New Year’s Eve, honestly",
     "l": [
-     "Times Square viewing pens open at 3 PM and the ball drops at 11:59 PM. There are no portable toilets, and backpacks, umbrellas and alcohol are banned.",
-     "Leave the pen and you lose the spot. Only do it if all three of you really want it.",
-     "Better and free: Central Park fireworks at midnight, seen from south of the closed 72nd St area.",
-     "Ticketed parties found from about $35 to $75, before tax and tip: Ray’s on Chrystie St was the cheapest.",
-     "Subways are packed from 12:15 to 1 AM. Walk ten minutes to the next station before you go down."
+     "Free midnight fireworks at Grand Army Plaza in Brooklyn. Meet outside the densest crowd if separated. Check MTA changes before both rides.",
+     "If the event changes or everyone is exhausted, celebrate at the apartment. No need to commit to a cover charge. Check last entry before paying for any party.",
+     "Friends & Lovers is the shorter trip. Check final entry and cover before leaving the park."
     ]
    },
    {
@@ -2106,9 +2461,8 @@ window.NYC={
      "Natural History Museum, Monday about 2:20 PM.",
      "Museum of Ice Cream, Friday 2:15 PM.",
      "Comedy Cellar, Friday, the show nearest 7:30 PM.",
-     "Edge, Tuesday 3:15 PM.",
+     "Edge student discount is in person only, subject to availability.",
      "Rangers v Red Wings, Tuesday 7 PM.",
-     "SUMMIT One Vanderbilt, Thursday 10:15 AM.",
      "House of Yes, Saturday 10 PM. New Year’s Eve party, if you want one.",
      "Madame Tussauds, Saturday 6 PM. $10 cheaper online."
     ]
@@ -2163,6 +2517,6 @@ window.NYC={
    }
   ]
  },
- "CHECKED": "Weather checked the morning of Dec 27. Dessert and restaurant hours are from Google on Dec 27. Look again each morning.",
+ "CHECKED": "Dec 29 update · Check holiday hours, live transit and weather each morning.",
  "MAP": "M315 1135l 7 3 6 2 6 3 4 1 3 1 6 3 7 3 2 1 5 1 -6 1 -12 1 -4 1 -4 0 -10 1 -12 1 -5 0 -6 -2 0 -3 3 -8 5 -12 5 2zM393 1093l -2 2 -2 5 -7 -2 -13 -5 -6 -3 -7 -2 -6 -3 3 -5 4 -7 10 6 3 1 4 3 19 10zM380 1031l -3 6 -4 6 -3 6 -4 6 -3 6 -3 6 -3 6 -18 -9 -3 -2 -2 -1 -2 -1 -2 -1 -2 -2 -6 -3 4 -6 3 -6 3 -6 4 -6 3 -6 3 -6 17 9 3 -6 18 10zM187 1082l 5 4 6 5 3 3 2 2 5 5 5 5 -2 3 -3 5 -4 6 -4 5 -3 6 -2 2 -2 4 -3 6 -4 5 -3 5 -13 -8 -10 -5 -2 -2 0 -7 1 -4 0 -3 1 -3 0 -4 0 -3 1 -4 0 -3 1 -6 1 -7 1 -7 1 -7 1 -6 1 -7 1 -4 2 2 10 10 3 3 4 4zM394 1006l -4 7 -3 6 -4 7 -3 5 -18 -10 -3 6 -17 -9 3 -5 4 -7 3 -6 4 -6 4 -7 8 4 5 3 4 2 8 4 9 6zM372 880l -3 7 -3 6 -4 6 -3 6 -4 7 -3 6 -4 6 -7 -3 -5 -3 -6 -3 -3 -2 -3 -2 2 -4 1 -2 4 -7 3 -7 4 -6 3 -6 4 -6 3 -6 13 7 11 6zM372 765l -3 7 -4 6 -3 6 -4 6 -3 7 -3 6 -4 6 -24 -13 3 -7 4 -6 3 -6 3 -7 4 -5 3 -7 4 -6 24 13zM235 854l -3 6 -3 6 -4 6 -3 5 -22 -11 -2 -2 -3 -2 -16 -8 3 -6 3 -6 4 -6 3 -6 22 12 21 12zM397 721l -4 6 -3 7 -4 6 -3 6 -4 6 -3 6 -4 7 -24 -13 4 -7 3 -6 3 -7 4 -6 4 -6 3 -7 3 -6 15 9 10 5zM498 736l -4 6 -3 7 -4 6 -3 6 -3 5 -19 -9 -16 -9 3 -6 3 -7 4 -6 3 -6 4 -6 17 9 18 10zM470 704l -4 7 -3 6 -4 6 -3 6 -4 6 -3 7 -3 6 -13 -7 -6 -3 -5 -3 3 -7 3 -6 4 -6 3 -7 3 -6 4 -6 4 -6 12 7 12 6zM446 691l -4 6 -4 6 -3 6 -3 7 -4 6 -3 6 -4 6 -12 -6 -12 -7 3 -6 3 -7 4 -6 4 -6 3 -6 3 -7 4 -6 12 7 12 6zM277 778l -4 7 -3 6 -3 6 -4 6 -21 -12 -10 -5 -12 -7 3 -6 4 -7 3 -5 4 -7 6 3 6 4 9 5 22 12zM421 677l -4 6 -3 7 -3 6 -4 6 -4 6 -3 7 -3 6 -10 -5 -15 -9 4 -6 3 -6 4 -6 3 -7 4 -6 3 -6 4 -6 24 13zM291 753l -3 6 -4 6 -4 6 -3 7 -22 -12 -9 -5 -5 -3 -7 -4 4 -7 3 -6 3 -6 4 -6 11 6 5 3 6 3 21 12zM432 657l -3 7 -4 6 -4 7 -24 -13 3 -7 4 -7 4 -7 15 9 4 2 5 3zM456 671l -3 6 -4 7 -3 7 -13 -7 -12 -7 4 -7 4 -6 3 -7 12 7 12 6zM481 685l -3 6 -4 7 -4 6 -12 -6 -12 -7 3 -7 4 -7 3 -6 13 7 12 7zM348 752l -4 6 -3 7 -4 5 -3 7 -11 -6 -11 -6 -21 -12 3 -6 4 -7 3 -6 4 -6 10 6 11 5 5 3 17 10zM494 659l -3 7 -3 6 -4 6 -3 7 -12 -7 -12 -6 3 -8 3 -5 4 -7 3 -6 12 7 12 6zM305 728l -4 6 -3 6 -4 7 -3 6 -21 -12 -5 -2 -6 -4 -11 -6 3 -5 1 -2 1 -2 2 -3 3 -7 4 -6 11 6 10 6 22 12zM519 557l -3 6 -3 7 -4 6 -4 6 -3 7 -4 7 -4 6 -12 -7 -12 -7 3 -6 4 -7 4 -6 4 -7 3 -6 3 -7 4 -6 12 7 11 6zM569 525l -3 6 -4 7 -4 6 -3 6 -4 7 -3 7 -4 6 -12 -6 -12 -7 3 -7 4 -6 4 -7 3 -6 3 -7 4 -6 4 -7 12 7 12 7zM545 511l -4 7 -4 6 -3 7 -3 6 -4 7 -4 6 -4 7 -12 -7 -12 -7 4 -6 3 -6 4 -8 4 -6 3 -7 4 -6 3 -6 12 7 12 6zM611 531l -4 7 -3 6 -18 -10 -17 -9 3 -6 4 -7 17 9 18 10zM622 512l -4 6 -3 6 -4 7 -18 -10 -17 -9 4 -7 3 -6 4 -7 17 10 18 10zM576 512l -4 7 -3 6 -12 -7 -12 -6 3 -7 4 -7 12 7 12 7zM594 480l -4 6 -3 6 -4 7 -3 6 -4 7 -12 -7 -11 -6 3 -7 3 -7 4 -6 3 -6 3 -7 13 7 12 7zM402 551l -3 6 -4 6 -3 7 -3 6 -22 -12 -4 -2 -2 -1 -15 -9 3 -6 4 -7 3 -6 3 -6 3 1 2 2 17 9 21 12zM639 481l -1 3 -2 3 -2 2 -1 2 -1 2 -3 7 -4 6 -3 6 -18 -10 -17 -10 3 -6 4 -6 3 -6 4 -7 3 -6 17 10 18 10zM646 468l -3 6 -2 2 -2 5 -18 -10 -17 -10 4 -6 4 -7 17 10 17 10zM657 448l -7 13 -4 7 -17 -10 -17 -10 3 -7 2 -2 2 -4 1 -2 2 -4 3 2 2 1 7 3 5 3 18 10zM587 435l -4 6 -3 7 -3 6 -4 6 -4 6 -12 -6 -12 -7 3 -6 4 -7 4 -6 3 -6 4 -7 12 7 11 6zM403 449l -4 6 -4 7 -3 6 -4 7 -12 -6 -2 -1 -8 -5 -12 -7 5 -6 -7 -4 -3 -1 -2 -1 -5 -3 -3 -1 -3 -2 3 2 3 -1 2 -4 -8 -1 -2 2 1 -2 5 0 4 0 7 -13 6 -2 4 3 9 9 11 6 9 5 13 7zM668 346l -3 6 -4 7 -4 6 -3 6 -3 6 -4 7 -4 7 -12 -7 -11 -6 2 -7 4 -7 4 -6 1 -4 2 -3 2 -2 1 -3 4 -7 4 -7 6 4 6 3 4 3 3 1 2 1 3 2zM713 347l -2 4 -1 2 -2 2 -1 3 -1 2 -2 3 -1 2 -3 7 -4 6 -4 7 -18 -10 -17 -10 4 -6 4 -7 3 -6 1 -2 2 -4 1 -2 1 -2 1 -2 2 -2 1 -2 1 -2 3 1 2 1 4 3 8 4 2 1 2 1 3 2 2 1 2 1 7 4zM668 288l -3 6 -3 6 -4 7 -4 7 -2 2 -1 4 -2 2 -2 4 -1 2 -1 2 -1 2 -4 -2 -9 -5 -3 -2 -9 -4 1 -2 1 -2 2 -3 1 -2 2 -3 1 -2 2 -5 4 -7 4 -7 4 -6 3 -6 12 7 12 6zM644 274l -3 6 -4 6 -4 7 -4 7 -7 -4 -5 -2 -6 -4 -2 -1 -3 -2 3 -7 3 -7 4 -6 4 -7 2 2 22 12zM543 226l -8 13 -3 7 -2 7 -15 -8 4 -6 4 -7 4 -8 3 -5 13 7zM573 243l -4 6 -3 7 -4 7 -4 6 -10 -6 -4 -2 0 -8 1 -9 3 -7 3 -6 11 6 11 6zM714 205l -3 6 -4 7 -3 6 -4 6 -3 7 -4 6 -12 -7 -12 -7 3 -6 4 -6 3 -6 4 -7 3 -6 3 -6 13 6 12 7zM616 267l -4 6 -3 7 -4 7 -1 3 -3 3 -14 -8 -6 -4 -3 -1 -9 -5 -7 -4 -4 -2 4 -6 4 -7 3 -7 4 -6 12 7 9 5 22 11zM630 242l -4 6 -3 6 -1 2 -1 2 -1 2 -4 7 -21 -12 -10 -5 -12 -7 4 -6 3 -7 3 -6 1 -2 3 -4 21 11 22 13zM644 216l -3 6 -4 7 -4 6 -3 7 -21 -12 -22 -12 3 -7 4 -6 4 -7 3 -6 21 11 2 1 20 11zM658 190l -1 2 -2 5 -4 6 -3 6 -4 7 -20 -12 -2 -1 -21 -11 4 -7 1 -2 2 -4 2 -2 2 -4 3 -7 3 -5 3 1 3 2 2 1 2 1 2 1 2 1 6 4 -1 7 21 11zM571 21l 8 6 5 0 3 0 4 2 5 -6 10 5 22 13 -3 7 -4 6 -4 7 -3 6 -5 -3 -16 -9 -14 -8 -5 -2 -5 -3 -3 -1 1 -4 -13 -7 4 -9 10 5 3 -5zM714 89l -20 -12 -23 -12 4 -6 3 -7 4 -6 1 -2 2 -4 2 1 19 11 -3 6 -3 7 -4 6 4 2 18 10 -4 6zM601 192l -3 6 -4 7 -4 6 -3 7 -3 4 -1 2 -3 6 -3 7 -4 6 -11 -6 -11 -6 4 -7 3 -6 4 -6 3 -6 4 -7 10 6 3 -4 1 -2 4 -7 3 -6 11 6zM280 1325l -5 16 -2 5 -2 6 -3 7 -1 4 -2 6 -7 -2 -6 -1 2 -6 2 -6 3 -6 2 -7 2 -5 5 -15 3 -6 12 4 -3 6zM332 1410l -3 6 -3 6 -3 7 -4 6 -3 6 -16 -8 -12 -6 -10 -5 2 -6 3 -6 2 -7 13 5 4 -5 3 -7 11 5 5 3 5 2 6 4zM270 1398l 15 5 -2 5 -2 7 -3 7 -2 7 -1 3 -2 3 -1 4 -1 3 -1 3 -8 -3 -7 -3 -7 -3 -7 -3 2 -6 3 -7 2 -5 3 -9 3 -7 2 -6 14 5zM441 1368l 7 0 8 1 3 15 3 21 -8 0 -8 0 -8 -1 -7 0 -3 -21 -2 -16 4 0 3 0 8 1zM436 1338l 1 3 4 27 -8 -1 -3 0 -4 0 -3 0 -6 0 -6 0 -1 -2 0 -3 -1 -3 0 -3 0 -3 -1 -4 0 -3 -2 -6 0 -3 8 0 7 0 7 1 8 0zM459 1339l 1 3 4 27 -8 0 -8 -1 -7 0 -4 -27 -1 -2 8 -1 7 1 8 0zM535 1395l -5 1 -1 3 0 3 1 3 1 6 -22 3 -15 3 -3 -15 -3 -21 -2 -15 7 -1 7 -1 7 -1 6 -1 9 -2 7 -1 3 16 3 20zM491 1402l -7 1 -7 1 -8 2 -7 -1 -3 -21 -3 -15 8 0 7 -1 7 -1 8 -1 2 15 3 21zM568 1406l 1 7 1 7 1 7 -16 3 -21 3 -1 -7 -1 -7 -1 -8 -1 -5 -1 -3 0 -3 0 -4 5 -1 4 0 3 0 4 -1 6 -1 7 -1 7 -1 1 7 2 8zM565 1391l -7 1 -7 1 -6 1 -4 1 -3 0 -3 0 -3 -20 -3 -16 7 -1 10 -2 7 -1 7 -1 2 16 3 21zM666 1413l -21 3 -3 1 -3 0 -4 1 -3 0 -3 1 -6 0 -1 -7 -1 -7 -1 -7 22 -4 21 -3 1 7 1 8 1 7zM711 1414l -22 3 -21 3 -2 -7 -1 -7 -1 -8 -1 -7 22 -3 22 -3 1 7 1 7 1 7 1 8zM703 1362l 1 3 0 3 1 2 1 7 1 8 -22 3 -22 3 -1 -7 -1 -7 -1 -8 -1 -7 3 -1 18 -2 22 -4 1 3 0 4zM693 1312l -3 0 -4 1 -4 0 -4 1 -5 1 -4 0 -6 1 -3 1 -8 1 -1 -8 -1 -7 -1 -7 19 -3 5 4 5 4 6 4 7 5 2 2zM756 1407l -13 2 -3 0 -2 1 -5 1 -22 3 -1 -8 -1 -7 -1 -7 -1 -7 22 -4 22 -3 1 7 1 8 1 7 2 7zM779 1338l 6 5 -8 10 2 1 4 3 2 2 -10 13 -2 -1 -4 -3 -2 -1 -7 -5 -6 -5 -5 -4 -2 -2 -2 -1 -2 -1 -3 -3 -5 -4 -6 -4 -2 -2 -3 -2 -2 -1 -3 -3 9 -1 7 -1 6 -1 7 -1 13 -2 6 4 5 5 7 5zM801 1356l 6 4 6 4 6 5 6 3 -8 10 -5 7 -6 7 -5 -4 -8 -6 -7 -5 -6 -4 -3 -3 -2 -2 10 -13 -2 -2 -4 -3 -2 -1 8 -10 5 4 6 4 5 5zM874 1425l -10 14 -4 -3 -2 -1 -6 -4 -3 -3 -2 -1 -4 -3 -2 -2 -6 -4 -5 -4 -4 -3 -2 -2 -6 -4 -6 -4 -2 -2 -4 -3 6 -7 5 -7 6 5 6 4 5 4 6 4 6 4 6 5 5 4 6 4 6 5 5 4zM825 1372l 6 3 2 1 5 3 3 1 3 2 7 3 6 4 6 4 5 4 6 5 6 4 5 4 -11 15 -5 -4 -6 -5 -6 -4 -5 -4 -6 -5 -6 -4 -6 -4 -5 -4 -6 -4 -6 -5 7 -10zM924 1393l 6 5 -11 15 -11 14 -5 -4 -3 -2 -3 -2 -4 -3 -2 -2 -6 -4 -5 -4 11 -15 11 -14 5 4 6 4 6 4 5 4zM896 1372l 6 5 -11 14 -11 15 -6 -4 -6 -5 -5 -4 -6 -4 -6 -4 11 -15 6 -7 5 -8 6 4 5 5 6 4 6 4zM868 1351l 3 3 2 1 -5 7 -6 8 -11 15 -7 -3 -3 -2 -2 -1 -6 -3 -2 -1 -6 -3 14 -19 7 -9 4 -6 2 1 2 2 2 1 2 2 2 1 2 1 6 5zM839 1329l 6 5 2 2 2 1 -3 7 -7 9 -14 19 -6 -3 -6 -5 -6 -4 -6 -4 16 -20 2 -3 6 -8 3 -4 2 2 3 2 4 3 2 1zM810 1308l 3 2 3 2 4 3 2 2 6 4 -3 3 -5 8 -3 4 -16 20 -5 -5 -6 -4 -5 -4 -6 -5 14 -19 8 -10 4 -5 5 4zM782 1287l 6 4 5 4 6 4 6 5 -4 5 -7 9 -15 20 -7 -5 -5 -5 -4 -4 -5 -7 -2 -2 -2 -3 11 -15 11 -15 6 5zM776 1282l -11 15 -11 15 -2 -1 -4 -3 -2 -1 -3 -3 -3 -2 -3 -3 -3 -7 -3 -9 -3 -10 3 -2 6 -3 8 -3 4 -3 4 3 6 5 6 4 6 4 5 4zM805 1256l -12 16 -11 15 -6 -5 -5 -4 -6 -4 -6 -4 -6 -5 -4 -3 7 -3 3 -2 8 -4 5 -3 12 -6 4 -1 5 4 6 5 6 4zM810 1260l 6 5 6 4 6 4 5 4 -12 16 -11 15 -5 -4 -6 -5 -6 -4 -5 -4 -6 -4 11 -15 12 -16 5 4zM856 1294l 6 5 -10 12 -2 4 -11 14 -2 -1 -4 -3 -2 -2 -3 -2 -6 -4 -2 -2 -4 -3 -3 -2 -3 -2 11 -15 12 -16 6 5 5 4 6 4 6 4zM879 1312l 5 4 6 4 -11 16 -11 15 -6 -5 -2 -1 -2 -1 -2 -2 -2 -1 -2 -2 -2 -1 -2 -2 -2 -1 -7 -6 11 -14 2 -4 10 -12 6 4 5 4 6 5zM919 1341l -12 16 -11 15 -6 -4 -6 -4 -5 -5 -6 -4 -2 -1 -3 -3 11 -15 11 -16 6 5 6 4 5 4 6 4 6 4zM941 1359l 6 4 -12 16 -11 14 -5 -4 -6 -4 -6 -4 -5 -4 -6 -5 11 -15 12 -16 5 5 6 4 6 4 5 5zM905 1289l -9 12 6 4 11 8 6 4 5 5 4 2 2 2 3 2 3 2 3 3 3 2 2 1 4 3 2 2 3 2 -4 6 -8 10 -5 -5 -6 -4 -6 -4 -5 -5 -6 -4 -6 -4 -5 -4 -6 -4 -6 -5 -6 -4 -5 -4 3 -5 8 -11 9 -11 6 4zM896 1265l -9 11 6 5 6 4 -9 11 -8 11 -3 5 -5 -4 -6 -5 -6 -4 -6 -5 11 -14 9 -12 8 -11 6 4 6 4zM868 1244l 5 4 6 4 5 5 -8 11 -9 12 -11 14 -6 -4 -6 -4 -5 -4 -6 -5 12 -16 9 -11 8 -11 3 3 3 2zM788 1243l -4 1 -12 6 -5 3 -8 4 -3 2 -7 3 -4 3 -8 3 0 -4 -1 -4 -1 -3 0 -4 -1 -3 -1 -4 -1 -3 0 -4 -1 -3 -1 -4 -1 -3 -1 -4 12 -2 2 -1 23 -5 12 -2 13 -3 12 -3 13 -2 5 -1 -4 4 -4 5 -8 8 -2 3 -6 7 -7 8 -1 2zM692 1147l 24 1 2 8 3 7 0 3 -18 6 -8 3 -18 5 -3 -7 -2 -7 -3 -6 -1 -4 -1 -3 6 0 18 -6zM677 1180l 1 5 1 3 -3 0 -3 1 -3 0 -3 0 -3 1 -3 0 -4 0 -2 1 -3 0 -4 1 -3 0 -4 0 -1 -7 -1 -7 -1 -7 -1 -7 13 -2 12 -1 7 -1 3 6 2 7 3 7zM649 1098l -9 6 -9 8 -3 2 -10 1 -1 -7 -2 -21 -2 -12 7 -2 5 0 3 0 7 -2 6 -1 3 0 1 6 1 7 0 6 1 6 1 2zM637 1164l 1 7 1 7 1 7 1 7 -3 1 -5 1 -3 0 -1 5 -12 4 -1 -7 -1 -8 -1 -7 -1 -7 -1 -7 -1 -8 13 -1 12 -2 1 8zM661 1248l -13 2 -2 -7 -11 1 -2 -14 -1 -7 -1 -7 -1 -8 -1 -7 -1 -7 5 0 5 -1 3 -1 4 0 3 0 3 -1 3 0 0 6 1 6 0 3 1 6 1 7 1 7 1 8 1 7 1 7zM668 1293l -19 3 -15 2 -6 1 -8 1 -12 2 -3 -1 -4 -5 -4 -5 7 -7 7 -6 14 -12 4 -3 6 5 3 2 3 3 6 4 2 1 3 3 6 4 7 6 3 2zM601 1083l -15 13 -6 6 -4 6 -5 5 -5 6 -4 5 -10 -8 -10 -8 5 -5 5 -6 4 -6 5 -5 4 -6 2 -2 2 -2 6 -2 2 -1 4 -2 7 -3 6 -3 7 18zM597 1291l 4 5 4 5 -6 2 -3 1 -3 0 -3 0 -3 1 -6 1 -7 1 -7 1 -6 1 -8 1 -1 -7 0 -3 -2 -8 13 -11 14 -13 5 6 5 5 5 6 5 6zM577 1268l -14 13 -13 11 -5 -6 -5 -5 -4 -6 -4 -5 -2 -2 -2 -3 3 -5 5 -12 2 -5 1 -2 1 -2 1 -4 1 -4 0 -4 3 3 4 4 4 6 5 6 5 5 5 6 5 6 4 5zM562 1124l -4 6 -5 5 -4 6 -5 5 -4 6 -4 4 -2 2 -2 3 -11 -6 -11 -6 3 -5 3 -3 4 -5 5 -6 4 -5 5 -6 4 -5 4 -6 10 8 10 8zM579 1012l -7 1 -22 2 -12 2 -16 2 1 -4 0 -3 0 -4 -1 -2 -1 -8 -1 -8 -2 -6 16 -3 12 -1 26 -3 0 7 1 7 1 7 3 7 2 7zM613 1075l -6 3 -6 5 -7 -18 -6 3 -7 3 -4 2 -2 1 -5 1 -11 -9 5 -5 1 -2 1 -2 8 -3 6 -3 7 -2 6 -3 7 -3 7 17 6 15zM641 1045l 3 25 -3 0 -6 1 -6 1 -4 1 -5 0 -7 2 -6 -15 -7 -17 6 -3 6 -3 7 -3 6 -2 6 -3 7 -3 1 4 2 15zM636 1007l 2 19 -7 3 -6 3 -6 2 -5 3 -8 3 -6 3 -7 -17 -5 -10 7 -3 6 -3 6 -3 6 -2 7 -3 6 -2 9 -5 1 12zM601 1010l -6 3 -7 3 -6 3 -3 -7 -2 -7 -3 -7 -1 -7 -1 -7 0 -7 -1 -7 -1 -7 -1 -8 -1 -7 -1 -7 17 -2 1 7 3 5 1 9 1 7 1 7 1 7 1 8 2 6 6 15zM681 1071l -7 6 -3 3 -3 3 -7 5 -7 5 -5 5 -2 -3 -1 -6 0 -6 -1 -7 -1 -6 -3 -25 7 -1 7 -1 7 -1 7 -1 8 -1 3 25 1 6zM727 1031l -10 10 -10 11 -7 5 -6 5 -4 2 -3 3 -6 4 -1 -6 -3 -25 -3 -18 7 -1 8 -1 7 -1 7 3 8 3 16 6zM1213 1439l -6 2 -6 2 -9 3 -1 -6 -2 -6 0 -3 -2 -7 -2 -8 -2 -4 -1 -5 4 -2 7 -4 7 -4 6 -2 5 28 2 12 0 4zM1235 1432l -7 2 -8 3 -7 2 0 -4 -2 -12 -5 -28 3 -1 3 -1 8 -3 4 -1 4 -1 1 7 1 7 1 6 1 8 2 6 1 10zM588 1350l -8 1 -6 1 -7 1 -7 1 -7 1 -7 1 -10 2 -7 1 -3 -22 -2 -14 -1 -6 6 -2 10 -2 7 -1 7 -2 8 -1 6 -1 7 -1 7 -1 1 4 0 4 0 3 1 2 1 6 0 3 1 8 1 2 0 4 1 2 1 6zM1325 75l 2 8 1 7 1 7 4 21 2 7 1 7 1 7 -8 1 -7 2 -9 1 -7 2 -8 1 -7 1 -6 1 -8 2 -3 -21 -1 -4 -3 -18 7 -1 -4 -21 7 -1 7 -1 7 -2 8 -1 -1 -8 23 -4 1 7zM883 257l -5 3 -2 2 -3 1 -8 0 -9 -5 -6 -3 -7 -4 1 -2 1 -2 2 -4 2 -4 4 -7 23 12 -4 7 11 6zM904 212l 7 2 8 2 7 2 -2 9 -1 2 -1 6 -5 3 -4 -1 -9 -4 -7 -3 -7 -2 -6 -4 -7 -4 -8 -4 -6 -4 4 -9 3 -7 7 2 5 1 2 1 0 3 7 4 7 2 6 3zM930 172l 8 1 -5 15 -3 12 -2 9 -2 9 -7 -2 -8 -2 -7 -2 2 -6 1 -3 2 -8 4 -13 -5 -1 -1 -4 -4 -13 3 1 2 1 5 1 3 1 8 1 6 3zM903 164l 4 13 1 4 5 1 -4 13 -2 8 -1 3 -2 6 -6 -3 -7 -2 -7 -4 0 -3 -2 -1 -5 -1 -7 -2 2 -4 1 -2 1 -3 2 -3 3 -7 1 -4 1 -2 3 -7 3 -7 9 4 7 3zM1270 107l -7 2 -7 1 -2 -9 -6 -8 -3 -3 7 -2 7 -1 7 -1 7 -1 4 21 -7 1zM1318 32l -2 1 -4 1 -3 0 -11 2 -7 1 -8 -21 8 -1 -2 -7 -2 -8 25 -4 1 7 1 7 1 8 1 3 1 4 1 7zM873 190l -1 2 -2 4 -3 7 -4 9 -14 -8 -26 -14 -5 -3 -2 -1 -2 -1 -8 -5 -8 -4 4 -2 2 -1 2 -2 6 -4 6 -4 15 8 12 7 13 5 2 1 2 1 3 2 8 3zM887 157l -3 7 -3 7 -1 2 -1 4 -3 7 -1 2 -2 4 -8 -3 -2 -1 -3 -1 -2 -1 -13 -6 -12 -7 -15 -8 6 -5 6 -4 8 -5 6 -4 7 -6 7 4 14 8 15 6zM1291 37l -11 2 -8 1 -10 2 -4 1 -3 1 -4 0 -3 0 -3 1 -6 2 -4 0 -4 1 -6 1 -5 1 -6 1 -5 1 -7 1 -5 1 -3 0 -1 -2 -1 -2 0 -3 0 -6 -1 -8 6 -2 6 -1 2 -1 4 0 3 -1 5 -1 6 -1 3 0 3 0 3 -1 2 -1 6 -1 7 -1 4 -1 3 0 5 -1 10 -2 7 -1 7 -1 8 21zM1191 32l 1 9 0 6 0 3 1 2 -2 3 -5 1 -5 1 -8 1 -4 -22 -1 -3 -4 -23 7 -2 7 -3 7 -3 3 -1 1 5 0 4 1 5 1 14 0 3zM1169 36l -7 1 -7 2 -7 1 -7 1 -7 1 -5 -26 7 -1 7 -1 4 0 3 -1 7 0 7 -3 4 23 1 3zM825 36l -5 8 -3 6 -1 2 -4 8 -2 4 -2 5 -9 21 -4 0 -4 -1 2 -5 2 -3 1 -3 1 -3 1 -3 1 -3 1 -4 1 -3 6 -16 4 -7 1 -2 1 -4 1 -2 11 5zM864 128l -6 7 -7 4 -7 6 -6 4 -7 5 -7 -9 0 -7 -14 -5 -4 9 -2 2 -7 -1 -5 -1 -9 -3 4 -7 7 -12 5 -7 4 -6 11 -12 5 -5 6 -6 4 -2 -2 3 -2 5 -2 8 -3 7 -2 7 24 8 14 5 8 3zM1226 26l -3 0 -4 1 -7 1 -3 1 -4 0 -2 1 -6 1 -5 1 -1 -3 -1 -14 -1 -5 0 -4 -1 -5 4 -1 7 -3 7 -3 7 -2 7 -3 7 -2 3 16 -7 2 1 7 2 14zM1269 18l -8 2 -6 1 -3 0 -5 1 -6 1 -7 1 -2 1 -3 1 -3 0 -2 -14 -1 -7 7 -2 -3 -16 7 -3 6 -3 7 -2 7 -3 7 -3 4 24 4 21zM1055 97l -2 3 -2 2 -7 9 -8 10 -9 12 -3 3 -2 3 -2 3 -3 -3 -3 -2 -6 -5 10 -13 6 -7 8 -11 7 -9 1 -2 9 0 6 7zM1091 23l -3 2 -11 8 -7 -1 -6 0 -3 0 -7 0 1 -18 0 -15 7 0 7 3 7 3 3 2 12 11 0 5zM1088 47l -10 1 -3 0 -3 0 -6 1 -4 0 -3 0 -8 1 5 -3 7 -5 7 -5 7 -4 11 -8 3 -2 -1 4 -1 13 -1 7zM1036 -2l 3 1 8 0 8 0 0 15 -1 18 -7 0 -8 0 -7 3 -7 3 -3 -16 1 -2 -2 -2 -8 -5 -3 -17 9 -1 5 -1 12 4zM1077 33l -7 4 -7 5 -7 5 -5 3 -4 4 -3 1 -5 4 -2 1 -5 0 -8 1 1 -23 7 -3 7 -3 8 0 7 0 7 0 3 0 6 0 7 1zM1024 61l 8 -1 5 0 -6 4 -3 2 -4 3 -7 5 -8 5 -7 5 -8 5 -8 5 -6 5 -7 4 2 -8 4 -10 2 -6 -11 -4 1 -3 6 -16 10 4 7 2 6 0 5 -1 4 1 8 -1 7 0zM1025 38l -1 23 -7 0 -8 1 -4 -1 -5 1 -6 0 -7 -2 -10 -4 5 -16 -9 -3 5 -16 9 2 3 0 9 -2 9 -1 10 -2 3 0 2 2 -1 2 3 16zM999 21l -8 2 -4 0 -9 -2 -5 16 9 3 -5 16 -9 -3 -4 -1 -8 -2 -2 -1 -6 -2 5 -16 -6 -2 1 -2 8 -9 3 -3 8 -10 7 0 7 3 10 3 10 4 -2 6zM906 -7l 6 2 4 2 -2 7 -7 8 -10 11 -1 13 4 16 -5 -3 -9 -4 -3 7 -10 -4 -3 -4 -2 -2 7 -5 7 -6 5 -13 5 -12 3 -5 1 -3 3 -8 7 3zM1008 -43l 2 2 3 6 -1 4 -2 11 -1 9 -2 7 3 0 3 17 7 5 -12 2 -9 1 2 -6 -10 -4 -9 -3 -8 -3 -6 -1 12 -12 3 -4 -3 -1 10 -19 3 -7 4 -8 3 1 8 3zM1049 90l -9 0 -8 0 -8 0 -7 0 0 -16 7 -5 4 -3 3 -2 6 -4 2 -1 5 -4 3 -1 0 15 1 14 1 7zM1605 22l -7 4 -6 4 -6 4 -7 4 -5 -6 -9 -11 -5 -6 -4 -5 -4 -7 9 -6 7 -4 6 -4 7 -5 12 19 2 4 4 6 6 9zM1552 3l -7 5 -6 4 -6 3 -6 4 -6 4 -6 4 -5 3 -2 2 -2 1 -4 -2 -3 -2 -3 -1 -8 -4 -12 -6 -3 0 -2 -1 -3 -1 3 -1 3 -2 2 -1 4 -2 6 -4 3 -2 7 -6 5 -4 6 -5 6 -5 3 -3 2 -1 6 -5 6 -4 3 5 5 7 4 7 5 6 5 7zM899 -10l -3 7 -1 2 -3 7 -5 12 -7 -3 -6 -2 -6 -3 -7 -3 5 -13 6 -11 7 -16 2 -4 6 3 6 3 7 3 -5 10 -2 4 -1 5 7 -1zM879 -33l -7 16 -6 11 -5 13 -6 -4 -7 -3 5 -11 5 -12 7 -15 7 2 7 3zM1264 1380l -4 1 -2 1 -5 1 -7 1 -7 2 -5 1 -6 1 -5 -27 2 -8 12 -4 17 -4 2 6 2 7 1 7 5 15zM1278 1413l -13 2 1 7 -6 1 -7 1 -7 2 -5 3 -6 3 -1 -10 -2 -6 -1 -8 -1 -6 -1 -7 -1 -7 6 -1 4 -1 8 -2 7 -1 5 -1 2 -1 4 -1 6 -1 2 -1 2 8 1 7 1 7 1 6 1 7zM1317 1402l -6 2 -7 2 1 2 -7 2 -20 3 -1 -7 -1 -6 -1 -7 -1 -7 -2 -8 10 -1 14 -2 6 -1 6 0 6 16 3 12zM1308 1374l -6 0 -6 1 -14 2 -10 1 -2 1 -6 1 -5 -15 -1 -7 -2 -7 -2 -6 7 -2 10 -2 17 -5 6 -1 7 -2 3 12 4 29zM1348 1363l -2 1 -6 3 -5 2 -6 3 -7 1 -5 0 -8 1 -5 -29 -3 -12 7 -2 6 -2 7 -1 7 -1 15 -2 0 3 0 4 0 3 0 3 1 8 1 6 1 4 0 3 2 4zM1347 1428l -6 3 -3 1 -4 1 -6 2 -7 -16 1 -2 -5 -15 -3 -12 -5 -16 6 -1 7 0 7 -1 4 13 3 10 4 16 6 17zM1381 1352l -6 2 -4 1 -3 1 -7 2 -4 1 -3 1 -4 2 -2 1 -2 -4 0 -3 -1 -2 -1 -8 -1 -8 0 -3 0 -3 0 -4 1 -3 6 -2 15 -4 3 -1 5 7 8 27zM1432 1396l -13 5 -11 4 -6 3 -7 -20 -5 -13 -9 -23 6 -1 5 -1 7 -1 15 -1 1 3 3 7 2 6 2 7 3 6 2 7 2 6 3 6zM748 766l 6 4 6 4 6 4 1 2 -3 0 -7 0 -9 0 -5 0 -2 1 -12 3 -7 6 -11 -7 5 -6 -6 -4 -6 -4 9 -12 -6 -5 7 -10 6 4 5 4 6 4 6 4 6 4 5 4zM700 635l -7 16 -9 18 -8 17 -6 14 -7 13 -6 -3 -6 -3 6 -14 6 -13 9 -17 6 -12 2 -6 4 -9 9 -4 7 3zM766 738l -10 17 -8 11 -5 -4 -6 -4 -5 -3 -7 -5 -5 -4 -6 -4 9 -11 5 3 5 4 9 -15 6 3 6 4 6 4 6 4zM873 605l -16 25 -10 16 -6 -4 -5 -4 6 -10 3 -5 -4 -3 -7 -4 13 -15 5 0 6 1 3 1 4 1 8 1zM895 610l -19 31 2 2 3 2 -9 16 -7 -4 -5 -4 -6 -3 -7 -4 10 -16 16 -25 7 2 7 2 8 1zM833 579l 5 5 5 4 5 5 3 3 -3 4 -7 -3 -17 19 -7 -8 -2 -2 -3 -5 -2 -1 -4 -4 -8 -10 -4 -3 -5 -5 6 -11 1 -2 4 -5 4 -6 8 6 5 5 6 5 5 5 5 4zM848 600l -14 16 7 4 4 3 -3 5 -6 10 -7 -3 -6 -4 -6 -4 -6 -3 -4 -3 -6 -4 -6 -3 -10 -7 -10 -6 2 -3 1 -3 2 -3 2 -3 3 -6 4 -5 5 5 4 3 8 10 4 4 2 1 3 5 2 2 7 8 17 -19 7 3zM817 627l -10 17 -6 9 -5 -4 -11 -6 -16 -10 3 -5 3 -4 5 -8 5 -9 10 7 6 3 6 4 4 3 5 3zM775 601l 10 6 -5 9 -5 8 -3 4 -3 5 -10 -6 -16 -10 -11 -5 5 -9 6 -8 5 -10 11 6 16 10zM748 585l -5 10 -6 8 -5 9 -6 10 -5 8 -8 -6 -2 -1 2 -1 1 -8 0 -5 5 -4 1 -2 1 -2 2 -3 1 -2 2 -6 1 -4 1 -3 1 -2 3 -1 5 -4 0 -3 10 4 5 2 5 0 -1 2 -8 4zM796 565l -1 2 -6 11 -4 5 -3 6 -2 3 -2 3 -1 3 -2 3 -16 -10 -11 -6 8 -4 1 -2 -5 0 -5 -2 -10 -4 3 -5 4 -9 6 1 3 2 6 2 6 -16 7 3 -1 3 6 2 5 2 14 7zM771 531l 4 2 3 2 6 5 4 3 5 4 11 7 -4 6 -4 5 -15 -6 -4 -3 -6 -2 1 -3 -7 -3 -6 16 -6 -2 -3 -2 6 -15 -17 -6 -7 -3 -8 -4 -7 -3 -4 -1 3 -3 3 -5 3 -1 6 0 8 1 8 1 6 5 1 4 2 4 6 4 6 -3 4 -1 1 -2zM856 565l -14 15 -5 -5 -1 2 -3 2 -5 -4 -5 -5 -6 -5 -5 -5 -8 -6 5 -5 1 -2 -5 -13 4 -3 5 -5 8 8 8 7 5 5 5 5 6 4 5 5 5 5zM875 544l -19 21 -5 -5 -5 -5 -6 -4 -5 -5 -5 -5 -8 -7 -8 -8 5 -6 4 -5 5 -5 5 -5 2 2 4 3 2 3 3 3 5 4 5 5 6 5 5 5 5 5 5 4zM892 527l -3 2 -6 7 -2 2 -6 6 -5 -4 -5 -5 -5 -5 -6 -5 -5 -5 -5 -4 -3 -3 -2 -3 -4 -3 -2 -2 6 -6 2 -2 3 -4 5 -6 3 3 3 3 3 2 7 7 6 5 5 5 5 5 5 5 6 5zM870 440l -2 2 -2 2 -1 2 -2 3 -1 2 -2 3 -1 2 -1 2 -2 1 8 8 2 2 3 3 6 5 5 5 2 2 6 5 5 5 5 5 5 5 5 4 -2 3 -12 13 -2 3 -6 -5 -5 -4 -5 -6 -5 -5 -6 -5 -7 -7 -3 -2 -3 -3 -3 -3 -13 -12 -2 -1 7 -8 4 -3 2 -2 4 -2 4 -1 0 -3 3 -7 8 -9 2 1zM920 486l -12 13 -5 5 -5 -5 -5 -5 -5 -5 -6 -5 -2 -2 -5 -5 -6 -5 -3 -3 -2 -2 -8 -8 2 -1 1 -2 1 -2 2 -3 1 -2 2 -3 1 -2 2 -2 2 -2 5 5 6 5 5 4 5 6 4 3 4 3 2 3 3 2 5 5 3 3 2 2 3 3 3 2zM1527 1408l 8 20 -7 2 -6 2 -6 3 -7 2 -6 3 -8 -21 7 -2 -9 -25 6 -3 6 -2 3 0 3 -1 10 24 6 -2zM956 520l -9 11 -7 7 -5 -5 -3 -2 -2 -3 -4 -4 -5 -4 -4 -3 -3 -4 -6 -5 -5 -4 5 -5 12 -13 2 3 3 2 2 2 3 3 8 7 8 7 2 3 3 2 3 3 2 2zM940 538l 6 5 5 5 -8 9 -9 9 -5 -5 -6 -4 -5 -5 -5 -5 -5 -5 -4 -3 -7 -7 -5 -5 2 -3 12 -13 2 -3 6 5 3 4 4 3 5 4 4 4 2 3 3 2 5 5zM1441 1440l -7 2 -6 3 -4 2 -7 -18 -4 -11 -2 -6 -2 -6 10 -5 13 -5 2 7 3 6 4 12 -7 2 7 17zM913 547l -15 15 -2 2 -8 9 -4 4 -7 8 -4 -4 -4 -4 -8 -7 -5 -5 19 -21 6 -6 2 -2 6 -7 3 -2 5 5 7 7 4 3 5 5zM1468 1411l -7 2 -6 3 6 16 -7 3 -7 2 -6 3 -7 -17 7 -2 -4 -12 -3 -6 -2 -6 13 -6 5 -1 2 -1 7 -3 5 13 4 12zM934 566l -6 7 -10 11 5 5 -8 9 -1 2 -6 6 -9 -2 -3 -2 -2 -1 -6 -6 -6 -5 -5 -5 7 -8 4 -4 8 -9 2 -2 15 -15 5 5 5 5 6 4 5 5zM1512 1386l -3 1 -3 1 -7 1 -6 3 9 25 -7 2 -6 3 -11 -25 -1 -3 -7 2 5 12 -7 3 -4 -12 -5 -12 7 -3 6 -3 8 -2 6 -3 7 -2 6 -3 7 -2 6 17zM961 592l -16 17 -5 -5 -5 -4 -6 -6 -6 -5 -5 -5 9 -11 7 -7 6 6 5 5 6 5 5 5 5 5zM983 578l -10 12 -6 7 -6 -5 -5 -5 -5 -5 -6 -5 -5 -5 -6 -6 9 -9 8 -9 5 5 6 5 5 5 6 5 5 5 3 3 2 2zM1029 518l -17 20 5 5 5 5 6 5 5 5 2 2 3 1 -2 5 -7 7 -6 6 -1 2 -4 -3 -2 -2 -5 -5 -17 17 -5 -5 -3 -2 -3 -3 -2 -2 -3 -3 -5 -5 -6 -5 -5 -5 -6 -5 -5 -5 -5 -5 -6 -5 7 -7 9 -11 3 3 3 3 17 -19 5 5 18 -19 5 5 6 5 5 5 6 5 5 5zM1506 1369l -7 2 -6 3 -7 2 -6 3 -9 -23 -9 -25 5 -5 3 -2 3 -2 6 -5 6 -4 9 23 5 15 7 17zM877 585l 5 5 6 5 5 5 2 1 2 3 11 2 -2 1 -1 2 -2 3 -8 -2 -8 -1 -7 -2 -7 -2 -8 -1 -4 -1 -3 -1 -6 -1 -4 -1 3 -4 -3 -3 -4 -4 -6 -5 -5 -5 2 -1 2 -3 5 5 14 -15 5 5 8 7 4 4 4 4zM1480 1379l -8 2 -6 3 -7 2 -7 3 -2 1 -2 -7 -2 -6 -1 -5 8 -3 -10 -24 6 -4 6 -4 7 -6 9 25 8 22zM1450 1390l -5 1 -13 5 -3 -6 -2 -6 -2 -7 -3 -6 -2 -7 -2 -6 -3 -7 -1 -3 4 0 7 0 7 -1 5 -1 6 -1 10 24 -8 3 1 5 2 6 2 6zM1462 1331l -6 5 -5 5 -7 3 -7 2 -8 -23 -7 -16 -4 -13 3 -2 3 -1 4 -2 3 1 8 1 3 8 6 17 7 -3 7 18zM1466 1266l -6 2 -2 2 -2 1 -1 2 5 13 7 -3 4 12 4 10 4 12 -6 5 -2 1 -4 3 -5 5 -7 -18 -7 3 -6 -17 -3 -8 -8 -1 -3 -1 16 -16 7 -6 12 -9 3 8zM1022 581l -5 5 -2 2 -4 5 -6 6 -7 7 -7 8 -3 3 -5 -5 -5 -5 -3 -3 -3 -2 -2 -3 -3 -2 6 -7 10 -12 3 3 3 2 5 5 17 -17 5 5 2 2 4 3zM1558 1260l -3 -2 -4 -1 -3 -1 -5 -2 -3 -2 -7 -2 -3 -1 -5 -2 -3 -1 -3 -2 -16 -5 -1 -2 0 -3 1 -3 4 -7 3 -7 1 -3 4 -4 3 -4 12 15 5 5 4 5 9 11 1 4 8 11 1 3zM961 592l 6 5 3 2 2 3 3 2 3 3 5 5 5 5 -7 7 1 2 -2 2 -10 -2 -2 -1 -4 0 -3 0 -7 0 -3 -1 -3 -2 -3 -1 -2 -1 -4 -1 -7 -1 -8 -2 -7 -2 -7 -1 -7 -1 1 -2 2 -3 2 -1 6 -6 1 -2 8 -9 6 5 5 5 6 5 5 5 16 -17zM1558 1260l 8 2 7 1 -2 1 -5 1 -3 2 -3 1 -8 2 -6 2 -8 3 -7 2 -6 2 -5 2 -9 3 -7 2 -4 -14 -5 -16 0 -3 1 -2 1 -2 2 -1 2 -1 1 -2 1 -2 0 -3 16 4 3 2 3 1 5 2 3 1 7 2 3 2 5 2 3 1 4 1 3 2zM1544 1317l -9 -23 2 -1 -6 -16 7 -2 8 -3 6 -2 8 -2 3 -1 3 -2 5 -1 2 -1 3 19 -3 0 2 5 7 16 -6 2 -7 3 -5 2 -7 2 -2 1 -5 2 -6 2zM903 612l -6 8 6 4 6 4 6 4 6 3 -15 25 -6 -4 -6 -3 -6 -4 -7 -4 -3 -2 -2 -2 19 -31 8 2zM951 654l -5 9 -3 5 -4 6 -1 2 -2 3 -6 -4 -6 -3 -6 -4 -6 -4 -6 -4 15 -25 6 4 6 4 5 3 7 5 6 3zM906 660l 6 4 6 4 6 4 6 3 6 4 -2 3 -2 3 -3 5 -1 2 -2 3 -3 -2 -3 -2 -6 -4 -6 -3 -6 -4 -6 -4 -6 -4 -6 -3 -6 -4 -5 -3 8 -17 7 4 6 4 6 3 6 4zM896 676l -2 4 -7 11 -7 11 -6 -4 -6 -4 -6 -4 -6 -3 16 -26 6 4 6 4 6 3 6 4zM926 695l -14 23 -1 3 -7 -4 -6 -4 -6 -4 -6 -4 -6 -3 7 -11 7 -11 2 -4 6 4 6 4 6 3 6 4 3 2 3 2zM880 702l 6 3 6 4 6 4 6 4 -12 21 -2 2 -6 -3 -6 -4 -6 -4 -7 -4 -5 -4 14 -23 6 4zM1621 1373l -7 2 -6 2 -3 1 -7 3 -6 3 -7 2 -7 3 -8 3 -8 3 -8 3 -7 3 -5 -13 7 -3 8 -3 8 -2 8 -3 7 -3 7 -3 7 -2 6 -3 8 -3 8 -3 6 -2 7 -2 4 12 -6 2 -6 3zM1628 1393l -7 2 -6 3 -10 3 -6 2 -7 3 -7 2 -8 3 -7 3 -8 4 -8 3 -7 -20 7 -3 8 -3 8 -3 8 -3 7 -3 7 -2 6 -3 7 -3 3 -1 5 -2 8 -2 7 20zM890 740l 3 2 3 2 -1 2 -12 19 -7 -2 -8 -1 -8 -1 -8 0 5 -9 15 -23 6 4 6 4 6 3zM800 827l -3 16 -2 16 -1 2 -3 20 -7 -1 -7 -1 -7 -1 -7 -1 -7 -2 -7 0 -7 -2 -7 -1 -7 -1 -7 -1 -7 -1 -7 -1 -7 -1 3 -19 -3 0 4 -2 21 -6 8 -3 8 -2 7 -2 8 -2 7 -2 8 -2 7 -2 5 -1 2 1 7 1 8 1zM814 829l -3 17 -2 16 -1 2 -3 19 -3 -1 -3 0 -8 -1 3 -19 1 -3 2 -16 3 -16 7 1 7 1zM828 831l -3 17 -2 16 0 3 -2 9 -1 3 0 6 -8 -1 -3 0 -4 -1 3 -19 1 -2 2 -16 3 -17 7 1 7 1zM838 907l -3 18 -7 -1 -3 0 -4 -1 -3 0 -4 -1 -7 -1 -7 -1 -7 -1 2 -14 1 -4 5 0 9 2 7 1 7 1 7 1 7 1zM805 883l 4 1 3 0 8 1 7 1 6 2 8 0 -3 19 -7 -1 -7 -1 -7 -1 -7 -1 -7 -2 -7 0 1 -7 2 -12 3 0 3 1zM791 881l 8 1 -2 12 -1 7 -1 4 -2 14 -7 -1 -7 -2 -3 0 -4 2 -8 4 -5 2 -3 -1 -3 -2 -3 -2 3 -25 3 -19 7 2 7 1 7 1 7 1 7 1zM871 875l 8 1 -3 19 -7 -2 -2 -1 -5 17 -2 2 -4 18 -1 2 5 1 -3 13 -4 2 -7 0 -2 1 -3 0 -4 0 -5 2 0 -3 3 -22 3 -18 3 -19 1 -10 2 -8 7 1 6 1 3 0 3 1 8 2zM985 862l 7 3 7 2 5 2 7 2 2 1 -6 5 -1 2 -2 3 -5 4 -4 4 -1 2 -3 -1 -3 0 -7 -1 -3 -1 -5 0 1 -2 1 -5 1 -4 2 -8 0 -4 -4 -6 1 -3 3 2 7 3zM891 841l 9 1 -2 13 -3 20 -5 1 -2 -1 -7 0 -2 1 -8 -1 1 -2 1 -8 1 -10 3 -17 7 2 7 1zM978 792l -5 13 -6 18 -2 5 -3 11 -2 5 -3 7 -6 -2 -8 -3 -6 -3 8 -22 1 -5 7 -18 5 -17 8 0 3 0 5 -1 5 -1 1 6 -2 7zM1004 807l -3 8 -3 9 -2 6 -2 8 -1 2 -8 22 -7 -3 -3 -2 -7 -2 -3 -1 -4 -2 -4 -1 3 -7 2 -5 3 -11 2 -5 6 -18 5 -13 2 1 5 4 3 1 3 2 5 3 2 1 6 3zM1131 848l -10 -6 -10 -6 -2 3 -1 3 -2 -1 -3 0 -8 1 -1 -13 -1 -4 7 0 7 -1 7 -1 3 -1 4 0 7 -1 7 -1 3 0 5 -1 6 -1 -3 6 -4 6 -4 6 -3 6 -4 6zM1131 848l -3 6 -3 5 -4 6 -4 7 -9 -6 -7 -4 -3 -2 4 -6 3 -6 3 -6 1 -3 2 -3 10 6 10 6zM1130 882l -7 -6 -6 -4 4 -7 4 -6 3 -5 3 -6 4 -6 3 -6 4 -6 4 -6 3 -6 8 -1 3 -1 4 0 0 3 -3 6 -2 6 -3 7 -3 6 -3 6 -4 6 -3 6 -5 7 -3 6 -5 7zM1217 808l -7 2 -8 0 -3 1 -4 1 -3 0 -4 0 -3 1 -3 -17 0 -4 -3 -21 -1 -3 0 -6 -2 -10 -2 -18 7 -1 4 -1 7 18 5 10 2 7 7 18 9 19 2 4zM1185 813l -7 1 -6 1 -7 1 -4 -21 -2 -17 -1 -4 7 -1 -3 -18 -2 -19 7 -1 7 -1 2 18 2 10 0 6 1 3 3 21 0 4 3 17zM1164 816l -4 0 -3 1 -8 1 -3 -21 0 -4 -2 -12 0 -5 -1 -4 -1 -11 -1 -4 0 -5 -2 -9 -1 -4 8 -1 7 -1 7 -1 2 17 3 20 -7 1 1 4 2 17 3 21zM1149 818l -6 1 -5 1 -3 0 -7 1 -3 -22 -2 -20 7 -1 -3 -19 0 -4 -2 -15 7 -1 6 0 1 4 2 9 0 5 1 4 1 11 1 4 0 5 2 12 0 4 3 21zM1128 821l -7 1 -4 0 -3 1 -3 -21 -2 -21 -1 -4 -1 -7 -1 -3 0 -5 -1 -5 -2 -14 8 -1 6 0 8 -2 1 14 1 4 3 20 -7 1 2 20 3 22zM1114 823l -7 1 -7 1 -7 0 -3 -21 -3 -20 8 -1 -3 -19 -3 -19 7 -1 7 -1 2 14 1 4 0 6 1 3 1 7 1 4 2 21 3 21zM1093 825l -7 2 -7 1 0 -4 -2 -8 -1 -9 -3 -21 -2 -19 7 -2 -3 -18 7 -1 7 -1 3 18 3 20 -8 1 3 20 3 21zM1079 828l -8 1 -7 1 -6 0 -1 -3 -2 -17 -3 -21 7 -1 0 -4 -1 -7 -1 -8 -3 -19 7 -1 7 -1 7 -1 3 18 -7 2 2 19 3 21 1 9 2 8 0 4zM1058 830l -8 2 -7 -3 -2 -18 -3 -20 -1 -4 -1 -11 0 -4 -2 -13 -1 -6 7 -1 7 -1 7 -1 3 18 1 9 1 7 0 4 -7 1 3 21 2 16 1 4zM1089 745l -7 1 -7 1 -7 1 -7 1 -7 1 -7 1 -7 1 -3 -21 -2 -15 -3 -20 7 -1 7 -1 7 -1 7 -1 7 -1 7 -1 8 -1 2 20 2 15 3 21zM1111 742l -8 1 -7 1 -7 1 -3 -21 -2 -15 -2 -20 3 -1 4 0 6 -1 8 -1 0 4 2 12 0 4 3 15 1 9 2 12zM1152 682l -3 -1 -4 -1 -4 1 -3 0 -3 1 -4 0 -7 1 -5 1 -6 1 -3 0 -7 1 -8 1 -6 1 -3 -19 -1 -3 -1 -15 -1 -2 -3 -12 8 -3 14 -4 7 -2 4 -1 3 0 7 -2 7 -1 7 -2 7 0 3 21 -2 9 0 9 1 3 4 1 1 4 1 13zM1132 739l -7 1 -8 2 -6 0 -2 -12 -1 -9 -3 -15 0 -4 -2 -12 0 -4 7 -1 3 0 4 -1 5 -1 5 20 2 15 3 21zM1153 737l -7 1 -8 1 -6 0 -3 -21 -2 -15 -3 -20 7 -1 4 0 3 -1 3 0 4 -1 2 16 1 4 0 3 2 13 3 21zM1171 658l 2 11 2 18 -4 0 -4 -1 -3 -1 -4 -1 -8 -2 -1 -13 -1 -3 -4 -2 0 -3 -1 -9 0 -9 -1 -21 -7 0 -7 2 -5 1 -9 2 -3 0 -4 1 -7 2 -14 4 -8 2 -1 -4 4 -2 3 -1 5 -2 3 -1 5 -2 5 -2 6 -4 6 -3 9 -6 7 -5 3 -3 5 -3 5 -4 3 -2 3 -1 3 -2 3 -1 2 -1 3 -1 4 -1 1 2 0 3 0 5 0 7 -2 8 0 8 1 5 2 17 3 18zM1152 682l 8 2 4 1 3 1 2 11 2 16 3 21 -7 1 -7 1 -7 1 -3 -21 -2 -12 0 -4 -1 -4 -2 -16 3 1 4 1zM1196 731l -7 0 -4 1 -4 1 -7 1 -3 -21 -2 -16 -2 -11 4 1 4 0 -2 -16 8 1 7 2 3 17 0 3 1 9 2 9 2 19zM1202 677l 1 5 2 10 2 18 3 19 -7 1 -7 1 -2 -19 -2 -9 -1 -9 0 -3 -3 -17 -7 -2 -8 -2 -2 -12 8 -2 3 0 4 0 6 -1 7 -1 3 22zM1226 682l 1 7 2 18 3 19 -8 0 -7 2 -7 1 -3 -19 -2 -18 -2 -10 -1 -5 8 1 8 2 8 2zM1256 689l 7 1 1 12 3 20 -6 1 -8 0 -8 1 -6 1 -7 1 -3 -19 -2 -18 -1 -6 8 1 4 1 7 1 4 1 7 2zM1262 685l -5 3 -8 -1 -3 0 -8 -2 -4 -1 -8 -2 -8 -2 -8 -2 -8 -1 -3 -23 7 -1 8 -1 7 -1 2 -2 3 -2 6 -4 9 12 11 16 10 14zM1264 638l 3 4 8 13 5 9 9 14 2 3 -2 2 -4 3 -2 -3 -2 -2 -1 -2 -2 -3 -1 -2 -4 2 -3 3 -2 1 -3 2 -3 3 -10 -14 -11 -16 -9 -12 5 -4 6 -4 2 -2 4 -2 9 12 3 -3 3 -2zM1207 764l 1 3 5 15 9 19 2 6 3 7 6 12 4 6 3 7 2 6 -13 6 -2 -7 -1 -7 -1 -7 -1 -6 -3 -8 -2 -4 -2 -4 -2 -4 -9 -19 -7 -18 -2 -6 -4 -11 -8 -18 4 -1 7 0 7 -1 2 17 2 17zM1236 756l -7 2 -8 2 -7 3 -7 1 -2 -16 -2 -18 7 -1 7 -1 7 -2 8 0 7 -1 2 17 2 13 -7 1zM1280 761l -4 0 -3 0 -7 2 -5 2 -6 3 -8 2 -6 2 -4 -12 -1 -4 7 -1 -2 -12 -2 -18 6 -1 8 -1 8 0 6 -1 7 0 2 16 4 23zM1331 812l -3 -8 -3 -6 -2 -7 -3 -7 10 -3 -3 -9 -3 -8 -4 -8 8 -3 8 -3 4 -1 1 5 3 12 2 3 2 4 2 7 2 3 1 4 2 7 2 4 1 2 -4 2 -23 10zM1331 812l -22 8 -3 -7 -2 -6 -3 -7 -3 -7 -3 -8 -3 -8 -3 -8 -2 -5 -2 -4 16 0 4 0 2 -1 3 0 4 -2 6 -1 4 8 3 8 3 9 -10 3 3 7 2 7 3 6 2 7zM1309 820l -22 9 -3 -7 -2 -5 -1 -2 -2 -6 -1 -2 -2 -5 -1 -2 -2 -6 -1 -3 -3 -5 -3 -8 -2 -6 -3 -7 5 -2 7 -2 3 0 4 0 5 -1 2 4 2 5 3 8 3 8 3 8 3 7 3 7 2 6 2 6zM1269 866l 1 5 -14 4 -6 2 -7 3 -7 2 -5 1 1 -4 0 -12 -2 -8 -1 -5 0 -3 13 -6 16 -6 -1 2 -2 7 2 1 6 3 1 4 4 8 1 2zM1287 829l 2 7 3 7 3 6 1 3 1 4 1 4 0 7 -8 -1 3 3 -8 7 -5 4 -8 -10 -3 -4 -1 -2 -4 -8 -1 -4 -6 -3 -2 -1 2 -6 1 -3 11 -4 17 -7zM1342 838l -23 9 -9 4 -13 5 -1 -4 -1 -3 -3 -6 -3 -7 -2 -6 22 -10 22 -8 3 6 2 3 1 4 3 7 2 6zM1363 893l -11 -5 -6 -2 -3 -2 -2 -1 -3 -1 -2 -3 -1 -2 -3 -4 -5 -6 -8 -4 -2 -1 -4 0 -2 -1 -3 0 -10 -1 -1 -4 13 -5 9 -4 22 -9 4 7 2 6 3 7 3 7 1 4 1 3 2 4 1 2 2 7 3 6zM1340 906l -1 7 -3 6 -3 7 3 1 3 1 -1 2 -5 1 -7 2 -5 1 -4 2 -3 1 -10 4 -5 1 -2 -1 -1 -5 -3 -7 -3 -6 -2 -7 8 -3 5 -2 3 -3 2 -2 3 -3 2 -2 4 -5 15 6 10 4zM1346 886l -2 7 -1 7 -2 3 -1 3 -10 -4 -14 -6 -5 -4 -4 -4 -1 -2 -3 -4 -2 -1 -2 -4 -2 -2 -4 -6 -3 -3 8 1 0 -7 10 1 3 0 2 1 4 0 2 1 8 4 5 6 3 4 1 2 2 3 3 1 2 1 3 2zM1293 869l 4 6 2 2 2 4 2 1 3 4 1 2 4 4 4 4 -4 5 -2 2 -3 3 -2 2 -2 3 -6 2 -8 3 -5 -13 -9 -19 -4 -13 -1 -5 3 4 8 10 5 -4 8 -7zM1288 916l -10 4 -7 3 -7 3 -6 2 -5 2 -2 1 -6 3 -3 -7 -3 -9 -2 -7 -2 -7 -1 -2 -1 -4 -2 -8 0 -7 5 -1 7 -2 7 -3 6 -2 14 -4 4 13 9 19 5 13zM1242 927l -13 4 -3 1 -14 3 -15 5 -4 2 -1 -2 -2 -8 -2 -6 -2 -7 20 -6 17 -5 12 -4 2 7 2 7 3 9zM1235 904l -12 4 -17 5 -20 6 -2 -7 -2 -7 -2 -7 6 -2 7 -1 7 -2 6 -3 10 -2 15 -5 0 7 2 8 1 4 1 2zM1232 867l 0 12 -1 4 -15 5 -10 2 -6 3 -7 2 -7 1 -6 2 -4 -11 -1 -2 9 -9 2 -1 9 0 7 1 8 0 10 -5 11 -4zM1227 844l 2 7 0 3 1 5 2 8 -12 4 -10 4 -8 1 -7 -1 -8 0 -5 -5 -3 -3 2 -7 3 -6 4 -5 3 -6 4 -7 3 -5 1 8 1 4 1 4 1 10 5 -3 5 -4 6 -2 9 -4zM1227 844l -9 4 -6 2 -4 3 -6 4 -1 -9 -1 -5 -1 -4 -1 -7 -1 -7 0 -4 -1 -3 -1 -6 4 -1 3 -1 8 0 7 -2 2 4 2 4 3 8 1 6 1 7 1 7zM1198 831l -3 5 -4 7 -3 6 -4 5 -3 6 -4 7 -7 3 -8 4 -11 3 -2 1 1 -2 4 -7 4 -6 4 -6 3 -6 4 -5 3 -7 4 -6 3 -5 4 -7 1 -3 2 -3 2 -3 4 0 3 0 1 6 1 3 0 4 1 5zM1149 878l -3 4 -3 2 -8 3 -5 -5 5 -7 3 -6 5 -7 3 -6 4 -6 3 -6 3 -6 3 -7 2 -6 3 -6 1 -3 6 -1 7 -1 5 -1 5 -1 -2 3 -2 3 -1 3 -4 7 -3 5 -4 6 -3 7 -4 5 -3 6 -4 6 -4 6 -4 7 -1 2zM1119 923l 3 1 3 0 8 3 1 2 -1 13 3 5 5 4 1 2 3 3 4 5 5 5 5 5 -8 8 7 3 -2 2 -7 -3 -7 -3 -7 -4 -6 -3 -6 -3 -6 -3 -7 -4 -2 3 -7 -3 -2 -1 -4 0 -3 0 -3 -1 -4 0 -3 -1 -3 -1 -7 -2 -2 -4 -2 -3 -2 -6 -2 -1 -10 0 -3 0 3 -2 9 -2 3 -1 5 -1 9 -3 2 -16 4 -1 3 0 6 2 6 1 7 2 4 1 4 1 3 1zM1117 872l 6 4 7 6 -7 0 -8 2 1 6 -4 1 -6 3 -4 1 -6 3 -1 -4 -1 -7 -7 1 -7 1 -3 -25 6 -1 7 -1 6 0 2 -2 3 2 7 4 8 5zM1080 889l -7 1 -14 3 -4 0 -12 2 -13 2 -4 1 -3 0 -6 -1 -7 -1 -4 -1 -2 -1 -8 -2 -2 -1 5 -5 5 -4 2 -3 1 -2 6 -5 5 1 8 1 2 1 5 -1 7 -2 4 -1 5 -1 6 -1 8 -2 7 -1 7 -2 3 25zM1021 898l 4 1 4 2 15 3 9 2 4 1 3 1 3 1 11 2 2 1 6 2 -2 18 -9 3 -5 1 -3 1 -9 2 -3 1 3 1 10 0 2 1 2 6 2 3 2 4 -4 -1 -6 0 -10 1 -4 0 -4 0 -4 0 -4 -1 -3 -1 -3 -1 -2 -1 -2 -1 -3 0 -8 0 1 -14 0 -5 0 -7 0 -8 1 -7 0 -3 0 -7 4 -1zM1048 955l -2 6 -1 2 -1 26 -5 0 -7 0 0 6 1 7 0 6 -6 1 -8 1 -1 -5 0 -3 0 -6 0 -4 0 -3 -1 -4 0 -7 -1 -7 0 -6 -1 -7 0 -8 8 0 3 0 2 1 2 1 3 1 2 1 3 1 4 0 6 0zM1083 1054l -14 -2 -9 -1 -6 3 -7 3 -6 4 -11 7 -2 -7 -1 -7 -1 -4 -2 -2 7 -1 4 0 3 0 3 -1 4 -1 4 -1 7 -3 2 -1 6 -4 4 -3 5 -4 4 -3 3 -3 2 -1 0 3 0 13 1 9 0 7zM1072 955l 1 3 0 3 0 5 1 2 0 3 0 4 0 6 1 7 1 6 0 5 -9 3 -4 1 -1 2 -7 9 -2 2 -2 1 -8 -12 1 -14 1 -28 1 -2 2 -6 3 0 11 -1 6 0 4 1zM1156 984l 6 3 10 5 2 1 -2 1 -7 3 -5 3 -7 3 -4 2 -10 5 -3 1 -3 1 -3 1 -3 0 -3 1 -3 0 -7 1 -4 0 -3 0 -4 1 -4 0 -4 1 -3 1 -2 1 -3 1 -2 1 -3 1 0 -3 0 -5 0 -3 0 -4 -1 -3 0 -3 -1 -3 -4 1 0 -5 -1 -6 -1 -7 0 -4 0 -5 0 -4 -1 -2 0 -5 0 -3 -1 -3 7 2 3 1 3 1 4 0 3 1 3 0 3 0 2 1 8 3 2 -3 7 4 6 3 6 3 6 3 7 4 7 3 7 3zM1024 1047l 1 2 2 5 1 7 2 7 -3 1 -9 -3 -1 -5 -2 1 -17 7 -5 -7 -8 5 -4 1 -9 4 -21 -2 1 -7 0 -7 1 -7 1 -7 -6 0 -2 -2 -2 -1 -3 -2 -4 -3 -8 -6 2 -2 2 1 2 1 3 3 2 1 3 1 2 1 3 2 4 1 5 2 3 0 7 1 5 1 3 0 3 0 3 0 2 1 4 0 9 2 3 0 12 1 3 1 10 1zM983 1120l -6 0 -7 0 -1 -3 -1 -4 -2 1 -5 -5 -1 -2 -1 -6 -5 -11 -1 -4 -1 -3 -1 -9 0 -4 21 2 9 -4 4 -1 2 21 18 -3 0 10 -3 1 -17 2 -5 4 3 11 0 7zM970 1120l -8 2 -7 1 -7 1 -11 2 -4 1 -6 -1 -6 -1 -7 -1 -1 -2 -2 -1 -7 -10 -4 -7 6 -3 16 -5 4 0 22 -1 3 -2 3 -3 5 11 1 6 1 2 5 5 2 -1 1 4 1 3zM951 1070l 0 4 1 7 0 4 2 3 -3 5 -2 1 -23 2 -3 0 -17 5 -6 3 -5 -7 -4 -6 -4 -7 -2 -3 -1 -2 -1 -4 -2 -2 -1 -2 6 -2 3 -2 11 -9 18 -19 6 -6 5 -5 8 6 3 2 2 3 4 1 2 2 6 0 -1 7 -1 7 0 7 -1 7zM912 1245l -7 10 -9 10 -6 -4 -6 -4 -5 -5 -6 -4 -5 -4 8 -12 8 -8 5 4 6 4 5 5 6 4 6 4zM937 1247l -8 11 -7 10 -9 11 -8 10 -6 -4 -6 -4 -6 -5 9 -11 9 -10 7 -10 5 5 9 -12 6 5 5 4zM954 1260l -8 12 -8 9 -8 11 -8 9 -3 1 -7 1 -10 2 -6 -4 9 -12 8 -10 9 -11 7 -10 8 -11 6 5 5 4 4 3 2 1zM960 1265l 5 4 6 4 4 4 3 -1 2 6 2 7 2 6 -9 0 -8 0 -9 1 -10 1 -5 1 -5 1 -6 1 -10 1 8 -9 8 -11 8 -9 8 -12 6 5zM963 1300l -9 12 -15 21 -3 -3 -3 -2 -3 -2 -2 -2 -4 -2 -5 -5 -6 -4 -11 -8 10 -2 7 -1 3 -1 10 -1 6 -1 5 -1 5 -1 10 -1 9 -1 -4 5zM976 1328l -4 5 -11 16 -2 -2 -5 8 -7 8 -6 -4 7 -10 5 -6 -3 -2 -2 -2 -4 -3 -2 -1 -3 -2 15 -21 9 -12 5 4 6 4 5 4 6 5 -9 11zM1019 1360l 12 9 3 0 2 9 -11 -4 -7 3 -10 3 -5 -13 6 -5 -4 -3 -3 0 -3 1 -3 1 -3 1 -3 2 -2 1 -3 1 4 -9 5 -11 4 -8 6 -3 6 -3 3 7 4 6 2 4 -2 4 -5 2 7 5zM1081 1286l -4 0 -3 1 -4 0 2 17 -1 2 4 6 -9 3 -6 2 -7 2 -7 2 -7 2 -1 -11 -2 -14 0 -7 -4 0 8 -10 9 -2 7 -2 7 -2 6 -2 7 -3 5 16zM1076 1270l -7 3 -6 2 -7 2 -7 2 -7 2 5 -10 5 -7 1 -2 9 -12 6 -6 3 12 5 14zM1040 1281l -8 10 -3 1 -3 0 -3 -11 -1 -7 -2 -5 -1 -4 -1 -5 -2 -6 -2 -6 6 -3 7 -2 7 -3 7 -2 6 -2 5 14 -5 7 -5 9 -5 8 -2 4 2 2 3 1zM1026 1292l -11 1 -5 1 -9 1 -3 0 -6 0 -5 0 -3 0 -2 -6 -2 -7 -2 -6 11 -5 14 -5 15 -6 1 5 1 2 2 7 1 7 3 11zM1013 1247l 3 7 2 6 -15 6 -14 5 -11 5 -3 1 -4 -4 -6 -4 -5 -4 8 -11 2 -3 9 -6 7 -3 8 -2 7 -3 8 -2 1 5 1 2 2 5zM1009 1235l -8 2 -7 3 -8 2 -7 3 -9 4 -3 -6 -3 -7 -3 -7 -1 -3 -2 -4 17 -5 22 -7 4 6 3 6 3 7 2 6zM958 1222l 2 4 1 3 3 6 3 7 3 7 -2 5 -8 11 -6 -5 -2 -1 -4 -3 -5 -4 -6 -5 -5 -4 -6 -5 -6 -4 5 -5 4 -6 9 -12 5 5 6 4 6 4 2 -3zM932 1207l 6 4 -9 12 -4 6 -5 5 6 4 -9 12 -5 -5 -6 -4 -6 -4 -5 -5 -6 -4 -5 -4 8 -12 9 -11 9 -11 6 4 5 4 6 5 5 4zM981 1173l 3 8 2 6 2 3 2 7 4 6 3 7 -22 7 -17 5 -3 2 -6 -4 -6 -4 -5 -5 -6 -4 11 -13 4 -2 8 -2 -7 -19 9 1 6 0 5 0 13 1zM937 1126l 2 10 1 7 1 6 1 6 1 8 2 8 3 0 7 19 -8 2 -4 2 -11 13 -5 -4 -6 -5 -5 -4 -6 -4 -1 -2 -1 -2 -1 -3 -4 -4 -2 -1 -2 -1 -12 -10 17 1 4 -6 -10 -9 -9 -6 2 -2 2 -2 3 -4 2 -3 2 -2 2 -2 4 -5 3 -3 2 -1 2 -1 1 2 6 1 7 1 5 1 5 -1zM993 1126l -20 12 -14 1 -19 4 -1 -7 -2 -10 11 -2 7 -1 7 -1 8 -2 7 0 6 0 2 -1 1 -3 12 -8 8 11 -12 7zM1004 1136l -2 2 -6 3 -5 4 -5 3 -6 4 -3 2 -7 4 -3 2 -3 2 -8 4 -7 5 -4 0 -2 -8 -1 -7 -1 -7 -1 -6 19 -4 14 -2 20 -11 6 5 2 1 2 2 1 2zM1023 1175l -7 0 -9 -1 -4 0 -13 0 -6 -1 -3 0 -13 -1 -5 0 -6 0 -8 -1 7 -5 8 -4 3 -2 3 -2 7 -4 3 -2 6 -4 5 -3 5 -4 6 -3 2 -2 10 16 5 10 4 13zM1029 1069l -6 3 3 6 3 4 -4 2 14 24 -13 8 3 5 9 17 3 -4 8 -12 7 -8 4 4 5 6 4 6 4 5 4 7 3 5 1 2 1 2 0 8 1 3 -5 2 3 4 4 7 0 3 -12 -1 -39 -1 -3 0 -8 -1 -4 -13 -5 -10 -10 -16 -1 -2 -2 -2 -2 -1 -6 -5 13 -7 -8 -11 -12 8 -1 3 -2 1 0 -7 -3 -11 5 -4 17 -3 3 0 0 -10 -18 3 -2 -21 8 -5 5 7 17 -7 2 -1 1 5 9 3zM1023 1175l 8 1 3 0 37 1 11 18 -7 2 2 4 -6 2 4 8 -9 4 0 6 24 12 5 3 0 3 -8 -1 -6 2 -7 2 -6 2 -6 6 -9 12 -1 2 -5 7 -7 10 -3 -1 -2 -2 2 -4 5 -8 5 -9 5 -7 -5 -14 -6 2 -7 2 -7 3 -7 2 -7 2 -2 -5 -1 -2 -1 -5 -2 -6 -3 -7 -3 -6 -4 -6 -3 -7 -4 -6 -2 -7 -2 -3 -2 -6 -3 -8 3 0 6 1 13 0 4 0 7 1 9 0zM1095 1239l 3 9 4 14 7 21 -4 0 -3 1 -4 0 -3 0 -4 1 -3 0 -4 1 -3 0 -5 -16 -5 -14 -3 -12 6 -2 7 -2 6 -2 8 1zM1075 1312l -4 -6 1 -2 -2 -17 4 0 3 -1 4 0 3 0 4 -1 3 0 4 -1 3 0 4 0 3 -1 4 0 7 -1 6 -1 8 0 3 -1 3 0 7 -1 7 -1 7 0 7 -1 1 6 -11 7 -6 3 -7 3 -6 3 -6 3 -6 3 -6 -11 -6 1 -3 1 -4 2 -4 1 -7 1 -7 2 -7 1 -4 9zM1260 1267l -7 1 -7 0 -7 1 -5 1 -8 0 -4 1 -3 0 -5 1 -6 -21 15 -5 -1 -7 -2 -7 0 -3 2 4 10 1 3 0 4 0 3 0 7 -1 7 0 1 10 3 24zM1371 1317l -3 1 -3 1 -15 4 -6 1 1 -2 -1 -3 0 -3 -5 -9 -3 -6 -4 -5 -1 -2 2 1 26 3 12 19zM1266 1123l 2 3 2 3 2 2 3 3 2 3 3 3 4 5 4 6 1 2 1 3 1 2 0 6 -1 3 -17 11 -23 14 -4 1 -8 3 -26 12 -2 -7 -2 -7 -2 -7 -3 -6 -2 -7 0 -7 -1 -10 -3 -17 -2 -18 3 -1 4 -1 4 -1 3 -1 4 -2 3 -2 3 -1 3 -2 3 -2 3 -2 3 -1 3 -2 12 -6 3 2 4 6 4 6 4 5 5 6zM1150 1171l -8 2 -5 1 -15 1 -18 3 -6 0 -8 0 -5 0 0 -3 -4 -7 -3 -4 5 -2 -1 -3 16 1 7 1 14 -3 14 -1 -5 -8 7 -1 13 20 2 3zM1201 1167l -11 0 -4 1 -6 0 -7 1 -19 2 -4 0 -2 -3 -13 -20 7 -3 8 -1 8 0 0 -9 0 -7 4 -1 3 0 4 -1 3 -1 4 0 3 -1 3 0 7 -2 6 0 2 18 3 17 1 10zM1158 1128l 0 7 0 9 -8 0 -6 1 -9 3 -7 1 5 8 -14 1 -14 3 -7 -1 -14 -1 -2 -6 0 -3 -1 -2 -4 -6 8 -5 2 -1 2 4 6 -1 4 -1 7 0 6 0 4 0 3 0 4 0 5 -2 6 -4 7 -4 2 -1 3 -2 3 -2 4 -2 4 7zM1153 1121l -4 2 -3 2 -3 2 -2 1 -7 4 -6 4 -3 2 -6 0 -3 0 -4 0 -6 0 -5 0 -6 1 -6 1 -2 -4 6 -4 6 -3 3 -2 3 -2 6 -4 3 -2 3 -2 3 -1 3 -2 6 -4 4 -2 3 -1 4 -1 3 0 10 15zM1214 1083l -6 4 -6 4 -6 4 -6 3 -3 2 -4 2 -6 4 -3 2 -3 2 -2 1 -2 1 -2 2 -3 1 -3 2 -3 2 -3 2 -10 -15 -3 0 -4 1 -3 1 -4 2 -6 4 -3 2 -3 1 -3 2 -3 2 -6 4 -4 -6 -4 -8 -2 -3 3 -16 3 0 14 -5 8 -1 4 0 3 -2 3 -2 3 -2 3 -2 3 -1 3 -2 4 -2 2 -2 4 -2 3 -2 3 -2 3 -2 3 -1 6 -4 6 -4 6 -4 2 -1 3 -1 11 14 1 3 2 2 9 14 1 2zM1130 1084l -3 2 -4 0 -8 1 -14 5 -3 0 -3 16 2 3 4 8 4 6 -3 2 -3 2 -6 3 -6 4 -2 1 -8 5 -4 -7 -4 -5 -4 -6 -5 -6 -4 -6 -6 10 -9 11 -3 5 -9 -17 4 -3 9 -6 3 -2 7 -5 12 -6 6 -4 3 -2 3 -2 3 -2 3 -2 3 -1 3 -3 3 -1 3 -2 6 -4 3 -1 3 -2 6 -4 4 -2 3 -2 11 19zM1082 1087l -3 2 -3 2 -3 2 -3 2 -6 4 -12 6 -7 5 -3 2 -9 6 -4 3 -3 -5 13 -8 -14 -24 4 -2 -3 -4 -3 -6 6 -3 12 -8 6 -4 7 -3 5 -3 9 14 2 2 4 6 8 14zM1119 1065l -3 2 -4 2 -6 4 -3 2 -3 1 -6 4 -3 2 -3 1 -3 3 -3 1 -8 -13 -4 -7 -2 -2 -8 -14 9 1 14 2 4 0 3 0 10 -2 6 -1 4 0 7 -2 8 12 -3 2 -3 2zM1191 1047l -3 1 -3 2 -6 4 -6 4 -6 4 -3 1 -3 2 -3 2 -3 2 -4 2 -2 2 -4 2 -3 2 -3 1 -3 2 -3 2 -3 2 -11 -19 3 -2 3 -2 -8 -12 4 0 4 -1 3 -1 4 -1 8 -2 7 -1 9 -1 6 -4 3 -2 3 -2 3 -1 4 -2 2 -2 5 6 3 2 2 3 2 3 2 4zM1228 1107l -3 2 -3 2 -3 2 -3 1 -3 2 -4 2 -3 1 -4 1 -4 1 -3 1 -6 0 -6 2 -4 0 -2 1 -5 0 -3 1 -4 1 -3 0 -4 1 -5 -7 2 -2 4 -2 3 -2 3 -1 2 -2 2 -1 2 -1 2 -1 4 -3 6 -4 4 -2 3 -2 6 -3 6 -4 6 -4 6 -4 1 3 5 7 1 3 7 11zM1208 1029l 3 9 4 11 3 6 4 7 2 3 2 2 5 6 2 4 2 2 4 6 4 6 4 6 -13 7 -3 2 -3 1 -7 -11 -1 -2 -4 -7 -2 -4 -1 -2 -9 -14 -1 -2 -2 -3 -10 -15 -2 -4 -2 -3 -2 -3 -2 -1 -6 -7 7 -4 4 -4 13 -12 1 -2 2 9 1 5 1 2 1 4 1 2zM1254 991l -4 8 -3 6 -3 7 -3 6 -17 -8 -2 4 -1 2 -1 3 -2 3 -3 -1 -3 7 -3 1 -2 -2 -1 -2 -1 -4 -1 -5 -2 -8 -1 -2 -6 -3 -6 -3 -7 -3 -5 -3 -3 -1 2 -1 5 -2 8 -3 9 -3 4 -2 2 -1 5 -1 7 -4 4 -1 3 -1 2 -1 2 1 3 1 1 2 3 2 3 2 5 3 2 2 6 3 4 2zM1287 1007l -2 4 -2 4 -3 6 -3 7 -2 3 -12 -3 -5 -2 -17 -8 3 -6 3 -7 3 -6 3 -7 5 1 9 4 3 1 5 3 3 1 4 2 5 3zM1241 1018l 17 8 -3 6 -3 6 -4 7 -3 6 -3 6 -3 7 -3 6 -2 6 -3 -3 -5 -6 -2 -2 -2 -3 -4 -6 -3 -7 -4 -11 -3 -9 4 -1 3 -7 3 1 2 -3 1 -3 1 -2 2 -4 17 8zM1303 1014l -1 2 -3 7 -3 6 -3 6 16 8 -3 8 -2 5 -12 -6 -4 -2 -15 -7 -4 -2 -10 -6 -4 -1 3 -6 5 2 12 3 2 -3 3 -7 3 -6 2 -3 1 -4 5 1 6 2 4 2 2 1zM1273 1041l 16 16 9 17 2 11 -7 1 1 4 1 7 0 7 -3 1 -3 1 -4 0 -3 1 -3 1 1 3 1 4 -3 1 -3 1 -3 2 -3 2 -3 1 -5 -5 -4 -5 -4 -6 -4 -6 -2 -3 -4 -6 -4 -6 -4 -6 -2 -2 3 -7 3 -6 3 -7 3 -6 3 -6 4 -7 3 -6 4 1 10 6 4 2zM1360 1106l -2 3 -1 4 -3 6 -2 3 -1 3 -2 4 -2 3 -3 -2 -10 -4 -3 -2 -3 -2 -3 -1 -2 -1 -5 -2 -3 -2 -3 6 -2 4 -1 3 -3 6 -4 -31 -2 -19 6 -2 3 0 -1 -2 3 2 3 1 11 5 4 2 15 8 16 7zM1304 1056l 16 8 1 -2 1 -3 8 4 5 2 3 2 4 1 3 2 9 4 11 0 6 0 8 -2 3 -1 3 0 3 2 6 3 6 4 2 1 4 2 4 3 -6 13 -2 4 -2 3 -10 -5 -21 -10 -5 1 -3 7 -1 3 0 4 -16 -7 -15 -8 -4 -2 -11 -5 -3 -1 -3 -2 1 2 -3 0 -6 2 -2 -11 -9 -17 -16 -16 15 7 4 2 12 6zM1362 1003l 7 5 1 3 0 3 -19 9 -14 5 -1 2 -5 -2 -5 -2 -6 -3 -3 -2 -4 -2 -5 -2 -2 -2 -1 -5 -2 -6 -2 -4 -1 -3 17 -7 3 7 2 7 3 6 6 -2 14 -6 2 3 7 -1 4 -1 4 0zM1308 1017l 5 2 4 2 3 1 6 4 5 2 5 2 8 4 -1 2 -5 11 -8 16 -8 -4 -1 3 -1 2 -16 -8 2 -5 3 -8 -16 -8 3 -6 3 -6 3 -7 1 -2 3 1 2 2zM1345 964l -2 1 -10 5 -4 2 -18 3 -2 -5 -3 -7 -2 -6 -3 -7 -2 -5 -1 -2 6 -2 10 -4 3 -1 4 -2 5 -1 7 -2 5 -1 -4 4 1 3 2 7 1 3 2 3 1 4 1 3 2 4 1 3zM1362 1003l -4 0 -2 1 -9 3 -2 -5 -14 6 -6 2 -3 -6 -2 -7 -3 -7 -3 -6 -3 -9 18 -3 4 -2 10 -5 2 -1 2 3 1 4 3 6 2 7 3 6 2 7 1 2 1 2 2 2zM1371 1167l -3 7 -3 6 -3 6 -3 7 -2 2 -7 -1 -7 -2 -4 0 -3 -1 -7 -1 -7 -2 4 -11 3 -6 3 -7 3 -6 3 -7 3 -6 17 8 16 8 -3 6zM1404 1183l 4 2 2 1 5 2 3 2 3 1 11 5 3 2 -5 2 -10 5 -3 2 -5 0 -3 -1 -3 -1 -3 0 -3 -1 -4 -1 -4 0 -7 -2 -7 -1 -2 -1 -4 -1 -7 -1 -8 -2 2 -2 3 -7 3 -6 3 -6 3 -7 17 8 13 7 3 1zM1434 1099l -4 -2 -4 -2 -2 -1 -4 -3 -2 -1 -8 -4 -4 -3 -4 -2 -2 -1 -6 -4 -6 -3 -3 -2 2 -1 2 -2 1 -2 1 -4 -1 -2 -1 -3 -1 -3 -5 -5 -4 -6 14 -6 17 -6 3 6 3 7 2 6 3 7 2 7 3 6 3 7 2 6 3 7 2 7 -2 2zM1408 1024l 2 7 -17 6 -14 6 -3 -7 -3 -6 -2 -7 -1 -8 0 -4 -1 -3 -7 -5 16 -6 8 -3 5 -2 4 -2 2 5 -1 4 0 3 1 2 1 3 1 2 2 2 2 2 2 3 3 8zM1395 990l -3 2 -6 2 -8 3 -16 6 -2 -2 -1 -2 -1 -2 -2 -7 -3 -6 -2 -7 -3 -6 -1 -4 -2 -3 14 -6 3 -1 13 -5 4 -2 3 7 2 7 3 7 3 6 2 7 3 6zM1505 1154l -6 -5 -10 -10 -2 -3 -3 -2 -4 -4 -1 -2 -7 -5 -2 -1 -5 -4 -4 -2 -2 -2 -9 -5 -2 -1 -6 -4 1 -2 13 -5 -3 -7 10 -4 8 -3 1 3 2 4 1 3 1 3 1 2 0 3 1 3 1 3 1 2 10 8 10 10 10 11 7 6 -1 3 -1 2 -2 2 -6 3zM1533 1194l -9 8 -6 4 -3 4 -4 3 -1 4 -3 7 -3 6 -2 3 0 3 1 3 -9 -4 -16 -6 -4 -2 -5 -3 -7 -3 1 -2 1 -2 2 -3 2 -2 12 -9 5 -3 2 -1 3 -2 3 -2 2 1 6 -3 5 -4 15 -13 2 3 1 3 1 3 3 4 3 1 2 4zM1613 1123l -15 4 -3 0 -10 0 -6 -1 -3 0 -3 0 -3 -1 -3 0 -4 1 -8 1 -3 0 -2 -7 0 -7 0 -5 0 -3 -1 -2 0 -3 -1 -2 -1 -2 16 -4 2 -1 5 -1 10 -2 7 -2 4 -1 -1 -2 6 -3 2 3 1 3 3 7 3 7 2 6 3 7 3 10zM1630 980l 0 3 0 3 0 3 0 6 -1 8 -1 9 1 3 2 2 2 1 -3 2 -3 2 -14 5 -2 -6 -3 1 -15 6 -10 4 -4 1 -3 -6 -1 -4 -2 -3 -1 -3 -1 -4 -1 -3 -2 -3 -1 -4 -2 -3 15 -6 17 -7 14 -5 2 -1 4 0 3 -1 3 0 4 -1 3 1zM1562 751l 4 5 3 3 2 2 6 7 -17 14 -3 2 -2 2 -3 1 -4 3 -1 -2 -1 -2 -1 -3 -1 -2 -4 -6 4 -2 3 -2 3 -1 -6 -7 -6 -8 18 -10 6 6zM1547 807l 0 10 13 4 3 1 2 1 2 2 -1 8 0 9 -3 7 -2 3 -1 4 -12 -2 -12 -1 0 -5 -15 -5 -1 8 -3 -1 -12 -1 1 -7 1 -7 1 -7 1 -9 3 -9 7 -2 3 -1 3 -1 3 -2 3 -2 3 0 2 -1 5 2 6 4zM1585 778l 7 8 4 5 2 3 2 3 5 5 3 4 6 6 4 5 4 6 5 5 -3 2 -6 -1 -3 -1 -7 -2 -7 -3 -6 -3 -7 -3 -4 -2 -2 -3 -9 -10 -5 -9 -8 -11 17 -14 8 10zM1515 761l -19 9 2 7 1 4 -25 5 -3 -6 -8 -20 -3 -1 -3 0 -1 -4 3 -2 2 -1 3 -2 3 -2 2 -2 5 -3 6 -4 7 -6 1 4 32 -19 3 7 2 8 4 13 -13 6 -4 3 3 6zM1552 724l -6 2 -8 3 10 8 8 8 -18 10 -5 2 -16 8 -2 -4 -3 -6 4 -3 13 -6 -4 -13 -2 -8 -3 -7 -1 -3 -1 -2 -1 -2 -2 -7 18 -6 9 -3 3 7 2 5 2 7 3 10zM1597 721l -4 3 -8 7 -4 4 -14 12 -5 4 -6 -6 -8 -8 -10 -8 8 -3 6 -2 16 -6 19 -7 5 4 5 6zM1604 762l -5 4 -6 4 -8 8 -8 -10 -6 -7 -2 -2 -3 -3 -4 -5 5 -4 14 -12 4 -4 8 -7 4 -3 6 4 5 4 -8 7 -3 2 -2 2 -6 5 15 17zM1621 725l 2 7 2 7 2 7 -2 -2 -11 9 -5 4 -5 5 -15 -17 6 -5 2 -2 3 -2 8 -7 -5 -4 -6 -4 -5 -6 -5 -4 25 -9 4 9 2 7 3 7zM1535 676l 3 8 2 5 2 6 -9 3 -18 6 2 7 1 2 1 2 1 3 -32 19 -1 -4 -7 6 -6 4 -5 3 -2 2 -3 2 -3 2 -2 1 -3 2 -1 -2 -2 -5 0 -4 -1 -5 -2 -9 14 -42 0 -14 3 -1 2 -1 3 0 2 1 1 6 1 7 1 4 2 8 4 -2 3 -1 4 -2 3 -1 2 -2 12 -5 12 -4 16 -5zM1621 422l 12 4 6 1 3 1 -1 9 -1 7 0 8 -1 7 -1 7 -1 7 0 7 -1 7 -1 7 -1 7 -1 10 -21 -2 -15 -2 -4 0 -4 0 -7 -1 -7 -1 -8 -1 3 -10 1 -2 1 -3 1 -3 2 -3 -12 0 -6 0 -3 0 2 -13 2 -17 1 -5 2 -16 4 -6 2 -5 2 -5 1 -2 1 -2 1 -3 1 -2 0 -3 2 -1 3 0 4 0 2 1 3 0 2 1 3 1 5 2 2 1 12 6 5 4 5 3zM1563 642l 2 11 -18 3 -17 5 2 -15 1 -7 2 -4 1 -4 1 -3 1 -2 2 -6 1 -2 0 -3 0 -5 1 -10 4 -2 3 -1 7 -1 2 11 2 11 2 13 1 11zM1642 796l -5 5 -5 4 -5 5 -9 7 -4 -5 -5 -5 -4 -5 -5 -5 -2 -3 -2 -3 -4 -5 -7 -8 8 -8 6 -4 5 -4 5 -5 14 16 12 15 7 8zM1373 1419l -6 2 -7 2 -3 1 -3 2 -4 1 -3 1 -7 -17 -4 -16 -3 -10 -4 -13 6 -3 5 -2 6 -3 2 -1 5 13 2 6 3 6 3 7 3 7 3 6 3 6 3 4zM1386 1414l -3 1 -3 1 -5 2 -2 1 -3 -5 -3 -6 -3 -6 -3 -7 -3 -7 -3 -6 -2 -6 -5 -13 2 -1 4 -2 3 -1 4 -1 7 -2 9 24 2 8 3 7 0 6 2 5 2 7zM916 239l -4 1 -6 4 -5 3 -3 1 -5 4 -2 1 -2 1 -2 1 -2 2 -13 -6 4 -7 -23 -12 3 -7 3 -5 1 -2 3 -6 6 4 8 4 7 4 6 4 7 2 7 3 9 4 3 2zM1402 1408l -7 2 -9 4 -2 -8 -2 -5 -2 -6 -1 -7 -2 -8 -9 -24 3 -1 4 -1 6 -2 9 23 5 13 7 19zM445 372l -2 3 -2 4 -3 6 -4 6 -3 7 -10 -6 -2 -1 -10 -6 -13 -7 -11 -6 -4 -2 -2 -1 6 -11 7 -14 4 2 2 1 2 1 2 1 4 2 2 1 15 8 5 3 5 3 2 1 10 5zM1385 7l -1 2 4 3 2 1 3 2 2 -1 4 1 -3 2 -2 1 -7 2 -23 4 -23 4 -23 4 -1 -7 -1 -2 -1 -5 -1 -8 -1 -7 -1 -7 -2 -7 -1 -7 0 -3 5 0 5 2 2 1 2 1 3 1 6 2 2 1 7 2 2 2 3 1 2 1 5 1 7 3 5 3 3 0 4 2 4 2 2 1 6 2zM1108 842l -3 6 -3 6 -4 6 -2 2 -5 0 -8 1 -6 1 -7 2 -7 1 -7 2 -3 -21 -2 -15 -3 -1 10 -2 6 0 7 -1 7 -1 8 -1 7 -2 1 4 1 13 8 -1 3 0 2 1zM1560 856l -2 3 -1 3 -3 7 -2 6 -1 3 -3 -1 -4 -2 -3 0 -3 -1 -5 -1 -5 0 -11 -2 -3 0 -6 -1 -7 -1 -5 0 -8 -2 -9 -1 -8 0 0 -3 1 -5 1 -7 1 -2 1 -4 2 -7 3 -7 2 -2 2 -2 2 -2 2 -1 5 -2 14 -3 -1 -2 1 -3 1 -2 1 -2 3 0 -2 9 -2 9 -1 7 -1 7 -1 7 12 1 3 1 1 -8 15 3 0 7 12 1 12 2zM1627 828l 5 5 4 5 3 4 1 2 0 3 -1 5 -4 18 -1 4 -1 4 -1 5 -1 3 -1 3 0 3 -1 9 0 7 1 3 -2 -1 -5 -1 -6 -3 -4 -1 -4 -2 -7 -3 -2 -1 -4 -2 -12 -5 -5 -2 -10 -5 -4 -2 -7 -3 -6 -2 0 -3 2 -6 3 -7 1 -3 2 -3 1 -4 2 -3 3 -7 0 -9 1 -8 -2 -2 -2 -1 -3 -1 -13 -4 0 -8 1 -12 1 -2 0 -3 -1 -2 4 -3 3 -1 2 -2 3 -2 8 11 5 9 9 10 2 3 4 2 7 3 6 3 7 3 7 2 3 1 6 1 3 -2zM1621 422l -5 -3 -5 -4 -12 -6 -2 -1 -5 -2 -2 -1 -3 -1 -3 0 -2 -1 -3 0 -3 0 -2 1 -1 -4 0 -3 -1 -4 -1 -6 -1 -2 -1 -2 -2 -3 -3 -7 -2 -3 -3 -6 -2 -3 -1 -4 -4 -7 -3 -7 -10 -20 2 -1 2 1 1 2 2 1 3 0 2 1 2 -1 2 -1 2 -1 1 -2 2 -1 3 3 2 5 6 -7 6 -6 6 -6 9 18 7 15 4 7 3 7 2 8 2 4 1 4 2 7 3 10 1 8 2 9 2 10 0 4zM1204 -58l 2 11 4 23 3 16 -7 2 -7 3 -7 3 -3 1 -5 -19 0 -3 -1 -5 0 -6 0 -7 0 -3 0 -3 0 -3 0 -4 0 -6 1 -2 5 1 5 0 3 0 7 1zM1573 1263l -7 -1 -8 -2 -1 -3 -8 -11 -1 -4 -9 -11 -4 -5 -5 -5 -12 -15 6 -4 9 -8 4 6 2 8 3 10 4 5 7 3 8 5 8 7 2 3 4 5 1 2 2 2 4 4 4 4 4 2 7 1 -8 1 -9 1 -7 0zM1471 1083l -8 3 -10 4 3 7 -13 5 -1 2 -4 -2 -4 -3 2 -2 -2 -7 -3 -7 -2 -6 -3 -7 -3 -6 -2 -7 -3 -7 -2 -6 -3 -7 -3 -6 -2 -7 16 -7 14 -5 3 6 4 7 2 6 3 7 3 6 14 32 3 6zM1010 1332l -6 3 -6 3 -4 8 -2 -1 -1 -2 -5 -5 -4 -5 -4 -3 -2 -2 9 -11 -6 -5 -5 -4 -6 -4 -5 -4 4 -5 8 0 9 0 3 0 5 0 6 0 3 0 9 -1 4 0 12 -2 3 0 3 -1 -3 4 -6 8 1 11 -6 1 1 14 -9 3zM1075 1312l 2 8 1 3 1 2 1 3 2 2 2 2 4 4 -17 6 3 6 -7 3 -21 5 -3 -8 -20 6 -4 6 -7 -5 5 -2 2 -4 -2 -4 -4 -6 -3 -7 9 -3 -1 -14 6 -1 -1 -11 6 -8 3 -4 4 0 0 7 2 14 1 11 7 -2 7 -2 7 -2 6 -2 8 -3zM1379 1043l 4 6 5 5 1 2 1 2 1 3 -1 3 -1 3 -1 3 -3 0 -7 -4 -5 -3 -2 -2 -4 -4 -2 -3 -4 -5 -4 -5 -5 -5 -6 -3 -2 -2 -8 -4 1 -2 14 -5 19 -8 1 8 2 7 3 6 3 7zM1385 1071l -3 0 -3 1 -8 2 -6 0 -11 0 -9 -4 -3 -2 -4 -1 -3 -2 -5 -2 8 -16 5 -11 1 -2 2 2 5 3 6 5 4 5 4 5 1 2 5 5 2 2 4 3 8 5zM1578 1033l 3 7 2 7 2 4 1 2 3 7 3 7 2 6 3 7 -7 3 1 2 -4 1 -7 2 -10 2 -5 1 -2 1 -16 4 -6 -27 -2 -9 -1 -3 -1 -2 -1 -3 -1 -2 -2 -1 -2 -2 -2 -1 -3 -2 -3 -1 -4 -1 -2 -1 -2 -2 -2 -2 -3 -3 -5 -10 -2 -4 4 0 3 0 3 0 7 -3 7 -3 8 -3 15 -6 5 -1 7 -3 3 -1 2 3 1 4 2 3 1 3 1 4 1 3 2 3 1 3 2 7zM1613 1027l 3 7 3 7 2 6 3 7 2 7 3 6 -18 7 -14 6 -3 -7 -2 -6 -3 -7 -3 -7 -1 -2 -2 -4 -2 -7 -3 -7 5 -1 8 -4 17 -6 3 -1 2 6zM1080 75l -2 2 -4 3 -4 3 -3 3 -8 4 -3 6 -7 -6 -1 -7 -1 -14 0 -15 4 -4 6 -1 3 0 4 0 6 -1 3 0 3 0 12 -1 -5 20 -3 8zM862 1239l -8 11 -9 11 -12 16 -5 -4 -6 -4 -6 -4 -6 -5 13 -17 8 -10 9 -11 3 2 2 2 3 3 3 2 3 2 3 2 2 2 3 2zM840 1222l -9 11 -8 10 -13 17 -5 -4 -6 -4 -6 -5 -5 -4 1 -2 6 -7 7 -8 2 -3 7 -7 5 -6 4 -4 3 3 5 4 6 4 3 3 3 2zM887 1167l 12 10 2 1 2 1 3 3 2 2 0 3 1 2 -8 12 -9 11 -8 12 -8 8 -8 12 -3 -2 -3 -3 -2 -2 -3 -2 -3 -2 -3 -2 -3 -2 -3 -3 -2 -2 -3 -2 -3 -2 -3 -3 -6 -4 -5 -4 -3 -3 8 -11 -3 -2 -3 -3 -1 -9 -4 -10 -7 -5 -7 -6 25 2 10 1 24 2 4 0 4 0 4 1 13 1zM459 346l -3 7 -4 6 -4 7 -3 6 -10 -5 -2 -1 -5 -3 -5 -3 -15 -8 -2 -1 -4 -2 -2 -1 -2 -1 -2 -1 -4 -2 4 -7 7 -13 3 -7 5 3 2 1 2 1 2 1 7 4 3 1 11 6 10 6 11 6zM703 8l -4 7 -3 6 -4 7 -3 6 -4 6 -7 -4 3 -6 3 -7 4 -6 2 -7 2 -8 11 6zM298 1354l 2 8 -1 4 -1 3 -1 3 -1 3 11 2 3 1 -2 11 -3 7 -3 7 -3 5 -14 -5 -15 -5 2 -7 3 -6 2 -7 3 -6 3 -8 2 -7 2 -6 11 3zM130 1128l -2 7 0 5 -1 3 -1 5 -2 7 -1 8 -2 13 -1 5 -1 4 -1 6 -1 -2 -4 -2 -5 -2 -7 -6 1 -4 -1 -3 1 -2 2 -4 -5 -1 -5 -1 -1 4 1 -4 0 -5 2 -7 0 -4 0 -4 2 -8 1 -7 0 -7 2 -8 6 0 2 1 5 1 2 -1 11 2 1 -6 3 -2 -1 18zM558 269l -3 6 -3 6 -4 7 -2 4 -1 2 -3 -1 -9 -4 4 -8 3 -6 4 -6 0 -8 4 2 10 6zM360 987l -4 7 -4 6 -3 6 -4 7 -3 5 -18 -10 -11 -6 -2 -1 -4 -2 3 -6 4 -6 3 -7 4 -6 4 -7 17 9 18 11zM263 803l -4 7 -3 6 -3 6 -4 6 -6 -4 -8 -4 -7 -4 -7 -4 -3 -2 -2 -1 -2 -1 -2 -1 -2 -1 -4 -2 3 -5 4 -7 3 -6 4 -7 12 7 10 5 21 12zM256 1393l -2 6 -3 7 -3 7 -2 7 -3 7 -2 6 -6 19 -7 -2 -6 -2 8 -20 2 -7 3 -6 2 -7 3 -7 2 -6 2 -7 12 5zM346 552l -4 6 -3 7 -2 2 -1 2 -1 2 -1 2 -1 2 -1 2 -2 3 -2 3 -2 -1 -7 -4 -12 -7 -4 7 -3 6 -4 6 -21 -12 2 -5 -2 -2 -2 -1 -3 0 1 -2 -6 -3 -9 -3 1 -2 4 1 12 7 1 -2 2 -2 1 -2 6 -12 3 -1 2 -4 -3 0 2 -5 5 -9 4 -7 4 3 2 1 8 4 3 2 2 1 9 5 22 12zM522 182l -3 6 -4 7 -3 5 -4 7 -7 13 -4 6 -3 7 -16 -9 -10 -5 -3 -2 -2 -1 1 -3 1 -2 1 -2 1 -2 1 -4 2 -4 2 -3 1 -2 2 -4 2 -4 1 -3 1 -3 2 -3 1 -2 2 -3 2 -4 2 -3 1 -2 1 -2 2 1 2 1 8 6 6 5 7 3 6 4zM510 1149l 11 6 11 6 -3 5 -3 7 -3 7 -3 7 -12 -6 -11 -6 -10 -4 -13 -4 -2 7 -5 -2 -1 -3 -2 -1 3 -11 3 -8 3 -8 2 -6 5 1 4 2 13 5 13 6zM849 487l -5 6 -3 4 -2 2 -6 6 -5 5 -5 5 -4 5 -5 6 -5 5 -4 3 6 12 -2 2 -5 6 -10 -7 -6 -4 -4 -3 -6 -5 -3 -2 -4 -2 9 -8 6 -5 4 -2 7 -3 5 -4 7 -12 3 -1 2 -2 4 -2 8 -10 8 -8 2 1 13 12zM397 836l -4 7 -3 6 -4 7 -3 6 -4 6 -3 6 -4 6 -11 -6 -12 -7 3 -6 3 -7 3 -6 3 -5 4 -7 4 -7 4 -6 12 6 12 7zM373 823l -4 6 -3 6 -4 7 -4 6 -3 6 -3 7 -4 6 -12 -7 -12 -7 3 -6 4 -6 3 -6 3 -7 4 -6 4 -6 3 -7 12 7 12 6zM802 760l -11 18 -3 1 -3 0 -11 0 -7 1 -1 -2 -6 -4 -6 -4 -6 -4 8 -11 10 -17 6 4 6 3 6 4 6 4 6 4 6 3zM793 919l 7 1 7 1 7 1 4 1 3 0 4 1 3 0 7 1 -3 22 0 3 -7 2 -5 2 -3 1 -2 1 -2 -1 -4 -3 -2 -1 -2 -1 -2 -2 -3 -1 -7 -3 -3 -1 -7 -2 -37 -9 2 -1 3 -2 8 -5 5 -2 8 -4 4 -2 3 0 7 2 7 1zM293 1330l 1 4 0 3 3 13 1 4 -11 -3 -2 6 -2 7 -3 8 -8 -2 -7 -1 2 -6 1 -4 3 -7 2 -6 2 -5 5 -16 7 3 5 2zM320 802l -2 3 -1 4 -4 6 -3 6 -4 6 -21 -12 -22 -12 4 -6 3 -6 3 -6 4 -7 10 6 12 6 20 12zM334 777l -3 6 -4 6 -3 7 -4 6 -21 -12 -12 -6 -10 -6 3 -7 4 -6 4 -6 3 -6 21 12 11 6 11 6zM362 726l -4 6 -3 7 -3 6 -4 7 -17 -10 -5 -3 -11 -5 -10 -6 4 -7 3 -6 3 -7 4 -6 20 11 2 1 21 12zM376 701l -4 6 -3 6 -3 7 -4 6 -21 -12 -2 -1 -20 -11 3 -6 4 -6 3 -7 4 -6 15 9 6 3 22 12zM274 571l 2 1 -2 6 22 12 3 1 19 11 -4 7 -4 7 -3 6 -3 6 -4 7 -4 5 -3 7 -3 6 -4 -2 -18 -10 -15 -9 -2 -1 -2 -2 2 -5 3 -5 -24 -14 1 -3 19 11 0 -3 4 -4 -19 -11 2 -3 18 10 4 -6 3 -6 -3 -2 0 -3 2 2 2 1 1 -2 2 -1 -1 -2 -16 -8 2 -3 16 9 3 -5 -8 -4 -8 -2 1 -2 -1 -2 16 9 4 -4zM328 583l -3 6 -4 7 -3 6 -19 -11 -3 -1 4 -6 3 -6 4 -7 11 7 8 4 2 1zM460 447l -4 7 -4 6 -3 7 -3 6 -22 -12 -21 -12 3 -7 3 -6 4 -6 4 -7 21 12 22 12zM417 423l -4 7 -4 6 -3 6 -3 7 -12 -7 -10 -5 -11 -6 -9 -9 -3 -2 -7 1 10 -20 4 -6 2 1 4 2 5 3 19 10 10 5 12 7zM474 422l -4 6 -3 6 -3 6 -4 7 -22 -12 -21 -12 3 -7 4 -6 1 -2 2 -4 4 -6 7 3 3 2 5 3 2 1 4 2 8 5 2 1 4 2 2 1 6 4zM431 398l -4 6 -1 3 -2 3 -4 6 -3 7 -11 -6 -11 -6 -19 -10 -5 -3 -4 -2 -2 -1 4 -7 3 -7 3 -6 3 -5 2 -1 5 3 11 6 13 7 10 6 2 1 10 6zM501 270l -3 6 -4 7 -3 6 -4 7 -15 -9 -2 -1 -5 -2 -11 -7 -2 -1 -9 -4 -7 -4 -2 -1 1 -5 3 -5 1 -2 2 -2 1 -2 1 -2 1 -2 1 -2 1 -3 3 1 8 4 8 4 5 2 9 5 2 1 20 11zM554 30l 13 7 -1 4 2 1 5 2 5 2 14 8 17 10 5 3 -4 6 -3 6 -3 7 -4 6 -16 -9 -4 -3 -2 -1 -15 -8 -5 -2 -3 -1 -3 0 -18 -4 4 -9 13 -26 3 1zM544 194l -4 6 -3 7 -4 6 -3 6 -3 5 -4 8 -4 7 -4 6 -21 -12 3 -7 4 -6 7 -13 4 -7 3 -5 4 -7 3 -6 22 12zM678 36l -4 6 -3 6 -3 6 -4 7 -4 6 -7 -3 -7 -4 -11 -6 -10 -6 3 -7 4 -6 3 -7 3 -6 4 -6 11 6 8 4 3 2 6 4 8 4zM642 16l -4 6 -3 6 -3 7 -4 6 -21 -12 -10 -6 -6 6 -4 -2 -3 0 -4 0 -9 -6 2 -2 1 -2 2 -2 3 -6 5 -10 5 -9 1 -2 9 2 4 3 4 4 13 7 22 12zM660 -16l -2 3 -2 4 -4 6 -3 6 -3 7 -4 6 -21 -11 -12 -8 -6 -4 -3 -2 -8 -3 -2 -1 3 -6 1 -2 2 -2 1 -3 1 -2 1 -3 2 -6 2 -3 1 -3 2 -2 3 0 2 1 1 2 3 1 5 2 17 11 2 1 21 11zM693 301l -4 6 -3 7 -4 6 -4 8 -1 2 -1 2 -1 2 -1 2 -2 2 -1 2 -2 3 -1 3 -3 -2 -2 -1 -2 -1 -5 -3 -5 -3 -6 -3 0 -3 1 -2 1 -2 2 -3 2 -3 1 -3 2 -3 4 -7 4 -7 3 -6 3 -6 13 6 12 7zM728 321l -4 6 -3 6 -4 7 -4 7 -7 -4 -2 -1 -2 -1 -2 -1 -2 -2 -3 -1 -6 -4 -5 -2 -3 -2 -3 -1 4 -8 4 -6 3 -7 4 -6 17 10 18 10zM710 270l -3 6 -4 6 -3 7 -4 6 -3 6 -12 -7 -12 -6 3 -7 4 -6 3 -6 3 -6 4 -7 3 -6 4 -7 12 7 13 6 -4 7 -4 7zM550 641l -3 7 -4 6 -3 6 -3 6 -4 7 -18 -10 -17 -10 4 -6 3 -6 3 -6 4 -7 3 -6 7 3 10 6 18 10zM403 1075l -3 5 -1 2 -1 2 -1 2 -3 5 -1 2 -19 -10 -4 -3 -3 -1 -10 -6 3 -6 3 -6 3 -6 14 7 2 1 3 2 2 1 2 1 2 2 2 1 10 5zM412 1057l -2 5 -1 2 -2 2 -1 2 -3 6 -10 -4 -2 -1 -2 -2 -2 -1 -2 -1 -3 -2 -2 -1 -14 -7 4 -6 3 -6 4 -6 17 10 7 4 6 3 5 3zM345 1205l -16 2 0 -9 0 -3 -1 -10 -1 -6 0 -5 -1 -3 0 -7 -1 -7 10 -1 4 0 0 5 2 8 1 8 0 6 1 5 0 5 1 2 1 10zM340 1351l 0 5 -1 6 0 7 0 9 -1 15 -7 -3 -8 -5 -6 -3 -6 -3 -4 -2 -9 -2 -1 -3 1 -3 1 -3 1 -3 -2 -9 -1 -4 5 -1 8 1 4 0 11 0 7 1 8 0zM1076 999l 4 -1 1 3 0 3 1 3 0 4 0 3 0 4 0 3 -2 2 -2 2 -5 4 -5 4 -4 3 -5 3 -3 2 -7 3 -2 1 -4 1 -5 1 -3 0 -4 0 -7 0 -1 -3 -2 -3 -1 -9 0 -10 -1 -12 7 -1 7 -1 0 -6 -1 -7 0 -6 7 0 5 0 -1 16 7 13 2 -1 2 -2 7 -10 2 -1 2 -2 11 -3zM991 1010l 4 6 4 -5 3 0 7 -1 7 -1 3 0 1 13 0 10 1 9 2 3 1 3 -10 -1 -3 -1 -12 -1 -3 0 -9 -2 -4 0 -2 -1 -3 0 -3 0 -3 0 -5 -1 -7 -1 -3 0 -5 -2 -2 -1 -5 -2 -2 -1 -3 -1 -2 -1 -2 -2 -3 -2 0 -3 2 -1 7 -8 12 7 8 4 0 -13 4 -6 3 2 2 2 1 2 3 0 3 1 2 -1 2 -1 1 -2 8 0zM394 924l -4 8 -3 6 -3 7 -3 5 -3 5 -20 -9 -12 -7 -4 -3 3 -6 3 -6 4 -6 3 -6 4 -7 17 9 7 5 4 2 7 3zM515 704l -3 6 -4 7 -3 7 -4 6 -3 6 -18 -10 -17 -9 3 -6 4 -7 4 -6 4 -7 3 -6 17 9 6 3 3 2 8 5zM1598 77l -1 -2 -1 -3 -6 -15 -2 -6 -1 -2 -1 -2 -1 -2 -6 -7 7 -4 6 -4 6 -4 7 -4 9 18 2 11 0 14 1 3 4 14 -9 -3 -9 -4 -4 2zM350 1085l -5 13 -4 11 -7 -3 -6 -2 -6 -2 -6 -3 -6 -2 -4 -1 -2 -1 5 -12 1 -4 2 -8 7 2 6 2 6 3 6 2 7 3 6 2zM357 1073l -4 7 -3 5 -6 -2 -7 -3 -6 -2 -6 -3 -6 -2 -5 -2 1 -4 3 -6 4 -7 5 3 2 1 2 1 2 1 3 2 3 2 18 9zM756 875l -3 19 -3 25 3 2 3 2 3 1 -7 5 -3 1 -2 1 36 10 7 2 3 1 7 3 3 1 2 2 2 1 2 1 4 3 2 1 -8 5 -5 5 -2 2 -4 4 -2 4 -1 2 -2 4 -3 6 -3 6 -1 2 -2 4 -6 9 -6 7 -3 4 -2 -2 -2 -1 -4 -2 -4 -1 -4 0 -2 -1 -6 -1 -16 -2 -3 -1 -11 -4 -3 -1 -7 -5 -4 -3 -2 -1 -5 -6 -2 -2 -1 -2 -2 -4 -1 -2 0 -3 -1 -3 -1 -2 -1 -3 -2 -2 1 -3 -2 -5 -1 -3 -2 -3 -1 -3 -3 -4 -3 -3 -2 -2 -2 -1 -2 -2 -2 -1 -3 -1 -2 -1 -2 -1 -3 -1 -3 -2 -3 -1 -5 -2 -3 -2 2 -1 1 -2 3 0 1 -2 2 -1 5 -2 10 -5 1 -2 3 -1 5 -1 6 2 6 3 1 3 8 3 1 -3 3 -21 1 -10 3 -18 7 1 7 1 7 1 7 1 7 1 7 1 7 2 7 0zM292 983l -4 5 -3 6 -7 -3 -6 9 -3 6 -4 6 -6 -4 -5 -3 3 -7 4 -5 -11 -7 3 -5 2 -4 3 -6 4 -5 12 7 18 10zM359 527l -3 6 -3 6 -4 7 -3 6 -22 -12 -9 -5 -2 -1 -3 -2 -8 -4 -2 -1 -4 -3 4 0 2 -4 4 -6 3 -7 3 -4 -3 0 -3 0 -3 0 -3 0 -4 1 -2 -1 -3 1 1 -2 20 -1 2 1 4 3 6 3 14 7 21 12zM348 867l -3 6 -4 6 -3 6 -4 6 -3 7 -4 7 -1 2 -2 4 -18 -10 -7 -3 4 -7 4 -6 1 -4 3 -4 2 -5 4 -7 3 -6 4 -6 12 7 11 7zM1383 131l -8 1 -7 2 -8 1 -1 -5 -2 -9 -1 -7 -4 -21 -1 -7 -1 -7 -1 -7 23 -5 1 8 1 6 2 8 1 7 0 3 1 3 0 3 1 4 1 5 1 4 1 10 1 3zM853 232l -4 7 -2 3 -1 4 -2 1 0 3 -8 -3 -7 -3 -6 -4 -10 -5 -12 -7 2 -3 2 -3 3 -6 1 -2 3 -5 21 12 7 3 13 8zM1579 38l 5 6 2 3 1 2 1 2 2 6 6 15 1 3 1 2 -13 -9 -7 -4 -2 -2 -3 -1 -6 -3 -6 -3 -5 -2 -4 -1 -16 -8 -4 -1 -22 -9 -3 -2 3 -2 5 -3 6 -4 6 -4 6 -4 6 -3 6 -4 7 -5 4 7 4 5 5 6 9 11 5 6zM310 1133l -5 12 -3 8 0 3 -5 -2 -3 1 -7 1 -3 0 -4 0 -7 1 -3 1 -3 0 -13 1 -7 0 2 -5 2 -4 3 -5 2 -5 1 -2 2 -4 3 -7 5 -12 7 4 6 2 6 2 6 3 2 1 4 1 6 2 6 3zM168 1063l -1 2 -1 9 -1 6 -1 7 -1 7 -1 7 -1 6 0 3 -1 4 0 3 0 4 -1 3 0 3 -1 4 0 7 -13 -7 -1 6 -5 -3 -7 -4 -2 -2 3 -19 -5 0 1 -4 1 -2 -5 -1 1 -2 -4 -1 -5 -1 0 -3 3 0 2 1 3 0 4 1 1 -5 -3 -1 1 -3 0 -3 4 0 1 -3 0 -6 2 -6 1 -7 1 -6 4 0 2 -9 1 -5 7 5 6 5 5 5 3 2 1 2 2 1zM216 674l 1 4 2 2 21 12 16 8 6 4 -4 6 -3 7 -2 3 -1 2 -1 2 -3 4 -11 -5 -11 -6 -20 -14 -2 -1 -3 -2 -3 -1 2 -4 2 -2 2 -4 2 2 4 -6 -17 -10 1 -2 17 10 3 -6 2 -3zM657 1354l -21 4 -22 3 0 -7 -2 -8 22 -3 9 -1 3 -1 9 -1 2 7 0 7zM655 1340l -9 1 -3 1 -7 1 -3 -4 0 -3 0 -3 -1 -3 -1 -4 -1 -5 3 -1 3 0 3 0 3 -1 3 0 7 -1 1 7 1 3 0 3 0 3 1 4zM430 1026l -4 7 -4 6 -1 2 -1 3 -3 4 -1 3 -2 4 -1 2 -6 -3 -6 -3 -7 -4 -17 -10 3 -6 3 -5 4 -7 3 -6 4 -7 5 2 4 2 4 3 2 1 2 1 19 11zM1662 328l 1 9 1 8 0 5 -10 -1 0 -8 -9 0 -4 6 -2 3 1 5 3 9 2 6 3 10 2 8 3 9 3 9 -17 5 3 11 1 3 -1 2 -3 0 -6 -1 -12 -4 0 -5 -2 -10 -2 -9 -1 -8 -3 -10 -2 -7 -1 -4 -2 -4 -2 -8 -3 -7 -4 -7 -7 -15 -9 -18 -6 6 -6 6 -6 7 -2 -5 -3 -4 1 -2 3 0 1 -2 -1 -4 2 4 2 -1 -1 -5 2 3 2 -1 2 -1 -2 -4 2 3 -1 -4 2 3 1 -2 1 -2 1 -2 2 -1 1 -3 2 -1 2 -2 1 -2 3 0 0 -4 1 4 2 -2 1 -2 2 1 2 1 1 2 2 1 1 2 2 1 1 2 2 1 2 1 1 2 2 1 1 2 2 1 2 1 2 1 2 1 2 1 0 3 3 0 1 2 2 1 2 1 2 1 2 1 2 1 2 1 2 1 1 2 -1 2 3 -5 -1 4 1 2 2 -1 1 -3 0 3 2 -1 0 -3 1 -2 0 -3 3 0 2 1 1 2 1 2 1 3 3 0 2 1zM325 967l -4 7 -4 6 -3 7 -4 6 -3 6 -2 3 -1 3 -3 6 -3 4 -1 2 -1 2 -2 4 1 -9 1 -5 1 -7 2 -8 1 -7 2 -7 1 -8 1 -7 0 -10 8 6 13 6zM304 955l 0 10 -1 7 -1 8 -2 7 -8 -4 -18 -10 -12 -7 3 -6 3 -7 4 -6 4 -7 14 8 4 2 3 2 7 3zM361 626l -4 7 -4 7 -3 6 -3 6 -22 -12 -21 -12 3 -6 3 -6 4 -7 4 -7 21 12 22 12zM428 862l -3 7 -2 2 -5 10 -4 6 -3 6 -9 -4 -9 -5 -17 -10 3 -6 4 -6 3 -6 4 -7 3 -6 6 3 11 6 5 3 13 7zM251 1179l -3 0 -4 1 -4 1 -4 1 -5 0 -4 4 -2 1 -1 3 -2 -2 -1 -2 0 -3 0 -13 13 -3 2 -1 2 -1 5 -2 2 -2 1 -2 2 6 1 7 2 7zM1440 422l 7 0 6 0 0 20 -2 11 0 15 -1 15 -7 0 -7 0 -7 0 1 -15 1 -20 -7 -1 -7 0 -7 0 -6 -1 -7 0 0 -6 0 -8 0 -5 -2 -4 -1 -4 3 1 8 0 6 0 7 1 7 0 7 0 8 1zM1505 1154l 2 2 -1 2 -8 6 -6 3 -3 2 -6 -5 -4 -5 -5 -6 -5 -5 -4 -5 9 -11 3 -2 2 -2 1 2 4 4 3 2 2 3 10 10 6 5zM1309 1185l 5 38 5 13 -9 4 -7 4 -2 1 -13 7 -14 8 -6 4 -1 2 -4 0 -3 1 -3 -24 -1 -10 -7 0 -7 1 -3 0 -4 0 -3 0 -9 0 -3 -5 -3 -8 -4 -6 -1 -7 26 -12 8 -3 4 -1 23 -14 17 -11 1 7 -1 8 12 2 7 1zM1321 1188l 7 1 8 2 3 1 4 0 7 2 7 1 8 2 7 1 4 1 2 1 7 1 7 2 4 0 4 1 3 1 3 0 3 1 2 1 5 1 -2 1 -3 2 -3 1 -2 1 -3 1 -3 1 -3 1 -3 0 -4 1 -8 0 -7 -1 -3 0 -4 0 -7 3 -5 2 -12 5 -16 6 -8 4 -6 -13 -5 -38 7 2 5 1zM1306 1135l 2 28 1 22 -7 -1 -11 -2 0 -8 0 -7 0 -3 0 -4 -1 -4 -1 -3 -1 -2 -4 -6 -4 -5 -3 -3 -2 -3 -3 -3 -2 -2 -2 -3 -2 -3 3 -2 3 -2 3 -1 3 -2 3 -1 -1 -3 -1 -4 3 -1 3 -1 4 0 3 -1 3 -1 0 -7 -1 -7 -1 -4 5 -1 4 19 4 31zM1347 1132l -3 6 -3 7 -3 6 -3 7 -3 6 -3 7 -3 6 -5 11 -5 -1 -7 -2 -1 -22 -2 -28 3 -6 1 -3 2 -4 3 -6 3 2 5 2 2 1 3 1 3 2 3 2 10 4 3 2zM1590 1132l 6 3 5 3 2 1 2 1 3 1 3 0 2 1 3 0 3 0 0 9 0 7 -3 7 -1 3 -1 2 -1 3 -2 2 -1 2 -2 3 -1 3 -1 2 -1 2 -1 2 -1 3 -2 4 -1 2 -1 6 -1 3 0 3 1 5 0 6 0 3 -1 -2 -3 -6 -3 -6 -2 -5 -2 -3 -1 -2 -1 -2 -2 -1 -5 -7 -6 -7 -3 -2 -2 -3 -3 -3 -1 -2 -1 -2 -1 -3 -3 -7 -3 -5 -2 -4 -1 -2 -2 -3 -2 -2 -1 -2 -1 -3 2 -2 3 -3 13 -3 13 -1 6 0 4 1zM1130 1235l -6 1 -7 1 -8 0 -6 0 -8 -1 -5 -3 -24 -12 0 -6 9 -4 -4 -8 6 -2 -2 -4 7 -2 -9 -18 12 1 4 0 9 0 6 0 18 -3 15 -1 7 22 -3 1 2 4 4 -1 8 28 -25 6zM1172 1276l -8 1 -7 1 -7 0 -7 1 -2 -5 -6 -22 -5 -15 7 -2 8 0 6 -1 7 -1 4 11 1 6 2 6 1 2 6 18zM1143 1279l -7 1 -3 0 -3 1 -8 0 -6 1 -7 1 -7 -21 -4 -14 -3 -9 0 -3 8 1 6 0 8 0 7 -1 6 -1 5 17 6 22 2 5zM1551 878l 7 2 7 3 4 2 10 5 4 1 13 6 4 2 2 1 7 3 4 2 4 1 6 3 5 1 2 1 0 3 -9 -3 -1 5 -3 0 -3 0 -10 -2 -13 -2 -6 -2 -7 -2 -7 -2 -6 -2 -6 -1 -4 1 -1 2 -3 -1 -2 1 -2 3 -3 2 -4 3 -3 0 -3 1 -3 7 0 7 -11 1 -8 -5 -7 -17 1 -4 1 -7 0 -7 0 -6 0 -7 -7 -2 -7 -1 -6 -2 -15 -4 -1 -2 8 0 9 1 8 2 5 0 7 1 6 1 3 0 11 2 5 0 5 1 3 1 3 0 4 2 3 1zM1630 914l 1 7 1 8 0 11 0 7 0 4 0 4 -1 3 0 4 0 3 0 3 0 3 0 3 -1 2 0 3 -3 0 -4 1 -3 0 -3 1 -4 0 -2 1 -14 5 -17 7 -14 6 -4 1 -7 3 -5 1 -15 6 -8 3 -7 3 -7 3 -3 0 -3 0 -4 0 -2 -3 -2 -3 -2 -4 -1 -3 -2 -3 -1 -3 -6 -7 37 -10 12 -3 13 -4 1 -14 1 -2 1 -12 3 -45 4 -1 6 1 6 2 7 2 7 2 6 2 13 2 10 2 3 0 3 0 1 -5 7 3zM1363 893l 4 1 2 1 4 1 7 3 0 3 -2 5 3 -1 1 2 1 2 -4 2 -4 3 -7 4 -3 1 -7 3 -4 2 -4 2 -4 1 -8 2 1 -2 -3 -1 -3 -1 3 -7 3 -6 1 -7 1 -3 2 -3 1 -7 2 -7 6 2 11 5zM1386 914l -11 5 1 14 1 2 -3 2 2 6 3 7 -4 2 -13 5 -3 1 -14 6 -1 -3 -2 -4 -1 -3 -1 -4 -2 -3 -1 -3 -2 -7 -1 -3 5 -3 7 -3 4 -1 4 -2 4 -1 7 -4 3 -1 7 -4 4 -3 4 -2 2 2 1 2zM1291 681l 4 5 1 2 2 2 2 2 3 2 3 1 3 2 5 3 2 1 3 2 2 2 1 2 3 1 1 3 3 5 -2 1 -3 0 -12 1 -6 2 -7 1 -7 0 -3 0 -4 0 -4 1 -7 0 -7 0 -3 -20 -1 -10 -6 -3 5 -4 3 -3 3 -2 2 -1 3 -3 4 -2 1 2 2 3 1 2 2 2 2 3 4 -3 2 -2zM1464 673l 0 15 -13 41 -4 3 -5 2 -5 3 -5 3 -6 2 -5 2 -5 3 -3 -8 -3 -8 -4 -8 -2 -7 -3 -7 -2 -6 -3 -8 -1 -2 -1 -2 -4 -4 7 -8 3 -3 4 -4 4 -2 4 -3 1 -2 3 -1 2 -2 -1 -2 0 -3 2 -3 2 -1 2 -1 3 -2 6 -2 4 -2 3 1 2 -1 2 1 1 -2 2 2 10 7 7 18zM1678 1116l 3 11 1 5 2 8 -18 1 -7 0 -3 0 -10 0 -6 0 -12 0 -6 1 -3 0 -3 0 -3 0 -2 -1 -3 0 -3 -1 -2 -1 -2 -1 -4 -2 -7 -4 7 -3 2 -1 13 -4 2 -1 7 -2 8 -3 10 -4 7 -2 5 -3 5 -2 7 -2 6 -2 6 -2 3 15zM1186 875l -2 1 -9 9 1 2 4 11 2 7 -18 6 -7 3 -4 -8 -4 -5 -2 -2 -3 -4 -2 -1 -5 -5 -2 -2 8 -3 3 -2 3 -4 2 -1 11 -3 8 -4 8 -3 4 3 4 5zM1135 887l 2 2 5 5 2 1 3 4 2 2 4 5 4 8 -5 1 -2 1 -7 1 -2 1 -14 3 -3 1 -3 1 -5 -1 -4 -1 -4 -1 -7 -2 -6 -1 -6 -2 -3 0 -4 -1 -5 -2 -3 -1 -11 -2 -3 -1 -3 -1 -4 -1 -9 -2 -15 -3 -4 -2 -2 -1 3 0 4 -1 13 -2 12 -2 4 0 14 -3 7 -1 7 -1 7 -1 1 7 0 4 7 -3 4 -1 6 -2 4 -2 -1 -6 8 -2 7 0 5 5zM803 1159l 7 7 7 5 4 10 1 9 3 2 3 3 -8 11 -5 1 -13 2 -12 3 -13 3 -12 2 -23 5 -2 1 -1 -5 -2 -4 -2 -7 -2 -7 -2 -7 -2 -6 -3 -8 -2 -7 -3 -6 0 -3 -3 -7 -2 -8 -24 -1 -3 -8 -7 3 -1 -6 0 -7 -1 -7 -1 -5 -1 -4 0 -5 -2 -9 0 -3 0 -5 -1 -7 -1 -3 0 -3 7 -7 6 -4 3 -3 4 -2 6 -5 7 -5 10 -11 10 -10 12 -10 2 -3 2 1 2 1 4 0 3 1 4 1 3 1 2 2 3 1 3 4 2 4 2 2 1 2 2 3 1 8 4 14 12 36 6 -2 1 3 1 2 0 4 0 3 -1 4 -1 2 -2 1 -8 3 -17 5 -2 -1 -2 1 -2 1 -3 3 -1 2 2 4 1 5 0 3 -2 1 -5 2 -9 3 -3 0 -2 1 -1 2 1 2 3 0 1 3 1 2 1 5 -1 3 -4 1 -3 2 -2 1 5 14 -11 4 1 2 11 -3 1 5 2 3 1 6 2 5 1 2 1 2 1 2 2 1 1 -2 -1 -3 -2 -7 -2 -7 -2 -4 -3 -8 5 -3 -5 0 -2 -4 1 -2 8 -3 2 -1 -3 -8 -1 -5 -1 -2 1 -3 8 -3 4 -1 7 -2 -3 -11 1 -2 1 -2 2 -1 18 -6 6 -1 2 -1 2 -1 1 2 2 1 2 1 1 2 2 1 1 2 1 3 1 3 1 2 -2 1 -2 1 -6 3 -2 3 -2 2 1 2 1 2 1 3 1 2 0 3zM912 1122l -3 2 -3 3 -4 5 -2 2 -2 2 -2 3 -2 3 -2 2 -4 2 8 7 12 9 -4 5 -17 0 -13 -1 -4 -1 -4 0 -4 0 -24 -2 -10 -1 -25 -2 3 -1 -3 -8 0 -3 1 -2 2 -1 7 -3 3 -3 13 3 1 -2 -5 -1 -2 -1 -2 -1 -4 -1 -1 -2 6 -2 17 -6 10 -4 14 -5 8 -3 6 -2 7 -3 8 -3 6 -2 6 7 7 10zM608 1248l 2 2 2 1 5 4 3 2 2 2 7 4 -4 3 -14 12 -7 6 -7 7 -5 -6 -5 -6 -5 -5 -5 -6 15 -12 13 -11 3 3zM588 1016l 5 10 7 17 -7 3 -6 3 -7 2 -6 3 -7 3 -2 2 -1 2 -5 5 -11 -9 -3 -1 1 -2 0 -5 -2 -1 -2 -2 -12 1 -1 -6 -6 0 -5 0 0 -3 0 -5 2 -7 2 -7 16 -2 12 -2 22 -2 7 -1 3 7 6 -3zM750 560l -6 -2 -4 9 -3 6 0 3 -4 4 -3 0 -2 2 -1 4 -1 4 -2 -2 -3 -2 3 1 -3 -3 -2 -2 -7 -3 -11 -4 -2 -10 -1 -6 2 -10 5 -8 5 -10 2 -3 5 1 7 3 8 4 7 3 17 6 -6 15zM1171 8l -7 2 -7 3 -7 0 -3 1 -4 0 -7 1 -7 1 -7 0 -7 1 -6 0 1 -9 0 -3 -3 -3 11 -18 6 3 8 2 7 0 7 -2 7 -1 7 -1 7 -1 4 24zM1286 -32l 2 1 5 2 2 1 5 2 6 2 3 1 0 5 1 7 2 7 -25 4 2 8 2 7 -8 1 -7 1 -7 1 -4 -21 -4 -24 7 -3 9 -3 1 -2 4 -1 2 1 2 2zM1385 7l -5 -2 -4 -1 -4 -2 -4 -2 -3 0 -4 -3 -8 -3 -5 -1 -2 -1 -3 -1 -2 -2 -7 -2 -2 -1 -6 -2 -3 -1 -2 -1 -2 -1 -5 -2 -5 -2 -3 -1 -6 -2 -5 -2 -2 -1 -5 -2 -2 -1 4 -2 6 0 10 -2 23 -3 9 -1 5 -1 7 -1 13 -2 5 0 8 -1 1 7 1 4 0 3 2 7 1 8 1 7 2 7 1 7zM1324 68l -23 4 1 8 -8 1 -7 2 -7 1 -7 1 -7 1 -5 1 -9 1 -7 2 -3 -4 -2 -2 -1 -2 -2 -2 -6 -8 -2 -2 -3 -4 -6 -8 -3 -4 -2 -2 3 -2 6 -1 5 -1 5 -1 4 0 7 -2 3 0 3 -1 3 0 4 -1 3 -1 11 -2 8 -1 11 -2 7 -1 11 -2 3 0 2 -1 3 1 0 3 0 3 2 -1 1 4 2 11 1 7 1 7zM754 688l 7 4 -10 16 -9 15 -10 -6 -6 -4 -5 -3 -7 -4 -7 -5 5 -8 2 -2 2 -2 1 -2 4 -7 2 -1 2 -3 2 -3 8 3 2 2 4 2 3 2 2 1 8 5zM1598 77l 2 4 6 14 -6 4 -7 2 -6 3 -7 3 7 17 -6 3 -7 3 -6 3 -2 -3 4 -2 -6 -13 -4 1 -9 -18 -4 -7 -2 -2 -1 -2 -2 -3 -1 -2 -2 1 -10 7 -9 -13 9 -7 3 -2 11 -7 3 -2 2 -1 2 -1 2 -2 3 -2 6 2 6 3 5 2 4 2 2 2 6 3 13 9zM1626 123l -7 1 3 7 3 8 12 -3 1 9 2 7 -10 2 2 11 -5 0 -3 -1 -1 -2 -2 -1 -4 1 -4 2 -1 2 -1 -2 -3 0 0 3 -1 -2 -4 0 -2 1 -3 1 -2 1 -3 0 -2 1 0 3 -2 -2 -1 2 1 4 -5 2 5 -2 -6 0 6 -2 -1 -2 -1 -2 -3 0 -2 1 -1 2 -2 -1 -3 1 0 4 -1 -3 -3 0 -2 1 -2 1 -2 1 -3 1 -3 1 -3 1 -1 3 -2 -1 1 4 -2 -4 2 5 -3 -5 -2 1 2 5 -2 -4 1 4 1 2 -3 -6 0 3 1 3 -1 -2 -1 -3 0 3 -1 -3 -2 1 -2 1 -1 -3 -1 -4 -4 -9 -9 -20 7 -3 6 -3 7 -3 6 -2 7 -3 7 -4 6 -3 7 -3 6 -3 -7 -17 7 -3 6 -3 7 -2 6 -4 4 8 3 6 9 -4 4 18zM700 115l -3 6 -1 2 -3 4 -3 6 -4 7 -21 -12 -8 -5 -7 -4 -7 -3 2 -3 1 -4 2 -3 2 -3 4 -6 3 -6 19 10 2 1 7 4 2 1 2 2 3 1 8 4zM883 765l 7 2 15 3 2 3 4 10 2 7 1 2 -1 4 -1 6 -15 -2 -14 -2 -5 0 -5 0 -2 1 -3 0 -19 5 -5 1 -5 2 -8 1 -3 23 -7 -1 -7 -1 -7 -1 -7 -1 -8 -1 -7 -1 -2 -1 -5 1 -7 2 -8 2 -7 2 -8 2 -7 2 -8 2 -8 3 -21 6 -4 2 -5 1 -7 4 -8 3 -11 6 -3 1 -6 3 -10 5 2 -7 1 -3 3 -3 6 -4 6 -3 12 -5 2 -3 4 -3 5 -5 6 -6 10 -10 -1 -3 -4 -5 5 -2 2 -3 2 -3 11 -13 7 -6 12 -3 2 -1 5 0 9 0 7 0 3 0 7 -1 11 0 3 0 3 -1 9 -2 11 -3 7 -3 4 0 8 -3 12 -3 10 -3 8 0 8 1 6 1 9 2zM1365 579l 1 -3 2 -2 2 -5 2 -4 0 -3 -1 -5 -1 -3 0 -3 1 -2 1 -2 1 -3 -2 -2 1 -12 0 -3 0 -3 0 -3 -1 -2 -2 -1 -1 -2 -2 -1 2 -1 -2 -1 0 -4 2 -1 0 -3 -2 1 -2 1 -5 1 -2 1 -2 1 2 -1 -1 -2 3 0 4 -1 3 -1 -2 -1 -18 1 1 3 -1 -3 19 -1 1 -2 2 -1 -2 -1 -4 0 -10 1 9 -1 4 0 3 0 2 -1 4 0 7 0 7 0 6 0 8 0 6 0 7 -1 7 0 7 0 0 -15 7 0 7 0 0 16 -1 15 -7 0 -7 0 -7 0 -6 0 -1 20 -1 10 0 13 -7 -1 0 4 -1 10 -3 0 -4 -1 -6 0 -11 -1 -5 0 -3 0 0 12 -8 -1zM1429 483l 0 15 -7 0 -5 0 -9 1 -6 0 -8 0 -6 0 -7 0 -7 0 1 -16 0 -15 1 -9 6 0 7 -1 7 0 7 -2 1 -10 6 1 7 0 7 0 7 1 -1 20 -1 15zM252 1291l -6 -3 -2 -2 -3 -1 15 -19 8 4 -1 2 -11 19zM208 1245l 1 3 3 4 -1 2 -1 -2 -2 1 -6 -9 -2 1 6 7 -6 -5 -2 -1 -4 3 -2 -1 -6 -6 -4 -3 -6 -6 -5 -5 -6 -5 -9 -9 -2 -1 -7 -5 5 -6 3 -5 4 -6 10 7 5 3 5 3 7 5 1 2 2 2 2 3 4 6 2 4 1 2 1 3 4 7 2 1 3 6zM519 616l -4 6 -3 6 -4 7 -3 6 -3 6 -4 6 -4 6 -12 -6 -11 -7 3 -6 3 -7 4 -6 3 -6 3 -7 4 -6 3 -6 13 7 12 7zM568 609l -3 6 -4 7 -4 7 -3 6 -4 6 -18 -10 -10 -6 -7 -3 4 -6 3 -7 4 -6 4 -7 3 -7 17 10 18 10zM544 570l -4 7 -3 6 -4 6 -3 7 -4 7 -4 6 -3 7 -12 -7 -12 -6 3 -7 4 -7 3 -7 4 -6 4 -6 3 -7 3 -6 13 7 12 6zM692 1147l -19 6 -6 0 -4 0 -2 -7 -1 -7 -1 -7 -1 -7 -1 -7 -1 -7 -12 1 -10 2 -3 0 9 -10 9 -6 5 -5 7 -5 7 -5 3 -3 3 -3 0 3 1 3 1 8 0 5 0 3 2 7 0 7 1 3 1 6 1 7 0 7 1 6 7 -3 3 8zM667 1153l 1 3 1 4 -7 1 -12 1 -13 2 -1 -8 -1 -7 -1 -7 -1 -7 0 -7 -1 -7 -1 -5 1 -2 10 -2 14 -1 1 7 1 7 1 7 1 7 1 7 1 6 5 1zM994 1346l -5 11 -4 9 -2 3 -5 13 -2 3 -3 -1 -3 -4 -6 -4 -5 -4 -3 -3 -3 -2 -6 -4 7 -8 5 -8 2 2 11 -16 4 -5 2 2 4 3 4 5 5 5 1 2 2 1zM631 1114l 1 7 1 7 0 7 1 7 1 7 1 7 -12 2 -13 1 -17 0 -10 0 -4 0 5 -6 5 -5 3 -3 5 -5 6 -6 4 -3 2 -2 4 -3 3 -3 2 -2 9 -7 3 -2zM1012 1476l 0 4 -1 4 -2 7 -1 2 -1 2 -1 2 -1 2 -2 1 -3 2 -3 1 -2 1 -7 1 -6 0 -2 -2 -15 -10 -1 -2 0 -7 0 -6 -2 -3 -6 -4 -6 -5 -5 -4 -3 -2 9 -23 -3 -3 -3 -2 10 -18 17 -22 10 26 -5 3 35 55zM600 1208l 1 4 0 6 1 8 2 8 0 7 1 4 -6 -3 -7 -5 -3 -2 -5 -2 -3 -2 -5 -2 -12 -5 -5 -3 -3 -1 -4 -2 -5 -2 3 -7 3 -6 3 -5 3 0 2 1 4 1 3 -6 3 0 6 4 11 5 12 5zM605 1245l -13 11 -15 12 -4 -5 -5 -6 -5 -6 -5 -5 -5 -6 -4 -6 -3 -3 -3 -3 0 -5 2 -3 2 -4 3 2 6 2 3 1 5 3 12 5 5 2 3 2 4 1 4 3 6 4 7 4zM258 1211l -5 1 -5 1 -6 2 -2 1 -2 1 -2 1 -1 2 -2 1 -1 -2 -3 -3 -2 -2 -2 -2 -2 -2 -6 -7 1 -3 1 -2 2 -3 1 -2 2 -3 1 -3 2 -1 3 -4 4 0 4 -1 5 -1 4 0 4 -1 0 3 0 3 1 2 2 11 2 3 0 3 1 3 0 3zM580 1159l 3 0 11 0 17 0 1 8 1 7 1 7 1 7 1 8 1 7 -17 2 0 3 -12 -5 -11 -5 -6 -4 -3 0 -3 6 -4 -1 -2 -1 -3 -2 -2 -1 3 0 2 -6 3 -7 3 -5 3 -6 6 -12 6 0zM341 1109l 6 3 6 2 -4 12 -1 2 -1 2 -2 6 -4 9 -3 -1 -4 -1 -6 -3 -6 -2 -7 -3 4 -8 3 -8 1 -2 5 -13 6 2 7 3zM416 1155l -5 13 -2 4 -8 -3 -2 -1 -2 -1 -3 -1 -8 -3 -7 -3 4 -9 2 -5 1 -2 1 -2 4 0 2 1 7 2 6 2 -1 3 2 2 9 3zM1548 790l 1 2 0 3 -1 2 -1 10 -6 -4 -4 -1 -2 -1 -3 1 -3 1 -3 2 -3 2 -3 1 -8 2 -3 0 -1 2 -1 2 -1 3 1 2 -14 3 -1 -2 3 -13 4 -21 0 -3 -1 -6 -2 -7 19 -9 2 4 16 -8 5 -2 6 8 6 7 -3 1 -3 2 -4 2 4 6 1 2 1 3 1 2 1 2zM1202 1007l -1 2 -13 12 -4 4 -7 4 -4 -4 -5 -5 -4 -5 -8 -8 -2 -1 0 -3 6 -3 5 -3 7 -3 2 -1 3 1 5 3 7 3 6 3 6 3zM1177 1029l -2 2 -4 2 -3 1 -3 2 -3 2 -6 4 -9 1 -7 1 -8 2 -4 1 -3 1 -4 1 -4 0 -7 2 -4 0 -6 1 -9 2 -3 0 -3 0 -2 -7 0 -8 -1 -13 0 -3 3 -2 2 -1 3 -1 2 -1 3 -1 4 -1 4 0 4 -1 3 0 4 0 7 -1 3 0 3 -1 3 0 3 -1 3 -1 3 -1 10 -5 4 -2 1 2 2 2 8 8 4 5 5 5 4 4zM119 1255l -1 9 0 4 1 2 1 3 3 3 0 3 -2 1 0 5 2 2 -3 1 2 2 -2 4 0 3 -1 2 1 -5 -2 2 -1 2 0 -3 2 -1 -3 -2 -1 2 -1 2 1 -2 1 -2 -2 -2 -2 1 -3 -4 -2 -1 -2 -3 -2 -2 -3 -4 -1 -3 -2 -1 -1 -2 -1 -2 -1 -2 -1 -2 0 -3 1 -2 4 -3 2 -3 1 -2 3 0 3 -1 2 1 3 0 3 1 2 1 2 1zM612 1346l -14 3 -10 1 -1 -6 -1 -2 0 -3 -1 -2 -1 -9 0 -3 -1 -6 -1 -2 0 -3 0 -4 -1 -3 6 -2 3 -1 3 0 3 0 3 -1 7 -1 0 5 1 3 1 6 0 3 1 2 0 3 1 7 1 3 0 5 1 2 0 5zM652 1318l -7 1 -3 0 -2 1 -4 0 -3 0 -3 1 1 4 1 3 1 5 0 3 0 3 1 4 -22 3 0 -3 -1 -4 0 -4 -1 -4 -1 -7 0 -3 -1 -2 0 -3 -1 -4 -1 -5 0 -4 2 -1 12 -2 7 -1 7 -1 13 -2 3 7 1 7 1 8zM687 1252l -7 1 -6 1 -4 0 -4 1 -4 0 -1 -7 -1 -7 -1 -7 -1 -8 -1 -7 -1 -7 -1 -6 0 -3 -1 -5 0 -7 3 -1 4 0 3 0 3 -1 3 0 3 0 3 -1 3 0 0 4 1 3 1 7 0 3 0 4 2 7 8 -1 2 7 -1 8 -3 7 -4 1 1 2 0 5 1 4 0 3zM724 588l 2 2 -2 6 -1 2 -1 2 -2 3 -1 2 -5 4 0 5 -1 8 -2 1 -7 3 -10 5 -10 5 -4 9 -2 6 -6 12 -9 17 -6 13 -6 14 -13 15 -2 2 -3 4 -5 6 -1 2 -2 2 -9 13 -2 2 -1 2 -13 -8 13 -20 5 -9 5 -8 14 -23 1 -2 8 -13 10 -17 14 -21 2 -3 6 -6 1 -2 5 -3 2 -1 4 1 6 -7 4 -2 6 0 1 -2 3 -4 4 1 4 -3 3 -3 1 -4 -3 -1 1 -7 4 0zM406 1337l 0 3 1 6 1 2 1 4 0 4 0 3 1 3 0 3 1 2 -5 -1 -5 0 -6 0 -10 -1 0 -3 -2 -2 -2 -2 -2 -2 -1 -2 -1 -7 0 -4 -1 -5 0 -3 7 0 7 1 7 0 9 1zM377 956l -1 3 -2 3 -2 4 -1 2 -2 3 -1 3 -3 4 -1 2 -3 5 -1 2 -18 -11 -17 -9 3 -7 4 -6 3 -6 3 -6 4 -6 4 3 12 7 19 10zM1200 1273l -3 0 -3 1 -8 1 -7 1 -7 0 -6 -18 -1 -2 -2 -6 -1 -6 -3 -10 6 -1 8 -1 1 2 7 -1 1 4 5 18 4 -1 3 0 6 19zM1214 1272l -7 0 -7 1 -6 -19 -3 0 -4 1 -5 -18 -1 -4 -6 0 -2 1 2 -2 6 -1 7 0 13 -1 19 -1 0 3 2 7 1 7 -15 5 6 21zM348 924l -3 6 -3 6 -4 6 -3 6 -3 6 -4 6 -3 7 -13 -6 -8 -6 0 -4 0 -3 3 -8 2 -3 2 -2 3 -6 3 -6 3 -6 4 -6 3 2 3 2 6 3 5 3 7 3zM324 911l -4 6 -3 6 -3 6 -3 6 -2 2 -2 3 -3 6 0 3 0 6 -7 -3 -3 -2 -4 -2 -14 -8 4 -7 3 -6 3 -6 4 -6 3 -6 3 -6 3 -5 7 3 17 10zM1587 711l -19 7 -16 6 -3 -9 -2 -8 -2 -5 -3 -7 16 -5 8 -3 10 -3 2 5 2 6 3 8 3 8zM1612 702l -25 9 -4 -8 -3 -8 -1 -5 -3 -6 -4 -12 17 -6 10 -3 4 11 1 6 2 5 3 9 3 8zM1572 672l 4 12 -10 3 -8 3 -16 5 -2 -6 -2 -5 -3 -8 -5 -14 16 -5 19 -4 4 11 3 8zM1619 669l 2 5 2 5 3 9 3 8 -17 6 -3 -8 -3 -9 -1 -4 -2 -7 -4 -11 -10 3 -17 6 -3 -8 -4 -11 -2 -11 18 -3 4 -1 9 -1 10 -2 7 -1 0 11 5 13 3 11zM1633 511l -1 10 0 7 -1 2 0 5 -1 6 0 8 -1 8 -2 6 -1 7 12 2 5 1 0 7 0 4 -6 0 -6 1 -8 0 -11 0 -8 2 -3 0 -7 1 -17 4 -21 4 -7 1 -3 1 -4 1 0 -6 0 -9 0 -7 1 -8 1 -14 4 -14 7 -6 4 -2 0 -3 1 -2 0 -3 1 -2 2 -7 2 -6 2 -6 8 1 7 1 7 1 4 0 4 0 15 2 21 2zM1611 634l -7 1 -10 2 -9 1 -4 1 -18 3 -1 -11 -2 -13 -2 -11 -2 -11 21 -4 17 -4 7 -1 3 0 8 -2 0 12 0 12 0 14 -1 11zM1330 717l 3 4 0 3 2 2 1 2 1 3 1 3 0 5 2 7 1 3 -5 1 -8 3 -8 3 -6 1 -4 2 -3 0 -2 1 -4 0 -15 1 -6 0 -3 -22 -3 -17 7 0 4 -1 4 0 3 0 5 0 9 -1 6 -2 10 -1 4 0 3 0zM375 1135l 2 1 4 2 5 2 1 2 -1 2 -1 2 -2 5 -4 9 -7 -3 -6 -1 -5 -3 -5 -1 -2 -1 -7 -3 -6 -3 4 -9 2 -6 1 -2 1 -2 4 -12 7 3 -1 2 -1 2 -1 4 -2 3 7 2 6 3 7 2zM594 422l -3 6 -4 7 -12 -7 -12 -7 3 -7 4 -6 12 7 11 6zM1264 638l -3 2 -3 3 -9 -12 -4 2 -2 2 -6 4 -5 4 -6 4 -3 2 -2 2 -7 1 -8 1 -7 1 -7 1 -6 1 -4 0 -3 0 -8 2 -3 -18 -2 -17 -1 -4 0 -9 2 -8 0 -5 0 -6 0 -3 0 -3 6 -2 4 0 4 0 3 -1 4 0 4 1 4 0 3 1 3 0 5 2 5 2 3 2 2 1 4 2 6 5 7 6 8 8 5 5 3 3 2 2 2 3 4 5 4 4 2 4zM569 466l -3 7 -3 6 -4 6 -3 7 -4 6 -12 -6 -13 -7 4 -7 3 -6 4 -7 4 -6 3 -6 12 7 12 6zM552 498l -4 7 -3 6 -13 -6 -12 -7 4 -6 3 -7 13 7 11 6zM545 1056l 3 1 11 9 11 9 -2 2 -2 2 -5 7 -5 5 -4 6 -5 6 -5 5 -4 6 -6 -5 -5 -4 -9 -8 -14 -12 4 -5 2 -4 3 -11 2 -4 1 -2 2 -7 -3 -3 1 -2 3 2 3 -2 5 2 13 5 3 2zM1410 16l 1 2 0 3 1 2 1 7 1 7 2 7 1 8 1 7 -23 4 -23 4 -23 5 -24 3 -1 -7 -1 -7 -1 -7 -2 -11 -1 -4 -2 1 0 -3 0 -3 1 -2 23 -4 23 -4 23 -4 7 -2 2 -1 2 -1 4 1 7 -2zM1599 1224l 1 2 2 5 3 6 1 3 5 14 3 6 1 3 2 5 1 3 1 5 -3 0 -5 0 0 -3 -23 -5 -7 -2 -8 -3 7 0 9 -1 8 -1 -7 -1 -4 -2 -4 -4 -4 -4 -2 -2 -1 -2 -4 -5 -2 -3 -8 -7 -8 -5 -7 -3 -4 -5 -3 -10 -2 -8 -4 -6 -2 -4 -3 -1 -3 -4 -1 -3 -1 -3 -2 -3 -4 -7 -4 -5 2 -3 -5 -3 -2 -1 2 -1 4 -1 2 -1 6 -2 5 -2 11 -4 2 -1 3 -2 4 -3 1 3 1 2 2 2 2 3 1 2 2 3 3 6 3 7 1 3 1 2 1 2 3 3 2 3 3 2 6 7 5 7 2 1 1 2 1 2 2 3 2 5 3 6 3 5 1 3zM977 56l -5 16 -2 3 11 4 -2 6 -4 10 -10 -3 -9 -3 -7 -2 -3 -1 -2 -1 -8 -2 3 -9 3 -7 3 -8 2 -7 0 -3 1 -2 6 2 2 1 6 2 6 1 9 3zM721 630l 10 7 10 8 4 3 10 7 -4 6 -1 3 -2 3 7 5 3 1 4 3 -4 6 -4 6 -8 -5 -2 -1 -3 -2 -4 -2 -2 -2 -7 -4 -11 -7 -6 -4 -5 -2 7 -18 -7 -3 -6 -3 -6 -3 10 -6 7 -3 2 1 8 6zM787 677l -14 23 -10 15 6 4 6 3 -9 16 -6 -4 -6 -4 -6 -4 -6 -3 9 -15 10 -16 -7 -4 4 -6 4 -6 -4 -3 -3 -1 -7 -5 2 -3 1 -3 4 -6 15 11 11 7 6 4zM158 1138l 2 2 10 5 13 8 -4 5 -3 6 -3 5 -4 6 -3 5 -2 3 -2 3 -2 -1 -9 -6 -12 -7 -7 -3 -4 -3 -4 -2 0 -9 1 -6 2 -6 1 -3 0 -5 2 -7 2 2 7 4 5 3 1 -6 13 7zM821 729l -9 16 -10 15 -6 -3 -6 -4 -6 -4 -6 -4 -6 -3 -6 -4 9 -16 -6 -3 -6 -4 10 -15 6 3 6 4 6 4 6 3 6 4 6 4 3 2 3 2 6 3zM835 706l -14 23 -6 -3 -3 -2 -3 -2 -6 -4 -6 -4 -6 -3 -6 -4 -6 -4 -6 -3 14 -23 6 3 6 4 6 4 6 4 6 3 6 4 2 1 4 3 6 3zM1186 919l 2 7 2 6 2 8 1 2 -13 8 -2 2 -3 -2 -3 -2 -2 -1 -3 -3 -5 -6 -3 -2 -4 -4 -3 -1 -3 -1 -8 -2 -6 -1 -10 -3 -3 0 -3 -1 5 -1 3 -1 13 -3 3 -1 7 -1 2 -1 5 -1 7 -3 18 -6 2 7 2 7zM680 -5l 5 3 5 3 2 1 -2 8 -2 7 -4 6 -3 7 -3 6 -8 -4 -6 -4 -3 -2 -8 -4 -11 -6 4 -6 3 -7 3 -6 4 -6 2 -4 2 -3 12 7 8 4zM872 661l -16 26 6 3 6 4 6 4 -14 23 -7 -3 -6 -4 -6 -4 -5 10 -9 13 -6 -4 14 -23 15 -23 15 -26 7 4zM847 714l -14 23 -9 15 6 4 -8 14 -4 0 -7 3 -11 3 -9 2 11 -18 10 -15 9 -16 6 4 9 -13 5 -10 6 4zM860 721l 5 4 7 4 -15 23 -5 9 -10 3 -10 3 -10 3 8 -14 -6 -4 9 -15 14 -21 5 1 8 4zM842 -3l -3 6 -3 6 -4 10 -4 9 -3 8 -11 -4 1 -6 2 -3 1 -2 2 -6 3 -7 2 -4 5 -13 2 1 6 2 4 3zM841 -31l -3 6 -3 6 -5 10 -5 13 -2 4 -3 6 -2 7 -1 2 -2 3 -1 4 -2 1 -9 -3 -7 -3 -7 -3 1 -2 6 -15 4 -8 1 -4 6 -13 10 -22 8 4 6 3 9 3zM473 321l -3 7 -2 2 -2 3 -3 7 -4 6 -10 -5 -11 -7 -11 -6 -3 -1 -7 -4 -2 -1 -2 -1 -2 -1 -5 -3 5 -8 2 -4 2 -4 1 -3 2 -4 1 -2 3 1 8 4 5 3 5 3 11 6 11 6 11 6zM487 296l -4 6 -3 7 -3 6 -2 2 -1 2 -1 2 -10 -5 -12 -7 -11 -6 -5 -3 -5 -3 -8 -3 -2 -2 1 -3 2 -4 2 -3 1 -2 1 -2 1 -2 1 -2 1 -2 1 -2 2 -2 2 -1 8 5 9 4 2 1 11 7 5 2 2 1 15 9zM601 293l -2 4 -1 2 -2 5 -5 8 -3 5 -3 -1 -18 -10 -20 -11 -2 -1 1 -2 2 -4 4 -7 3 -6 3 -6 4 2 6 3 10 6 2 1 7 4 14 7zM628 1114l -9 7 -2 2 -3 3 -4 3 -2 2 -4 3 -6 6 -5 5 -1 -5 -1 -7 -1 -4 0 -3 -1 -7 -1 -7 0 -4 -8 -6 6 -6 15 -13 6 -5 6 -3 2 12 2 21 1 7 10 -1zM593 1145l -3 3 -5 5 -4 5 -7 1 -6 12 -3 6 -10 -5 -12 -5 -11 -6 2 -3 2 -2 4 -4 4 -6 5 -5 4 -6 5 -5 4 -6 4 -5 5 -6 5 -5 4 -6 8 6 0 4 1 7 1 7 0 3 1 4 1 7 1 5zM540 717l -2 4 -5 6 -3 6 -2 4 -2 4 -3 3 -5 5 -1 -2 -2 -2 -17 -9 3 -6 4 -6 3 -7 4 -7 3 -6 18 9 5 3 2 1zM659 1362l 1 7 1 8 1 7 1 7 -21 3 -22 4 -1 -8 -1 -7 -1 -4 0 -3 -1 -8 -2 -7 22 -3 21 -4 2 6zM243 1312l -16 -7 4 -8 15 7 -3 8zM194 1249l -2 3 9 10 -2 1 -1 -2 -7 -7 -3 2 2 2 -2 -1 8 11 -1 2 -2 -2 -1 -2 -2 -2 -2 -2 -1 -2 -2 -1 -2 1 -4 2 -2 1 2 2 4 4 3 4 0 3 -1 -2 -3 -3 -2 -2 -2 -2 -2 -2 -3 2 -2 2 -3 0 -5 -6 -4 -4 -3 -4 -2 -3 -2 -3 0 -7 -9 -5 -6 -3 -4 -2 4 -6 2 -4 3 -5 2 -3 1 -2 2 -4 7 5 2 1 9 9 6 5 5 5 6 6 4 3 5 6 2 1zM302 1156l 6 2 5 0 12 -1 1 7 0 7 1 2 0 6 1 5 1 11 0 3 0 9 -12 1 -2 1 -2 -8 -5 0 -3 1 -3 0 -3 1 -4 0 -2 1 -3 0 -2 1 0 -3 0 -8 0 -3 -1 -7 -1 -4 0 -3 -1 -9 0 -6 -1 -6 3 0 7 -1 3 -1 5 2zM289 1205l -4 0 -3 1 -7 2 -3 0 -3 1 -5 1 -5 1 -2 -1 0 -3 -1 -2 0 -3 -1 -4 -3 -10 -1 -3 0 -3 0 -3 -2 -7 -1 -7 -2 -5 8 -1 13 -1 3 0 2 -1 8 -1 4 0 1 5 0 7 1 7 0 4 1 3 1 7 0 5 2 8 -2 1 1 2zM643 391l -4 7 -2 4 -4 7 -4 7 -2 4 -1 2 -4 7 -2 4 -1 2 -3 -1 -10 -6 -8 -4 -2 -2 2 -7 3 -6 1 -2 1 -2 2 -2 3 -7 4 -6 3 -6 1 -2 1 -2 2 -3 12 7 12 7zM374 1287l 2 6 0 5 0 5 -1 3 0 11 0 8 -11 0 -9 0 1 -8 -7 -1 -7 -1 -4 1 -2 -1 -4 0 -6 0 1 -7 0 -7 1 -3 0 -4 8 0 6 0 1 -4 0 -4 10 0 5 0 3 0 3 1 10 0zM249 1077l -2 9 -2 6 -6 10 -6 9 -1 2 -4 7 -5 -4 -5 -6 -5 -4 3 -4 6 -10 7 -10 2 -4 5 -8 7 3 6 4zM229 1082l -7 10 -6 9 -3 5 -5 -5 -5 -5 -2 -2 -3 -3 -6 -5 -4 -3 -1 -2 0 -3 2 -8 2 -6 2 -6 2 -7 2 -6 5 2 6 4 5 3 6 4 -8 13 6 4 5 3 7 4zM222 1357l -2 2 -15 -7 3 -6 1 -3 16 7 -3 6zM231 1333l -7 -2 6 1 1 -2 0 3zM240 1320l -4 8 -17 -7 5 -9 16 8zM170 1270l -3 3 -3 2 -6 5 3 9 7 -5 2 3 -7 4 1 2 -2 1 -7 -13 -6 2 -4 1 -2 1 -1 3 2 3 0 3 1 2 1 2 -2 -2 0 -3 -1 -2 -1 3 -1 -2 -2 1 -1 2 -2 -2 0 3 1 2 -2 -1 -1 -2 -2 -1 0 3 1 2 -2 -1 -1 -2 -2 -1 0 3 1 3 -1 -2 -1 -2 -2 -2 0 3 0 -3 0 -4 -3 -1 -3 -1 4 0 -2 -4 0 -5 2 -1 0 -3 -3 -3 -1 -2 -1 -2 0 -5 1 -8 1 -2 7 1 -1 -5 0 -4 0 -3 1 -2 6 -9 4 2 6 3 9 5 0 5 2 5 2 3 3 3 4 5 4 5 3 2zM613 755l -2 3 -7 12 -4 6 -11 16 1 10 0 8 0 4 0 3 -2 7 -2 7 -18 -4 -2 7 -1 7 -2 7 -2 7 -2 6 -1 7 -2 7 -1 5 -1 2 15 4 3 1 17 4 5 1 3 1 10 2 2 -6 0 -3 1 -2 1 -2 0 -3 1 -4 7 2 7 1 7 2 17 -9 10 -5 6 -3 3 -1 11 -6 8 -3 7 -4 5 -1 3 0 -3 19 -3 18 -1 10 -3 21 -1 2 -8 -2 -2 -2 -5 -4 -6 -3 3 -4 2 -2 2 -2 1 -2 1 -5 3 -6 2 -4 4 -8 3 1 1 -4 -6 -2 -3 -1 -3 4 4 1 -3 6 -6 12 -3 6 -3 4 -2 2 -2 1 -2 2 -2 1 -1 2 -4 1 -2 1 -3 0 -3 3 -3 1 -3 1 -2 1 -4 2 -9 2 -24 -11 -3 -2 -5 -1 -4 -2 -3 0 -2 -1 -2 -1 -4 0 -2 -1 -3 0 -3 0 -3 0 -3 0 -3 0 -2 1 -3 0 -3 0 -2 1 -3 0 -2 1 -2 1 -2 1 -2 1 -2 2 -2 1 -2 1 -2 1 -2 1 -2 1 -2 1 -4 3 -7 -1 -3 -1 -1 -2 -2 -1 -1 -2 1 -9 2 -3 4 0 1 -2 2 -1 -2 -3 -2 -1 -1 -2 1 -2 3 0 2 -4 0 -3 -2 -1 2 1 -3 -2 2 -6 1 -2 4 -6 1 -2 5 1 1 -2 -1 -2 -5 -2 3 1 3 1 2 -3 -2 -1 -4 -1 3 1 2 -1 2 1 2 -1 2 -1 -3 -1 -3 0 5 0 2 -3 -8 -2 5 0 3 1 -1 -2 -3 -1 -1 -2 1 -2 2 -1 3 1 1 -2 -5 -2 3 -4 1 -3 1 -2 12 -18 14 8 2 -1 3 0 -3 0 11 4 1 -4 -13 -3 -12 -7 1 -2 4 -3 -3 -1 4 0 2 -3 1 3 5 -9 -1 -2 3 -5 3 -4 2 -3 5 -7 1 -3 5 -7 3 -4 1 -2 2 -2 3 -6 1 -2 13 8zM348 809l -3 7 -4 6 -4 6 -3 7 -3 6 -4 6 -3 6 -11 -6 -14 -7 4 -7 3 -6 4 -6 3 -6 4 -6 1 -4 2 -3 4 -6 24 13zM306 827l -3 6 -4 7 -3 6 -4 6 -21 -12 -22 -12 4 -6 3 -6 3 -6 4 -7 22 12 21 12zM292 852l -3 6 -1 3 -2 3 -4 7 -4 6 -21 -11 -22 -12 4 -7 4 -6 3 -7 3 -6 22 12 21 12zM324 853l -4 6 -3 6 -4 7 -2 5 -3 4 -1 4 -4 6 -4 7 -24 -14 3 -7 4 -6 4 -7 2 -3 1 -3 3 -6 4 -6 3 -6 14 7 11 6zM276 940l -4 7 -4 6 -3 7 -3 6 -4 5 -3 6 -2 4 -3 5 -12 -8 -11 -7 2 -5 2 -2 3 -6 3 -6 1 -2 2 -4 4 -6 4 -7 3 -6 25 13zM635 1244l -13 2 -10 1 -4 1 -3 -3 -1 -4 0 -7 -2 -8 -1 -8 0 -6 -1 -4 0 -3 17 -2 12 -2 1 7 1 8 1 7 1 7 2 14zM347 652l -4 7 -4 5 -3 7 -3 6 -12 -6 -10 -6 -21 -12 3 -6 3 -7 4 -5 4 -7 21 12 22 12zM333 677l -4 6 -3 7 -4 6 -3 6 -22 -12 -13 -7 -8 -5 3 -6 4 -6 3 -7 4 -6 21 12 10 6 12 6zM319 702l -4 6 -3 7 -3 6 -4 7 -22 -12 -10 -6 -11 -6 3 -7 4 -6 3 -6 4 -7 8 5 13 7 22 12zM249 629l 2 2 2 1 15 9 18 10 4 2 -4 6 -3 7 -4 6 -3 6 -4 7 -3 6 -4 6 -3 7 -6 -4 -16 -8 -21 -12 -2 -2 -1 -4 -17 -10 1 -2 17 10 3 -6 -17 -9 2 -3 -2 -1 16 8 3 1 6 4 2 -2 2 -2 2 -4 -24 -13 2 -4 21 12 3 1 2 -4 -1 -2 2 -1 1 -2 -24 -15 1 -2 24 13 4 -4 2 -5 -24 -14 1 -3 25 14zM265 901l -3 6 -3 6 -4 6 -4 8 -21 -13 -22 -11 4 -8 4 -6 3 -6 3 -6 21 13 22 11zM299 898l -3 5 -3 6 -3 6 -4 6 -3 6 -3 6 -4 7 -25 -13 4 -8 4 -6 3 -6 3 -6 3 -6 4 -5 1 -3 2 -3 24 14zM278 877l -3 7 -2 3 -1 3 -4 5 -3 6 -22 -11 -21 -13 3 -5 4 -6 3 -6 3 -6 22 12 21 11zM848 0l 7 3 6 4 -4 9 -2 6 -3 6 -3 7 -4 9 -6 -3 -7 -2 -7 -3 3 -8 4 -9 4 -10 3 -6 3 -6 6 3zM533 673l -4 6 -3 6 -3 6 -4 7 -1 2 -3 4 -8 -5 -3 -2 -6 -3 -17 -9 3 -7 4 -6 3 -6 3 -7 4 -6 17 10 18 10zM697 492l 2 -2 1 2 0 3 -1 2 -3 0 -3 0 -5 5 -2 3 0 -3 1 -2 5 -5 -1 -3 1 -3 3 -2 2 -1 0 3 0 3zM655 471l -1 3 -1 11 1 9 1 4 3 9 2 -3 2 1 0 3 -2 6 2 5 2 7 -3 0 -4 5 -18 -10 -17 -9 3 -6 4 -6 3 -7 1 -2 1 -2 2 -2 2 -3 1 -3 2 -5 2 -2 3 -6 6 2 2 2zM639 564l -18 -10 -17 -10 3 -6 4 -7 17 10 14 8 4 2 -4 6 -3 7zM664 526l 1 2 1 2 1 8 -1 3 -2 2 -2 5 -2 5 -3 5 -3 4 -2 3 -3 5 -2 -1 -8 -5 3 -7 4 -6 -4 -2 -14 -8 -17 -10 4 -7 3 -6 4 -6 17 9 17 10 4 -6 2 1zM612 448l -4 7 -4 6 -3 6 -4 7 -3 6 -12 -7 -12 -6 3 -7 4 -6 3 -6 3 -7 4 -6 12 6 5 3 8 4zM619 435l -2 3 -2 3 -3 7 -8 -4 -5 -3 -11 -6 3 -7 3 -6 4 2 8 4 9 5 4 2zM672 166l -1 2 -3 4 -3 6 -3 7 -4 5 -21 -11 3 -7 -7 -3 -3 -2 -2 -1 -2 -1 -2 -1 -2 -1 -4 -2 4 -7 3 -6 4 -6 21 11 9 5 12 7zM686 140l -3 6 -4 6 -3 7 -4 7 -13 -8 -8 -4 -22 -12 4 -7 3 -7 4 -6 3 -6 7 3 7 4 7 4 22 13zM1267 1266l 1 -2 6 -4 14 -8 13 -7 2 -1 7 -4 10 -4 8 -4 0 16 5 8 2 2 1 3 5 8 4 8 -20 -3 -1 6 -7 2 -7 1 -1 5 -7 0 -5 -1 5 -15 -2 -2 -11 -1 -6 -1 -5 -1 -8 -1 -3 0zM745 290l -2 3 -1 2 -1 2 -1 2 -1 2 -2 2 -1 2 -1 2 -1 2 -3 5 -3 7 -18 -10 -17 -10 3 -6 4 -6 3 -7 4 -6 3 -6 17 9 1 2 2 1 4 2 11 6zM254 1005l 5 3 6 4 6 4 -4 6 -4 6 -4 7 -7 10 -6 -3 -6 -3 -6 -4 -6 -4 7 -12 8 -12 4 -6 7 4zM689 192l -3 6 -3 6 -4 7 -3 6 -4 6 -3 6 -24 -13 3 -7 3 -6 4 -6 2 -5 1 -2 4 -5 3 -7 24 14zM714 147l -3 5 -4 8 -3 6 -4 7 -4 6 -1 3 -3 4 -3 6 -23 -14 2 -6 3 -4 1 -2 4 -7 3 -7 4 -6 3 -6 4 -7 12 7 12 7zM975 95l -2 8 -11 8 -3 2 -11 6 -2 2 -8 -3 -6 -1 5 -14 3 -10 3 -9 2 1 3 1 8 3 9 3 10 3zM936 83l 7 1 -3 9 -3 10 -5 14 6 1 8 3 -8 5 -3 2 -2 2 -3 2 -2 2 -2 1 -2 2 -2 1 -2 2 -3 0 -7 0 -2 1 -6 -1 -7 0 4 -14 5 -14 1 -4 2 -7 1 -4 0 -3 2 -6 8 2 1 -2 1 -4 1 -3 1 -3 7 2 7 3zM930 172l -6 -3 -8 -1 -2 -1 -5 -1 -2 -1 -4 -1 -7 -3 -9 -4 2 -4 6 -13 7 0 6 1 2 -1 6 0 3 0 2 -1 2 -1 1 2 6 1 2 1 3 1 3 0 -3 10 -3 11 -2 8zM973 104l -3 11 -4 11 -3 11 -1 2 -3 10 -3 10 -2 10 -3 8 -7 -2 -6 -2 -8 -1 2 -8 3 -11 3 -10 -3 0 -3 -1 -2 -1 -4 -1 -2 -3 2 -1 2 -2 2 -2 3 -2 2 -2 3 -2 8 -5 2 -2 11 -6 3 -2 11 -8zM1500 1272l 4 14 4 11 1 3 -5 2 -5 2 -3 1 -5 4 -6 4 -6 4 -4 -12 -4 -10 -4 -12 -7 3 -5 -13 1 -2 2 -1 2 -2 6 -2 2 -1 2 1 2 -1 1 -2 7 -2 6 15 7 -2 7 -2zM661 1248l 1 7 3 0 4 0 5 -1 2 7 0 7 1 6 1 4 0 4 1 7 -11 4 -3 -2 -6 -5 -6 -5 -4 -3 -2 -1 -6 -4 -3 -3 -3 -2 -6 -5 -7 -4 -2 -2 -3 -2 -5 -4 -2 -1 -2 -2 4 -1 10 -1 13 -2 11 -1 2 7 13 -2zM529 1359l -7 1 -8 2 -7 1 -7 1 -7 1 -7 1 -8 1 -7 1 -7 1 -4 -27 -1 -2 8 0 7 0 8 1 7 0 2 -1 3 0 2 -1 2 -1 2 -2 2 -1 2 -3 1 -2 2 -2 1 -4 1 -2 3 -3 4 -1 7 -1 1 6 2 14 3 22zM550 1292l 2 8 0 3 1 7 -7 2 -7 1 -10 2 -6 2 -7 1 -3 1 -4 1 4 -16 1 -6 2 -7 4 -8 1 -2 7 -16 1 2 2 2 5 6 4 6 5 5 5 6zM793 -26l -8 12 -3 3 -3 5 -2 3 -1 2 -1 2 -2 2 -2 2 -2 2 -2 1 -3 2 -2 2 -2 1 -2 1 -2 1 -3 1 -2 1 -3 0 -6 1 -3 0 -3 0 -3 -18 -1 -8 0 -4 -1 -3 0 -13 0 -3 1 -3 0 -3 2 -11 11 0 3 1 3 0 4 2 8 -2 6 3 6 2 6 3 6 3 -3 5 9 5zM724 20l -3 -1 -2 -1 -16 -10 -11 -6 -2 -1 -4 -2 -5 -3 1 -3 1 -2 1 -2 1 -2 1 -2 2 -3 1 -3 1 -3 2 -2 0 -3 2 -2 4 -3 4 -6 3 -2 4 -4 6 -6 3 -3 2 -2 1 -3 2 -1 2 -1 -1 2 -2 4 -1 2 0 3 -1 3 0 4 -1 5 0 5 0 3 0 4 0 3 0 5 1 2 0 4 0 3 1 4 0 3 0 5 1 2 0 3 1 2 0 4 0 3 1 2zM801 653l -12 21 -2 3 -6 -4 -11 -7 -15 -11 6 -9 3 -6 5 -7 16 10 11 6 5 4zM769 633l -5 7 -3 6 -6 9 -10 -7 -4 -3 -10 -8 -10 -7 5 -8 6 -10 11 5 16 10 10 6zM959 -22l -8 16 -8 15 -8 -4 -6 -3 -12 -4 -5 -3 -6 -2 7 -16 1 -3 1 -3 1 -2 2 -5 1 -3 3 1 4 1 4 2 2 1 2 1 3 1 3 1 2 1 5 3 12 5zM997 -47l -4 8 -3 7 -10 19 3 1 -3 4 -12 12 -9 -7 -8 -3 8 -16 12 -24 4 -9 13 5 9 3zM538 1114l -4 5 -5 6 -4 5 -5 6 -4 5 -3 3 -3 5 -13 -6 -13 -5 -4 -2 -5 -1 2 -4 -2 -1 4 -7 2 -3 2 -3 2 -1 1 -4 2 -1 3 -4 -1 -3 0 -3 1 -5 2 1 3 2 1 -2 2 -4 1 -2 4 -6 13 11 10 9 5 4 6 5zM1175 1232l -10 1 -7 0 -7 1 -6 1 -8 0 -7 0 25 -7 -8 -28 -4 1 -2 -4 3 -1 -7 -22 5 -1 8 -2 4 0 17 -2 1 7 0 7 0 7 1 7 2 6 3 8 6 13 -6 5 -3 3zM1212 1208l 1 7 4 6 3 8 -19 1 -13 1 -7 0 -6 1 2 -2 7 -6 -6 -13 -3 -8 -2 -6 -1 -7 0 -7 0 -7 -1 -7 9 -1 6 0 4 -1 11 0 0 7 2 7 3 6 2 7 2 7 2 7zM973 889l 5 0 3 1 7 1 3 0 2 1 -1 2 -5 5 -6 6 -3 2 -6 4 -7 3 -3 2 -4 2 -4 2 -4 2 -2 1 -5 3 -3 2 -4 2 -6 3 -2 1 -10 2 -3 0 6 -15 1 -7 5 -21 1 -10 1 -2 5 1 4 1 6 1 4 1 3 0 6 1 5 1 3 0 8 2zM957 851l 4 1 4 2 3 1 7 2 -1 3 4 6 0 4 -2 8 -1 4 -1 5 -1 2 -6 -2 -4 0 -6 -1 -4 -1 -5 0 -4 -1 -5 -1 -5 -1 -5 -1 1 -6 1 -7 2 -9 1 -5 1 -8 2 -3 6 3 8 3 6 2zM970 626l -4 5 -2 3 -2 1 -2 4 -1 2 -1 2 -7 11 -6 -3 -6 -4 -6 -4 -6 -4 -6 -4 -6 -3 -6 -4 -6 -4 -6 -4 6 -8 7 1 7 1 7 2 8 2 7 1 3 1 3 1 3 1 3 2 2 1 8 0 3 0 3 0 3 1zM980 628l 36 8 12 2 7 2 -2 1 -2 1 -2 2 -2 1 -1 3 -1 3 -2 5 -1 2 -2 3 -3 3 -2 1 -3 4 -2 3 -2 5 -1 2 -2 3 -3 8 -3 5 -3 6 -3 0 -17 2 -2 1 -2 -12 -4 -18 -4 -13 -1 -5 -3 -8 -2 -6 1 -2 3 -3 2 -3 1 -2 4 -5 11 1zM1468 16l 3 1 2 1 3 0 12 6 8 4 3 1 3 2 4 2 4 1 22 9 4 1 16 8 4 1 -4 2 -2 2 -2 1 -2 1 -2 2 -12 7 -3 2 -9 6 9 14 9 -7 3 -1 1 2 2 2 1 2 2 3 4 7 9 18 4 -1 6 13 -4 2 2 3 -7 4 -7 3 -6 2 -7 3 -6 3 -7 3 9 20 4 9 1 4 1 3 -3 -1 -3 0 -3 -1 -3 1 -3 0 -3 1 -4 1 -3 1 -2 2 -2 1 -2 1 -1 2 -2 2 -2 3 -2 2 -1 2 -2 3 -1 3 -1 3 -1 3 0 3 0 4 1 2 0 3 1 2 1 2 2 1 -1 2 -2 2 0 3 1 2 1 3 1 2 0 3 -3 0 -2 1 -2 -1 -4 0 -4 0 -4 -1 -2 -1 -3 -1 -3 0 -6 -4 -4 -1 -2 -1 -2 -1 -2 -1 -6 -9 0 -3 0 -3 -1 -3 -1 -3 -1 -3 -1 -2 -1 -2 -1 -3 -1 -2 -1 -2 -2 -4 -1 -2 -1 -2 -1 -3 -2 -3 0 -3 -2 -1 0 -3 0 -3 0 -3 -1 -2 0 -3 1 -2 0 -3 2 -3 1 -2 2 -1 0 -3 0 -3 1 -7 -1 -2 1 -4 -1 -2 -1 -2 6 -2 15 1 2 -13 1 -4 1 -7 2 -5 0 -11 0 -6 0 -8 0 -7 0 -11 0 -7 0 -8 -2 -14 -1 -7 -2 -8 0 -3 0 -3 3 1zM1443 -96l -5 1 0 3 1 2 1 2 -1 2 1 3 1 4 1 2 -2 1 1 6 1 2 -1 4 0 3 1 -2 1 2 -1 2 1 2 -1 2 1 2 0 3 0 4 1 2 -1 2 -1 5 -1 4 -2 3 -5 4 -2 3 -6 6 -2 1 -2 3 -1 2 -2 3 -1 7 -1 3 0 5 0 4 1 2 -1 2 -5 0 -2 1 -8 1 -2 -1 -3 -2 -3 1 -4 -2 -2 -1 -4 -3 1 -2 -1 -9 -2 -7 -1 -7 -1 -8 -2 -7 0 -3 -1 -4 -1 -7 -8 1 3 -3 3 -4 5 -5 6 -7 4 -5 7 -7 2 -2 7 -8 5 -6 3 -3 4 -4 4 -4 1 -2 3 -3 2 1 4 0 14 -3 -2 4 0 9zM1478 -81l 2 2 2 3 5 10 1 3 1 2 2 1 2 3 1 2 3 2 13 3 7 3 2 1 2 1 2 3 3 5 2 4 1 2 1 2 -6 4 -6 5 -2 1 -3 3 -6 5 -6 5 -5 4 -7 6 -3 2 -6 4 -4 2 -2 1 -3 2 -3 1 -4 -1 -1 -3 -1 -2 -3 1 -21 1 -6 0 -3 1 -6 0 0 -4 0 -7 3 -8 8 -12 4 -4 7 -8 1 -2 2 -2 1 -2 0 -3 0 -4 -1 -3 0 -3 0 -4 -1 -2 0 -4 -1 -6 0 -3 0 -3 0 -3 -1 -4 0 -3 1 -2 1 -2 -1 -2 -3 -1 0 -8 0 -9 2 -4 4 1 3 1 2 1 4 2 3 4 2 2 1 2 4 4 4 4 6 7zM205 1396l -3 8 -18 -6 3 -9 18 7zM222 1394l -31 -12 3 -7 19 7 4 6 5 6zM101 1367l 10 2 1 -2 -1 2 2 -1 -1 2 8 2 5 7 8 -2 1 -2 2 -1 2 1 0 3 -2 2 -2 -1 -2 -1 -2 1 -3 1 3 3 1 2 2 1 3 -1 -4 2 3 2 3 0 -3 1 1 2 0 3 -2 12 -3 5 -3 7 -3 0 -10 8 -9 0 -4 2 -3 2 2 4 11 0 -11 2 -5 6 -2 3 2 -4 4 -5 -2 -5 -23 13 -3 2 2 5 6 -4 -11 8 5 -4 -3 -4 -3 2 -6 3 -3 2 -3 1 4 6 -7 9 5 -9 -3 -5 -2 1 -2 1 -2 1 -2 1 -3 0 -4 -1 -4 -1 -3 -1 -2 -2 -2 -2 -1 -2 -1 -2 -1 -2 0 -3 0 -3 1 -2 1 -3 2 -2 2 -3 2 -2 1 -2 2 -1 1 -3 2 -2 1 -2 2 -2 2 -2 2 -2 1 -2 2 -3 2 -2 4 -4 1 -2 2 -2 2 -4 3 -3 3 -3 1 -2 2 -3 2 -2 2 -2 3 -9 1 -2 2 -1 3 0 7 -1 6 0 5 0zM214 1376l -17 -8 2 -4 2 -5 17 8 -2 5 -2 4zM1503 1239l 0 3 -1 2 -1 3 -2 1 -2 1 -1 2 -1 2 0 3 5 16 -7 2 -7 2 -5 -15 -6 2 -2 1 -2 1 -2 1 -2 -1 -4 -7 -2 -6 -5 -8 -1 -3 0 -3 0 -3 1 -3 1 -2 5 -9 7 3 5 3 4 2 16 6 9 4zM433 1089l -1 7 -1 4 -1 4 -1 4 -1 4 -9 0 -2 -1 -3 0 -5 -2 -3 0 -3 -1 -3 -1 -6 -3 -6 -3 3 -5 1 -2 1 -2 3 -5 1 -2 1 -2 1 -2 4 -6 3 2 2 1 2 1 2 1 2 1 5 3 3 2 11 3zM481 1120l -5 -3 5 3zM486 1112l -3 -2 -2 -1 5 3zM498 1096l -3 -1 3 1zM500 1091l -1 2 -7 -7 2 -1 6 6zM433 1089l -11 -3 -2 -1 -6 -3 -2 -2 -2 -1 -2 -1 -2 -1 -2 -1 -1 -2 3 -5 1 -3 2 -2 1 -2 2 -5 2 -2 2 -4 1 -2 2 -4 2 -3 1 -3 4 -6 4 -7 9 5 2 1 2 2 -1 2 0 3 -1 2 0 3 -1 3 0 5 -1 2 -1 4 0 3 -1 4 0 3 -1 5 -3 16zM1297 941l -4 1 -13 5 -13 5 -14 5 -1 -4 -2 -6 -3 -7 -2 -6 6 -3 2 -1 5 -2 6 -2 7 -3 7 -3 10 -4 2 7 3 6 3 7 1 5zM1521 1176l -15 13 -5 4 -5 4 -2 -1 -3 0 -3 2 -3 2 -5 3 -12 9 -2 2 -2 2 -1 3 -1 2 -3 -2 -3 -2 -3 -1 -2 -1 -3 -1 -3 0 -3 -1 -7 -1 -2 -1 -4 0 -5 -2 -5 -1 -3 0 4 -2 10 -6 5 -2 3 0 4 -2 2 -1 11 -4 3 -1 2 -2 3 -1 2 -2 2 -1 2 -2 9 -5 6 -4 4 -3 3 -2 7 -4 8 -6 2 -1 2 1 4 2 -1 4 4 5 4 7zM1080 636l 3 13 1 2 1 15 1 3 3 19 -4 0 -3 1 -8 1 -7 1 -7 1 -7 1 -7 1 -7 1 -3 -18 -13 1 -8 1 -6 1 -3 1 1 -2 1 -2 2 -5 2 -3 2 -3 2 -2 3 -2 2 -3 2 -2 2 -4 1 -4 1 -3 2 -2 2 -1 2 -2 2 -1 1 -2 3 0 5 0 3 0 3 1 5 2 3 -1 4 -1 5 -2 4 -2 3 -2 4 -1 1 4zM1531 1359l -6 3 -7 2 -6 3 -6 2 -7 -18 -5 -15 -9 -23 6 -4 5 -4 3 -1 3 -2 6 -2 11 27 5 14 7 18zM1544 1317l -2 1 -7 3 5 15 6 13 1 5 -8 3 -8 2 -7 -18 -5 -14 -10 -27 -1 -3 -4 -11 7 -2 7 -3 7 -2 6 -2 6 16 -2 1 9 23zM1619 1276l 2 5 2 4 3 9 1 2 2 6 1 2 2 6 2 5 1 2 1 3 4 8 -4 0 -2 1 -7 2 -6 3 -7 2 -6 2 -8 3 -2 1 -3 0 -3 2 -7 2 -1 -4 -14 5 -7 2 -8 3 -7 2 -2 -5 -6 -13 -5 -15 7 -3 2 -1 6 -2 5 -2 2 -1 6 -2 6 -2 7 -3 6 -2 -7 -16 -2 -5 3 0 -3 -19 8 3 7 2 23 5 0 3 5 0 3 0zM1629 1356l -7 2 -6 2 -8 3 -8 3 -6 3 -7 2 -7 3 -7 3 -8 3 -8 2 -8 3 -7 3 -5 -12 8 -3 8 -3 8 -3 8 -3 7 -2 6 -3 7 -2 7 -3 8 -3 7 -2 7 -3 6 -3 5 13zM801 1392l 1 8 2 7 -25 4 -22 3 -1 -7 -2 -7 -1 -7 -1 -8 -1 -7 22 -3 4 -1 3 3 5 3 7 5 9 7zM530 320l -4 6 -3 7 -3 6 -4 6 -3 6 -4 7 -7 -4 -4 -2 -10 -6 -13 -8 -9 -5 2 -2 2 -3 3 -7 1 -2 1 -2 2 -2 3 -6 3 -7 4 -6 22 11 10 6 11 7zM533 289l 9 4 3 1 -2 3 -2 3 -4 7 -3 6 -4 7 -11 -7 -10 -6 -22 -11 4 -7 3 -6 4 -7 3 -6 21 12 11 7zM1537 1376l 5 12 5 13 -7 2 -7 2 -6 3 -6 2 -9 -24 -6 -17 6 -2 6 -3 7 -2 6 -3 2 4 4 13zM1624 1343l -6 3 -7 3 -7 2 -8 3 -7 3 -7 2 -6 3 -7 2 -8 3 -8 3 -8 3 -8 3 -4 -13 -2 -3 8 -3 8 -2 8 -3 8 -3 7 -2 14 -5 1 4 7 -2 3 -1 2 -1 3 -1 8 -3 6 -2 7 -2 3 9zM951 177l 3 2 5 6 2 8 1 8 -14 14 -10 9 -10 7 -6 4 1 -5 1 -3 2 -9 2 -9 2 -8 3 -13 5 -15 6 2 7 2zM997 168l -5 5 -14 13 -12 12 -2 1 -2 2 -1 -8 -2 -8 -5 -6 -3 -2 3 -8 2 -10 3 -10 3 -10 1 -2 3 -11 8 2 6 4 -2 1 4 8 3 8 3 8 3 8 6 3zM1134 42l 4 22 -15 2 -7 1 -11 3 -3 -8 0 -12 0 -3 2 -15 5 -15 6 0 7 -1 7 0 5 26zM1209 96l 1 3 0 3 1 5 1 5 0 3 1 2 2 13 0 5 1 2 19 19 12 8 16 12 3 3 10 7 4 3 -2 3 -5 6 -2 2 -16 -3 -24 -3 -8 -12 -8 -16 -8 -11 -4 -2 -3 -2 -37 -12 -1 4 -10 -5 -22 -20 3 -3 5 -7 7 -1 8 -1 13 -2 4 -1 7 -2 13 -2 4 0 -4 -22 -3 -18 -1 -2 5 -2 2 -1 4 0 5 -1 0 3 3 16 0 3 1 2 0 3 1 2 0 4 1 3 0 3 1 4zM1219 440l 8 -13 -8 13zM1373 366l 3 6 4 10 4 9 2 7 3 8 2 4 3 9 1 4 2 4 0 5 0 8 0 6 7 0 -1 10 -7 2 -7 0 -7 1 -6 0 -1 9 0 15 -1 16 -4 0 -2 -1 0 -3 -2 -1 0 -3 -1 -2 -8 0 8 0 0 -5 3 0 2 -1 -2 -1 1 -2 1 -2 -2 -2 -3 0 -3 0 -4 0 -3 0 -3 0 -3 0 -3 0 -3 1 -3 2 -2 1 -4 0 -3 0 -2 1 -3 0 -2 -1 -1 -12 -3 0 -2 -1 -3 0 -1 2 -1 -2 -2 -1 -3 0 -1 -2 -2 -1 -2 -1 -1 -2 1 -2 2 -1 -1 -2 -1 -3 -1 -2 -2 -2 -4 0 0 -3 0 4 -1 -3 -3 -1 4 0 -1 -2 1 -2 2 -2 1 -2 -1 -2 1 -2 2 -1 1 -2 2 -1 2 1 2 1 1 2 2 1 2 -1 1 -2 2 -1 1 -2 0 -3 2 -1 2 -1 3 0 3 -1 3 1 3 -1 3 0 3 0 2 -2 2 -2 -1 -2 -3 0 -3 0 -2 1 -3 0 -2 -1 -1 -2 0 -3 0 -3 1 -2 1 -2 0 -3 0 -3 3 -2 2 -1 2 -2 3 -1 3 -2 1 -2 -1 -3 -1 -2 -2 -1 -1 -2 -2 -1 -1 -2 0 -3 1 -2 0 -3 -1 -4 0 -3 1 -3 2 -1 2 -1 2 -1 1 -2 0 -3 2 2 1 2 2 1 2 2 3 2 2 1 2 1 3 1 2 1 3 1 2 1 3 1 2 -1zM606 630l -5 6 -4 6 -4 6 -4 6 -2 -1 -16 -8 -4 6 -17 -10 4 -6 3 -6 4 -7 4 -7 3 -6 17 9 18 10 2 1zM586 577l -4 6 -3 7 -4 6 -3 6 -4 7 -18 -10 -17 -10 4 -6 3 -6 4 -7 4 -6 3 -7 17 10 18 10zM604 544l -4 7 -3 6 -4 6 -3 7 -4 7 -18 -10 -17 -10 4 -7 3 -6 4 -6 4 -7 3 -6 17 9 18 10zM625 599l -5 7 -3 6 -4 5 -2 4 -2 3 -3 6 -2 -1 -19 -11 -17 -9 4 -7 3 -6 4 -6 3 -7 4 -6 17 9 18 10 2 2 2 1zM639 564l 8 5 2 1 -4 4 -5 6 -6 7 -4 6 -5 6 -2 -1 -2 -2 -18 -10 -17 -9 4 -7 3 -5 4 -8 3 -6 4 -7 17 10 18 10zM421 734l -3 7 -4 6 -3 6 -5 -3 -4 7 -4 6 -3 6 -3 7 -7 -4 -13 -7 4 -7 3 -6 4 -6 3 -6 4 -6 3 -7 4 -6 12 7 11 6zM446 748l -4 6 -4 6 -3 7 -3 6 -4 6 -3 7 -4 6 -12 -6 -6 -4 -2 -1 -3 -2 -2 -1 -4 -2 3 -7 3 -6 4 -6 4 -7 4 3 4 -6 4 -6 3 -7 6 4 6 3 13 7zM470 646l -3 6 -4 7 -3 5 -4 7 -12 -7 -12 -7 3 -6 4 -6 3 -7 4 -6 12 7 11 6zM494 602l -3 6 -4 6 -3 7 -3 6 -4 6 -3 7 -4 6 -12 -7 -12 -7 3 -6 4 -6 3 -6 3 -7 4 -6 4 -6 3 -7 12 7 12 6zM595 1401l -27 5 -2 -8 -1 -7 -3 -21 -2 -16 7 -1 7 -1 6 -1 8 -1 1 7 1 8 1 7 1 8 1 3 0 4 1 7 1 7zM614 1361l 2 7 1 8 0 3 1 4 1 7 1 8 -12 2 -13 1 -1 -7 -1 -7 0 -4 -1 -3 -1 -8 -1 -6 -1 -9 -1 -7 10 -1 14 -3 2 8 0 7zM1120 -55l 2 1 5 2 10 5 -4 7 -15 24 -10 17 -4 -1 -3 -3 -3 0 -2 -1 -1 -2 -6 -3 -7 -3 -6 -3 -7 -3 -6 -3 -7 -3 7 -17 8 -16 7 3 6 3 7 3 6 3 7 3 7 3 1 -3 1 -2 1 -2 2 -2 1 -2 2 -2 1 -2zM779 327l -3 1 2 -2zM783 298l -4 -2 1 -2 3 4zM785 294l -3 -1 -2 1 2 -3 3 3zM764 341l -2 -1 -2 -2 -15 -8 -17 -9 3 -7 3 -5 1 -2 1 -2 1 -2 2 -2 1 -2 1 -2 1 -2 1 -2 2 -3 2 -4 2 -4 1 -2 3 -4 2 -3 2 -2 2 1 1 4 1 2 1 3 1 2 1 3 0 3 1 2 1 2 0 4 1 5 -1 3 0 6 0 6 -1 16 -1 8zM673 748l -9 12 -9 12 -1 2 -2 2 -5 -1 -3 -2 -4 -3 -3 -2 -3 -1 -8 -5 -6 -4 -7 -3 1 -2 2 -2 9 -13 2 -2 1 -2 5 -6 3 -4 2 -2 6 5 5 4 6 5 6 3 6 5 6 4zM589 654l -8 12 -8 12 -9 10 -2 3 -4 4 -2 -1 -3 -2 -3 -2 -3 -1 3 -7 -13 -8 -4 -1 4 -7 3 -6 3 -6 4 -6 3 -7 17 10 4 -6 15 8 2 1zM558 695l -5 6 -2 3 -2 3 -3 3 -2 3 -2 1 -2 3 -2 -1 -5 -3 -18 -9 2 -3 1 -2 5 -8 3 -6 3 -6 4 -6 4 1 13 8 -3 6 3 2 3 2 2 1 2 1zM612 875l -1 4 0 3 -1 2 -1 2 0 3 -2 6 -10 -2 -3 -1 -3 -1 -17 -4 -5 -1 -15 -4 1 -2 1 -5 2 -7 1 -7 2 -6 2 -7 2 -7 1 -7 2 -7 18 4 2 -7 2 -7 0 -3 0 -4 4 1 15 4 17 4 18 4 -2 8 -2 7 -1 4 -4 2 -2 1 -3 1 -4 3 -6 3 -3 2 -1 7 -1 2 -3 12zM652 777l 4 2 4 3 2 1 5 2 4 3 2 1 4 2 2 2 3 1 3 2 6 3 6 3 2 4 1 3 2 1 4 6 2 2 -11 11 -6 6 -5 5 -4 3 -2 3 -12 5 -6 3 -6 4 -3 3 -1 3 -2 7 -17 9 -7 -2 -7 -1 -7 -2 3 -12 1 -2 1 -7 3 -2 6 -3 4 -3 3 -1 2 -1 4 -2 1 -4 2 -7 2 -8 -18 -4 -17 -4 -15 -4 -4 -1 0 -6 -1 -10 11 -18 4 -6 7 -12 1 -2 8 2 6 4 7 4 4 2 2 2 5 3 2 1 6 3zM938 702l -2 2 -4 9 -4 7 -2 10 -1 3 -1 2 0 3 -1 2 -1 3 -1 4 -1 3 -1 2 -2 5 -1 2 -2 4 -2 2 -2 3 -2 2 -3 0 -15 -3 -7 -2 12 -19 1 -2 -3 -2 -3 -2 2 -2 12 -21 7 4 1 -3 14 -23 3 2 3 1 6 4zM948 765l -7 1 -6 1 -7 1 -5 0 -15 2 2 -2 2 -3 2 -2 2 -3 1 -3 2 -4 1 -2 1 -2 1 -4 1 -3 1 -3 0 -3 1 -2 1 -4 2 -10 4 -7 4 -9 2 -2 6 2 3 1 4 0 -3 22 -5 1 1 4 1 8 0 4 1 3 0 6 2 12zM554 1195l 2 1 -3 7 -3 6 -3 7 -2 4 -2 3 -1 4 -5 0 -2 -1 -4 0 -3 0 -6 -1 -6 -1 -6 -1 1 -8 1 -9 1 -5 2 -4 1 -2 4 2 2 1 3 1 3 1 6 -1 7 -1 3 0 2 -1 5 -1 3 -1zM565 1177l -3 5 -3 7 -2 5 -3 1 -3 1 -5 1 -2 1 -3 0 -7 1 -6 1 -2 -1 -2 -1 -4 -1 -4 -2 1 -2 3 -6 3 -7 3 -7 3 -7 3 -5 11 6 12 5 10 5zM520 1187l -3 5 -1 2 -1 2 -2 5 -1 5 -12 -1 -12 -2 -10 -2 -12 -1 -8 -2 -1 -2 -2 -1 2 -2 3 -3 -2 -1 -1 -2 2 1 2 -1 -2 -1 2 -1 2 -5 1 -3 -1 -2 1 -2 1 -2 2 1 5 2 2 -7 13 4 10 4 11 6 12 6zM779 327l -2 -4 0 -4 2 -8 2 -9 1 -2 1 -2 2 -2 -2 -1 2 -1 4 -10 2 -2 3 -2 7 0 13 1 3 3 2 1 5 6 1 4 1 2 2 3 1 3 2 3 8 5 2 1 8 4 10 5 2 2 7 6 8 14 5 12 0 7 -6 10 -4 8 -2 2 -7 7 -5 7 -7 2 -2 2 -2 2 -2 3 -24 38 -3 2 -5 19 -1 2 -7 8 -2 1 -2 2 -3 1 -3 -1 -3 1 -11 10 -2 1 -3 1 -3 1 -3 -1 -5 -4 -8 -7 -3 -2 -3 -1 -12 -3 -18 -3 -3 -4 -3 -3 -1 -2 -1 -3 0 -3 1 -2 1 -5 0 -3 1 -2 19 -30 3 -4 3 -6 2 -1 5 -7 5 -5 8 -3 8 3 4 2 6 0 3 0 2 1 3 0 2 -1 0 -3 0 -3 -1 -2 -1 -2 -2 -1 3 1 2 -1 2 1 -4 -1 -2 -1 -2 1 2 1 1 3 0 3 -1 2 -3 0 -3 0 -3 0 -2 -1 2 -2 2 -5 2 -1 -5 -1 -2 -1 -2 -2 0 -5 0 -3 7 -14 1 -2 1 -4 1 -2 0 -3 0 -4 1 -2 -1 -5 -1 -3 -1 -3zM1010 342l -4 1 -5 0 -5 -4 -2 -1 -3 -3 5 -5 6 -1 5 3 3 5 0 5zM998 276l 14 16 -11 12 -5 5 -3 -1 -9 -1 3 -2 1 -13 -3 -1 4 0 1 -10 8 -5zM744 221l 4 -1 3 -3 6 -6 5 -4 1 -2 6 5 6 3 2 1 7 4 9 5 5 3 3 2 12 7 10 5 6 4 7 3 7 4 7 4 6 3 9 5 6 0 5 -1 2 -2 5 -3 4 -2 2 -1 2 -1 2 -1 5 -4 3 -1 5 -3 6 -4 2 -1 3 -1 5 -3 5 -3 11 -6 10 -11 14 -14 0 3 1 2 0 3 1 4 5 37 -1 3 -1 3 -3 1 -2 3 -2 1 -2 1 -2 1 -2 2 -2 2 -1 2 -2 2 -1 2 -1 2 -1 2 -2 1 -1 2 -1 2 -2 2 -2 1 -2 3 1 2 -2 -1 -1 2 -3 6 -1 2 -2 1 -1 2 -2 2 2 1 -3 0 1 2 -2 -1 -2 1 1 2 -6 8 -4 3 -2 1 -1 2 -2 3 -2 2 -2 1 -1 2 -2 1 -2 1 -2 1 -2 -1 -4 0 -3 0 -3 -1 -3 0 -10 -6 -8 -4 -20 -11 -2 -1 -9 -6 -1 -2 -3 -5 -1 -3 -3 -7 -3 -3 -3 -3 -4 -3 -2 -2 -5 -1 -5 0 -19 1 -2 -1 -5 -2 1 -2 1 -3 1 -3 -3 -5 -4 0 -2 -1 -12 -18 -2 -3 -2 -3 -5 -6 -4 -7zM1191 440l -2 2 -3 0 -3 0 -3 0 -4 0 -2 -1 -4 0 -3 0 -4 1 -3 0 -3 1 -2 1 -2 1 -2 1 -53 -12 -2 -1 -3 0 -3 0 -3 -1 -2 1 -2 -1 -4 -1 -5 -1 -2 -2 -4 -2 -2 -4 -1 -3 -2 -5 -1 -3 -2 -8 -1 -2 -2 -2 -2 -1 -3 0 -3 0 -3 0 -2 -2 -4 -24 2 -10 5 -30 3 -3 2 -2 4 -4 -1 -2 1 2 -1 -3 1 2 4 -2 3 1 3 1 4 -1 2 -1 2 -1 -2 -2 2 -1 -1 -2 -4 -1 3 0 3 0 -1 2 3 2 2 -1 2 1 3 0 1 2 2 1 2 1 1 2 2 2 2 2 2 2 2 1 1 2 2 2 1 2 2 2 2 1 1 2 1 2 1 -2 2 1 1 2 2 1 2 1 2 1 2 1 2 1 3 0 3 1 3 0 2 1 3 0 3 0 2 1 3 1 2 1 3 0 2 2 2 1 2 2 2 1 2 1 2 1 1 2 2 1 1 2 2 1 2 1 1 2 2 1 1 2 1 2 2 1 2 1 1 2 2 1 2 1 3 1 2 1 2 1 2 1 1 2 2 1 2 1 1 2 2 2 1 2 1 2 2 2 0 3 1 2 0 3 1 3 -1 2 1 2 0 3 1 2 -2 4 -1 2 -2 1 -2 5 -1 2 -2 1 -3 2 -2 1 -1 2zM1047 533l -4 8 -4 -13 -10 -10 -5 -5 -6 -5 -5 -5 -6 -5 -5 -5 -18 19 -5 -5 -17 19 -3 -3 -3 -3 -2 -2 -3 -3 -3 -2 -2 -3 -8 -7 -8 -7 -3 -3 -2 -2 -3 -2 -2 -3 -3 -2 -3 -3 -2 -2 -3 -3 -5 -5 -3 -2 -2 -3 -4 -3 -4 -3 -5 -6 -5 -4 -6 -5 -5 -5 -3 -4 10 -14 13 -16 3 2 1 -2 2 -3 2 1 2 -1 1 -4 6 -6 4 -3 23 6 2 2 30 7 4 0 2 2 8 2 3 1 2 1 3 5 3 3 11 9 4 4 2 1 4 6 1 2 2 1 1 2 1 4 -7 8 -3 2 -12 14 -18 1 -5 6 -2 1 -1 2 -1 3 -2 4 0 3 -1 2 0 3 3 1 1 -6 1 -4 5 -7 5 -1 3 -1 6 -1 7 2 11 -8 2 -1 2 -1 2 -2 3 -1 2 -2 2 -1 3 -3 3 -1 2 -1 -1 2 -2 1 -4 2 -2 2 -2 1 -2 1 1 2 2 1 2 2 5 4 -5 6 6 -6 -5 6 2 -1 2 -1 1 -2 1 -2 2 -1 3 0 2 1 1 2 2 1 7 -5 -4 -4 5 4 4 3 -2 -1 -2 -1 -6 6 1 2 2 1 1 2 2 -1 -1 2 2 1 1 2 2 1 0 3 -2 1 -1 2 -2 2 -1 2 -1 2 2 1 3 -1 2 1 1 4 1 2 1 3 -8 9 -2 3 2 2 2 3 1 2zM1360 135l -8 1 -15 3 -1 -7 -1 -7 -2 -7 -4 -21 -1 -7 -1 -7 -2 -8 24 -3 1 7 1 7 1 7 4 21 1 7 2 7 1 7zM1394 169l -4 1 -3 -18 -8 1 -8 1 -8 2 -6 1 -5 -21 8 -1 8 -1 7 -2 7 -1 8 -1 9 -2 3 -1 4 0 5 -1 -2 3 -1 3 -2 3 -1 2 -1 3 -2 3 0 3 -2 4 -3 11 -3 8zM622 371l -3 6 -2 3 -1 2 -1 2 -3 6 -4 6 -3 7 -2 2 -1 2 -1 2 -3 6 -4 7 -12 -7 -12 -7 3 -6 4 -7 3 -6 4 -6 3 -6 4 -7 3 -6 4 -7 12 7 3 2 3 1 5 3zM1130 118l -3 1 -8 7 -5 0 -3 1 -7 1 -7 1 -7 2 -7 1 -6 1 -3 -6 -1 -2 -2 -3 -1 -2 -1 -2 -1 -2 -5 -10 -3 -3 -2 -3 -2 -1 -1 -2 5 -6 7 -5 3 -3 3 -3 5 -3 2 -2 2 -1 5 -1 8 -1 3 -1 5 0 1 2 4 7 11 27 11 11zM1056 -24l 7 3 6 3 7 3 6 3 7 3 5 3 2 2 2 1 3 0 3 3 3 2 3 3 0 3 -1 9 -5 15 -2 15 0 3 0 12 2 8 -6 1 -3 1 -8 1 -3 1 -4 1 4 -7 4 -21 1 -7 1 -13 1 -4 0 -5 -11 -11 -4 -2 -7 -3 -7 -3 -7 0 -8 0 -8 0 -3 -1 5 -22 7 -2 8 2zM361 1244l 10 -3 -10 2zM345 1205l -1 -9 -1 -3 0 -5 -1 -5 0 -6 -1 -6 -1 -9 -1 -6 4 -1 12 -1 6 -1 5 3 6 1 7 3 6 2 9 4 3 1 2 1 2 1 8 3 0 3 -2 4 -1 2 -1 2 -1 2 -2 2 -2 2 -2 3 -2 1 -2 2 -3 0 -3 0 -3 1 -6 0 -2 1 -8 1 0 4 -13 1 -5 1 -6 1zM1495 1419l 8 21 -7 2 -6 2 -6 3 -7 2 -6 3 -7 -20 -3 0 -6 -16 6 -3 7 -2 7 -3 -5 -12 7 -2 1 3 10 25 7 -3zM1286 828l -17 7 -2 -7 -2 -4 -1 -5 -2 -4 -2 -5 -3 -6 11 -3 -3 -8 -7 3 -1 -3 -10 -23 8 -2 6 -3 3 7 2 6 3 8 3 5 1 3 2 6 1 2 2 5 1 2 2 6 1 2 2 5 2 6zM1247 770l 10 22 1 4 7 -3 3 8 -11 2 3 7 2 5 2 4 1 5 2 4 2 7 -11 4 3 -8 -10 4 -2 -7 -3 -7 -7 -16 -5 -10 -8 -18 -4 -12 -1 -5 8 -2 7 -2 1 4 4 12 6 -2zM1258 839l -16 6 -2 -6 -3 -7 -2 -6 -8 -12 -3 -7 -2 -6 -9 -19 -5 -15 -1 -3 7 -1 7 -3 1 5 4 12 8 18 4 9 8 17 3 7 2 7 10 -4 -3 8zM390 676l -4 6 -3 7 -4 6 -3 6 -22 -12 -6 -3 -15 -9 3 -6 3 -7 4 -5 4 -7 13 8 8 4 8 5 14 7zM408 643l -4 7 -4 7 -3 7 -4 6 -3 6 -13 -7 -9 -5 -8 -4 -13 -8 3 -6 3 -6 4 -7 4 -7 2 -4 2 1 2 -1 19 9 5 3 17 9zM705 1281l -2 1 -3 1 -3 1 -3 1 -3 1 -5 1 -2 1 -2 1 -3 0 -1 -7 0 -3 -1 -5 -1 -5 0 -8 -2 -7 5 -1 8 -1 2 2 2 3 2 2 1 2 4 3 2 2 2 7 2 4 1 4zM1311 975l 3 9 3 6 -17 7 1 3 2 4 2 6 1 4 2 3 -2 -2 -3 -1 -2 -1 -4 -2 -6 -2 -4 -2 -5 -3 -4 -2 -3 -1 -4 -2 -4 -2 -9 -4 -4 -2 1 -2 4 -7 4 -1 13 -6 7 -2 7 -3 11 -4 5 -3 3 7 2 5zM1298 943l 1 2 2 5 3 7 2 6 -5 3 -11 4 -7 3 -7 2 -13 6 -4 1 -4 7 -1 2 -4 -2 -6 -3 -2 -2 -4 -2 -4 -3 -3 -2 -1 -2 -2 -1 -2 -1 3 -2 8 -3 5 -3 7 -3 2 -1 4 -1 -1 -2 13 -6 13 -5 13 -5 4 -1 1 2zM908 815l 0 3 2 5 3 3 5 6 6 6 6 3 7 2 -2 3 -1 8 -1 5 -2 9 -1 7 -1 5 -7 0 -7 -1 -7 -1 -4 -1 -4 0 -5 -1 3 -21 2 -13 -7 -1 -1 -4 2 -10 1 -7 1 -3 1 -4 11 2zM924 838l -6 -6 -5 -6 -3 -3 -2 -5 0 -3 3 -6 1 -7 1 -6 1 -2 0 -3 -3 -8 -4 -10 -2 -3 3 0 15 -2 5 0 5 -1 6 -1 9 -1 -2 9 -7 20 -4 13 5 5 -2 7 -7 -3 -7 22zM969 781l -3 0 -8 0 -5 17 -7 18 -1 4 -8 23 -7 -2 -6 -3 7 -22 7 3 2 -5 -5 -7 4 -13 7 -20 2 -8 8 -2 7 -1 4 0 1 11 1 7zM1183 -60l 0 6 0 6 0 3 0 3 0 3 0 7 0 4 1 7 0 3 4 19 -3 1 -7 3 -7 3 -4 -24 -4 -23 -6 1 -2 -1 -7 -3 -2 -1 -3 -1 1 -2 1 -2 2 -2 2 -2 2 -3 2 -1 2 -2 2 -1 3 -2 2 -1 3 0 3 0 5 1 9 1zM764 341l -3 4 -1 2 -1 3 -1 3 -2 1 -6 5 -3 2 -2 1 -2 2 -3 2 -2 1 -2 2 -3 2 -3 3 -3 2 -1 2 -2 2 -2 1 -2 2 -2 -1 -1 -2 -1 2 -9 -6 -7 -4 3 -7 1 -2 1 -2 1 -2 2 -2 1 -3 2 -3 2 -3 4 -8 4 -7 3 -6 4 -6 17 9 15 8 1 2 2 1zM1014 813l 1 2 2 5 1 3 3 7 3 5 1 2 1 2 0 5 0 4 0 4 -1 2 -1 3 -1 2 -2 3 -1 2 -2 3 -5 5 -2 -1 -5 -2 -7 -2 -7 -2 -7 -3 8 -22 1 -2 2 -8 2 -6 3 -9 3 -8 5 3 3 2 2 1zM817 -42l -10 22 -6 13 -1 4 -4 8 -6 15 -1 2 7 3 7 3 9 3 1 2 -1 2 -1 4 -4 7 -6 14 -1 4 -1 5 -1 3 -1 3 -1 3 -1 3 -2 3 -2 4 -3 5 -2 2 -2 5 -2 5 -4 9 -3 10 -3 11 -5 16 -3 4 -8 12 -2 -1 -4 -2 -2 -1 -7 -4 -1 -6 0 -3 0 -3 0 -19 0 -4 0 -18 0 -10 0 -7 -1 -5 0 -5 0 -5 -1 -4 0 -5 0 -6 -1 -5 0 -3 0 -3 0 -3 -1 -14 -1 -3 0 -3 0 -6 4 -1 3 0 5 -1 4 0 2 -1 3 -1 2 -1 2 -1 2 -1 2 -2 3 -1 2 -2 2 -2 2 -2 2 -2 1 -2 1 -2 2 -3 3 -5 3 -3 8 -12 3 -7 5 -12 1 -3 2 -2 4 -4 8 -7 -7 16 8 3zM729 105l 0 12 0 5 0 6 0 7 0 9 -1 2 0 3 0 3 0 3 1 3 -1 8 0 6 -1 5 0 3 0 3 -1 3 0 6 -3 1 -2 2 -3 3 -3 5 -1 2 -12 -7 -13 -6 3 -4 2 -5 2 -3 4 -7 4 -7 3 -6 4 -7 3 -6 7 -12 2 -4 1 -3 2 -3 1 -2 -1 -9 -1 -3 0 -4 0 -3 4 1zM1400 1106l -1 3 -3 5 -1 2 -2 5 -4 7 9 5 8 5 4 2 3 0 3 -1 2 1 1 2 4 2 -4 8 -1 3 -5 8 -3 7 -3 7 -3 6 -3 -1 -13 -7 -17 -8 3 -6 -16 -8 -17 -8 3 -7 3 -6 2 -3 2 -4 1 -3 2 -3 3 -6 1 -4 2 -3 0 -4 1 -3 3 -7 5 -1 21 10 10 5zM1434 1099l 4 3 4 2 -1 2 -5 10 -2 5 -2 3 -6 14 -3 6 -4 -2 -1 -2 -2 -1 -3 1 -3 0 -4 -2 -8 -5 -9 -5 4 -7 2 -5 1 -2 3 -5 1 -2 2 -4 2 -4 5 -12 9 3 2 1 4 3 2 1 4 2 4 2zM1043 829l 5 3 3 1 2 15 3 21 -7 1 -5 1 -4 1 -7 2 -5 1 -2 -1 -8 -1 -3 -1 3 -5 1 -2 2 -3 2 -3 1 -2 1 -3 1 -2 0 -4 0 -4 0 -3 -1 -4 -1 -2 -3 -5 -3 -7 -1 -3 -2 -5 -1 -2 3 1 3 2 12 7 11 6zM1043 829l -11 -6 -11 -6 -3 -2 -3 -1 -3 -5 -4 -9 -1 -2 0 -3 -1 -4 -1 -6 -1 -3 0 -6 -1 -3 -2 -4 -3 -6 -2 -5 5 -1 3 0 8 -1 7 -1 7 -1 7 -1 1 6 1 12 1 5 1 11 1 4 3 20 2 18zM1014 813l -2 -1 -3 -2 -5 -3 -6 -3 -2 -1 -5 -3 -3 -2 -3 -1 -5 -4 -2 -1 2 -7 -1 -6 -4 1 -6 1 -1 -7 -1 -11 3 -1 6 -1 7 -1 5 -1 3 0 4 -1 3 5 3 6 2 4 1 3 0 4 1 5 1 6 1 4 0 3 1 2 4 9 2 4zM996 701l -3 6 -3 5 -2 3 0 3 -1 2 -1 4 0 5 1 2 1 3 0 4 3 7 1 3 1 2 0 3 3 5 -5 1 -3 0 -5 1 -7 1 -6 1 -3 1 -4 0 -7 1 -8 1 -2 -12 0 -6 -1 -3 0 -4 -1 -8 -1 -4 4 0 4 -23 -4 0 -3 -1 -6 -2 -6 -4 -3 -1 -3 -2 2 -3 1 -2 3 -5 2 -3 2 -3 2 -3 1 -2 4 -6 3 -5 5 -9 6 -10 1 -2 2 6 3 8 1 5 4 13 4 18 2 12 2 -1 17 -2 3 0zM1039 695l -7 1 3 20 2 15 3 21 -7 1 -7 1 -7 1 -7 1 -8 1 -3 0 -5 1 -3 -5 0 -3 -1 -2 -1 -3 -3 -7 0 -4 -1 -2 -1 -3 0 -3 1 -4 1 -4 0 -3 1 -2 4 -6 3 -6 3 -6 2 -5 4 -8 2 -2 8 -1 8 -1 13 -1 3 18zM812 209l -3 5 -1 2 -3 6 -1 2 -3 4 -3 -2 -5 -2 -9 -6 -7 -4 -2 -1 -6 -3 -5 -6 3 -3 5 3 2 -3 1 -2 5 -9 5 4 2 1 4 2 4 3 7 3 10 6zM863 212l -3 5 -1 3 -3 5 -3 7 -13 -8 -7 -3 -21 -12 -10 -6 -7 -3 -4 -2 -3 -3 -3 -1 -5 -4 5 -5 6 -3 3 -3 4 -3 8 4 8 5 2 1 2 1 5 3 26 14 14 8zM1015 950l 0 8 1 7 0 6 1 7 0 7 1 4 0 3 0 4 0 6 0 3 1 4 -3 0 -7 1 -7 1 -3 0 -4 5 -4 -6 0 -5 0 -5 0 -7 1 -6 0 -8 0 -8 0 -3 0 -4 1 -7 0 -9 3 0 4 0 9 1 3 0 3 1zM494 233l 21 12 -3 6 -4 6 -1 4 -2 3 -2 4 -2 2 -20 -11 -2 -1 -9 -5 -4 -1 -9 -5 -8 -3 -2 -2 4 -8 2 -3 3 -5 2 -4 4 -6 2 1 4 2 9 5 16 9zM417 525l -3 6 -4 7 -4 7 -4 6 -21 -12 -17 -9 -2 -2 -3 -1 4 -7 4 -6 4 -7 3 -6 21 12 22 12zM374 501l -3 6 -4 7 -4 6 -4 7 -21 -12 -13 -7 -7 -3 -3 -3 -3 -1 -1 -3 4 -8 2 -2 1 -2 5 3 3 2 3 2 7 4 2 -8 3 -7 11 7 9 5 6 3 2 1 5 3zM446 473l -4 7 -14 25 -22 -11 3 -7 -21 -12 4 -7 3 -6 4 -7 4 -6 21 12 22 12zM488 396l -4 7 -3 6 -3 6 -4 7 -6 -4 -2 -1 -4 -2 -2 -1 -8 -5 -4 -2 -2 -1 -5 -3 -3 -1 -7 -4 3 -7 4 -6 3 -6 2 -3 2 -4 14 8 4 2 3 2 8 5 2 1 12 6zM499 376l -4 7 -4 7 -3 6 -12 -6 -2 -1 -8 -5 -3 -2 -4 -1 -14 -9 3 -6 4 -7 4 -6 22 11 4 3 9 5 8 4zM509 358l -7 12 -3 6 -8 -4 -9 -5 -4 -3 -22 -11 3 -7 4 -6 3 -7 9 5 13 8 9 5 5 3 7 4zM1008 132l 6 5 3 2 3 3 -11 14 -2 2 -1 2 -2 2 -2 2 -3 2 -2 2 -6 -3 -3 -8 -3 -8 -3 -8 -4 -8 2 -1 -6 -4 -8 -2 4 -11 3 -11 12 10 2 1 4 4 5 4 6 4 6 5zM1040 90l -1 2 -7 9 -8 11 -6 7 -10 13 -6 -5 -6 -4 -5 -4 -4 -4 -2 -1 -12 -10 6 -5 7 -5 8 -5 8 -5 7 -5 8 -5 0 16 7 0 8 0 8 0zM845 44l -6 16 -4 9 -1 2 -1 2 -2 6 -2 3 -4 2 -6 6 -5 5 -11 12 -4 6 -5 7 -4 -2 -5 -1 -6 -3 3 -9 2 -5 2 -6 2 -1 3 -4 4 1 4 0 9 -21 2 -5 2 -4 4 -8 1 -2 3 -6 5 -8 7 3 7 2 6 3zM896 80l -3 5 -3 6 -3 8 -4 5 -6 -1 -12 -5 -14 -5 1 -2 1 -4 -2 -1 -3 -1 -3 -1 -4 -1 -2 -1 -3 -1 -5 -2 3 -3 4 -3 4 -3 5 -4 3 -3 2 -2 2 -1 1 -2 2 -1 8 2 -2 6 13 5 12 5 7 3 1 2zM887 18l -5 13 -7 6 -7 5 -3 4 -2 1 -2 2 1 2 -4 5 -3 2 -1 2 -2 1 -2 2 -3 3 -4 3 -4 4 -4 2 -4 4 2 -5 1 -3 1 -2 4 -8 6 -17 4 -9 3 -7 3 -6 2 -6 4 -9 7 3 6 3 6 2 7 3zM600 92l -7 12 -3 7 -3 4 -1 3 -6 -4 -2 -1 -12 -7 0 -3 2 -4 -6 -3 -13 -8 -3 -1 -2 -1 -2 -1 -2 -1 -1 -8 -2 -1 -6 -1 3 -4 5 3 -1 2 2 1 1 5 3 -4 1 -2 1 -3 -2 -1 -7 -6 -3 -1 18 4 3 0 2 1 6 2 15 8 2 1 4 3 16 9zM590 186l -3 6 -4 7 -1 2 -3 4 -10 -6 -11 -6 -3 -2 -8 -4 3 -4 1 -2 1 -2 1 -2 2 -3 1 -3 3 -5 4 -7 4 5 8 13 5 2 10 7zM877 838l -3 17 -1 10 -1 6 -1 4 -6 -2 -5 -1 -3 0 -6 -1 -7 -1 0 -3 2 -16 3 -17 7 2 7 0 7 2 7 0zM849 1015l -2 14 -1 12 -8 -2 -8 0 -13 -3 -14 -7 -6 -4 -12 -6 -15 -2 6 -8 5 -9 2 -3 1 -2 4 -7 3 -6 1 -3 2 -3 2 -3 4 -5 2 -2 5 -5 7 -4 2 -1 3 -2 5 -2 8 -2 4 -1 3 -1 4 0 3 -1 7 0 -7 21 -3 12 -2 -1 2 2 9 5 2 1 -2 3 0 4 -1 7 -2 14zM932 1026l -2 1 -6 6 -6 6 -18 19 -10 9 -4 2 -6 2 1 2 2 2 1 2 1 3 1 3 5 8 4 6 5 7 -8 2 -8 3 -7 3 -6 2 -8 3 -14 5 -10 4 -17 6 -6 2 -1 -2 -1 -4 -2 -3 -1 -3 -2 -1 -1 -2 -1 -2 0 -3 -1 -2 -2 -1 0 -3 0 -3 0 -3 0 -3 0 -3 -1 -2 -1 -2 0 -3 0 -3 -1 -2 -2 -1 -1 -2 -2 -1 -1 -2 0 -3 1 -2 1 -2 1 -2 1 -2 1 -2 2 -1 3 0 3 0 2 -1 2 1 3 0 2 -1 3 1 2 1 2 1 3 1 2 -1 2 -1 -1 -2 -2 -1 -3 0 -2 -1 -2 -1 -2 -1 -2 -1 -3 0 -2 -1 -3 0 -3 0 -3 0 -3 0 -2 -1 -2 -2 -2 -1 -2 -2 -5 -5 -3 -3 -3 -4 -1 -2 -5 -6 -3 -4 -1 -2 -2 -3 -2 -2 3 -4 14 4 13 5 6 4 14 7 13 3 8 0 8 2 1 -12 2 -14 22 5 0 -6 23 1 1 -7 0 -3 1 -2 2 -1 4 2 4 1 2 2 3 2 4 3 17 14zM702 1355l -22 4 -18 2 -3 1 -2 -8 0 -7 -2 -7 3 -1 3 0 3 -1 3 0 3 0 7 -2 4 0 3 0 2 -1 3 0 2 -1 8 -1 1 8 1 3 0 4 1 7zM228 1031l 6 4 6 4 6 3 6 4 -8 12 -8 12 -5 8 -2 4 -7 -4 -5 -3 -6 -4 8 -13 -6 -4 -5 -3 -6 -4 -4 -2 1 -7 5 -7 4 -7 3 -4 6 3 6 4 5 4zM220 983l -3 6 -2 5 -4 8 -3 8 -2 5 -2 1 -17 -2 -13 -2 0 -7 2 -7 0 -7 1 -8 7 1 5 -3 11 -4 11 -6 4 6 4 5zM174 1012l 13 2 17 2 3 1 2 1 2 2 -3 4 -4 7 -5 7 -2 7 -2 6 -2 7 -2 6 -2 6 -2 8 0 3 -4 -3 -3 -3 -10 -10 -2 -2 -2 -1 -1 -2 -2 -2 -6 -5 -6 -5 -6 -6 -2 6 -2 9 -4 0 1 -9 1 -7 -2 -1 -3 0 -14 -2 -5 -1 -3 0 0 -3 1 -2 6 1 6 1 9 1 6 1 1 -18 3 0 3 -9 10 1 5 1 12 1zM250 986l 11 7 -4 5 -3 7 -7 -4 -4 6 -8 12 -7 11 -5 -3 -6 -4 -6 -3 -2 -2 -2 -1 -1 -2 2 -5 3 -7 4 -9 2 -5 3 -6 4 -6 3 -6 11 7 12 8zM692 385l -3 6 -4 6 -3 7 -4 5 -4 8 -17 -10 -7 -4 -2 -1 -4 -2 -5 -2 4 -7 4 -7 4 -7 3 -6 3 -6 17 10 18 10zM411 893l -3 5 -1 2 -3 6 -3 6 -4 6 -3 6 -7 -3 -4 -2 -7 -5 -17 -9 3 -6 4 -6 3 -6 3 -7 4 -6 17 10 9 5 9 4zM806 1396l 4 3 2 2 6 4 6 4 2 2 4 3 5 4 6 4 2 2 4 3 2 1 0 7 1 3 -3 0 -16 3 -22 3 -1 -7 -1 -8 -1 -7 -1 -7 -1 -8 -2 -7 -1 -8 5 4zM559 166l -2 4 -2 3 -2 4 -1 2 -1 2 -1 2 -3 4 -3 7 -21 -12 -2 -1 -6 -4 -7 -3 -6 -5 -7 -5 -2 -2 -2 -1 1 -4 6 -12 1 -3 6 -9 2 -3 3 -4 5 -7 2 1 2 1 4 3 2 1 9 5 9 12 1 2 3 4 5 8 7 10zM1555 904l -3 45 -1 11 -1 3 -1 14 -13 4 -12 3 -37 10 -2 -10 -3 -5 -3 -9 -7 -8 -2 -2 -1 -2 -1 -8 1 -6 3 -14 1 -15 -4 -11 -3 2 -1 -3 -1 -2 -1 -8 -1 -7 0 -4 1 -2 7 -4 2 -8 15 4 6 2 7 1 7 2 0 7 0 6 0 7 -1 7 -1 4 7 17 8 5 11 -1 0 -7 1 -7 5 -1 3 0 4 -3 3 -2 2 -3 2 -1 3 1 1 -2zM569 199l -4 7 -3 6 -4 6 -3 6 -4 7 -3 6 -3 7 -1 9 0 8 0 8 -4 6 -3 6 -4 8 -11 -7 -21 -12 2 -2 2 -4 2 -3 1 -4 4 -6 3 -6 15 8 2 -7 3 -7 8 -13 3 -7 3 -6 2 -7 1 -2 1 -2 -1 -2 -1 -2 -7 -4 3 -7 8 4 3 2 11 6zM543 226l -13 -7 3 -6 4 -6 3 -7 4 -6 7 4 1 2 1 2 -1 2 -1 2 -2 7 -3 6 -3 7zM1017 897l 0 9 0 3 -1 7 0 8 0 7 0 5 -1 12 -3 1 -3 0 -7 -1 -4 0 -3 0 -4 1 -3 1 -2 2 -2 1 -2 1 -2 1 -2 4 -1 2 -6 -4 -4 -3 -3 -2 -4 -2 -3 -2 -6 -4 -5 -3 -4 13 -2 6 2 1 -2 6 -2 9 -34 -11 4 -8 2 -7 3 -7 2 -5 3 -2 8 -2 4 -1 5 -2 5 -3 3 -2 5 -3 2 -1 4 -2 3 -2 5 -2 3 -2 7 -3 6 -4 3 -2 6 -6 4 -4 1 -2 2 -1 8 2 4 1 4 1 7 1zM725 103l 0 4 0 4 1 3 1 7 -1 4 -2 3 -1 3 -2 4 -7 12 -12 -7 -12 -6 3 -7 3 -4 1 -2 3 -6 1 -2 3 -4 1 -3 2 -4 4 -6 13 7zM714 89l -3 7 -4 6 -2 4 -1 3 -2 3 -2 3 -7 -4 -4 -2 -2 -2 -2 -1 -6 -3 -2 -1 -20 -11 1 -2 1 -2 1 -2 1 -2 3 -5 4 -6 3 -7 21 12 22 12zM724 20l 0 3 0 7 0 5 1 7 0 6 0 6 1 2 0 6 1 7 0 3 0 3 0 3 0 4 0 6 0 3 1 5 0 4 0 3 1 2 -2 -1 -2 -1 -14 -7 3 -7 4 -6 -17 -10 -4 -2 3 -6 3 -7 4 -6 -20 -11 -2 -1 4 -6 3 -6 4 -7 3 -6 4 -7 16 9 2 1 1 2zM741 1327l -4 1 -9 1 -9 1 -6 -4 -3 -2 -3 -2 -5 -4 -3 -2 -3 -2 -3 -2 -2 -2 -7 -5 -5 -4 -6 -4 -5 -4 11 -4 3 0 2 -1 2 -1 5 -1 3 -1 3 -1 3 -1 2 -1 3 -1 2 6 2 7 3 6 4 9 6 4 6 4 2 2 3 2 8 6zM1178 952l 2 1 3 2 4 1 5 2 5 3 12 4 2 1 5 2 4 2 2 1 2 1 -1 2 -3 1 -4 1 -7 4 -5 1 -2 1 -4 2 -9 3 -8 3 -5 2 -2 1 -2 -1 -10 -5 -6 -3 2 -2 -7 -3 8 -8 -5 -5 -5 -5 -4 -5 -3 -3 -1 -2 -5 -4 -3 -3 1 -15 1 -2 4 1 10 2 2 1 2 1 6 4 2 1 6 7 3 3 2 1 3 2 3 2zM1245 934l 2 6 3 7 2 6 1 4 2 2 -4 2 -2 1 -7 3 -5 3 -8 3 -2 1 -2 1 -3 -2 -2 -1 -4 -2 -3 -2 -3 -1 -11 -4 -7 -3 -5 -2 -4 -1 -3 -2 -2 -1 2 -2 13 -8 4 -2 15 -5 14 -3 3 -1 13 -4 3 7zM754 1312l 2 3 2 2 5 6 -2 1 -12 2 -8 1 -8 -6 -3 -2 -2 -2 -6 -4 -6 -4 -4 -9 -2 -5 -3 -8 -2 -6 13 -4 10 -4 3 10 3 9 3 7 3 3 3 2 3 3 2 1 4 3 2 1zM740 1223l -12 2 1 4 1 3 1 4 1 3 0 4 1 3 1 4 1 3 0 4 1 3 1 4 0 4 -6 3 -3 2 -10 4 -13 4 -1 -4 -1 -3 -3 -8 -2 -2 -4 -3 -1 -2 -2 -2 -2 -3 -2 -2 0 -3 -1 -2 0 -5 -1 -4 4 -1 3 -7 1 -8 -2 -7 -8 1 -2 -7 0 -4 0 -3 -1 -7 -1 -3 0 -4 -1 -3 -1 -5 17 -5 9 -3 18 -6 3 6 2 7 3 8 2 6 2 7 2 7 2 7 2 4 1 5zM1389 687l 5 4 1 2 1 2 3 8 2 6 3 7 2 7 4 8 3 8 3 8 5 -3 5 -2 6 -2 5 -3 5 -3 5 -2 3 -2 2 9 1 5 0 4 1 4 2 3 1 4 3 0 3 1 8 20 3 6 25 -5 0 3 -4 23 -3 13 1 2 -5 1 -2 2 -2 2 -2 2 -2 2 -3 7 -2 7 -1 4 -1 2 -1 7 -1 5 0 3 1 2 -2 8 -6 3 -2 2 0 3 1 9 1 8 1 2 1 3 3 -2 4 11 0 14 -4 15 -1 5 1 9 1 2 2 2 7 8 3 9 3 5 2 10 6 7 1 3 2 3 1 3 2 4 2 3 2 3 2 4 4 9 3 3 3 3 2 2 2 1 2 1 4 1 3 1 3 2 2 2 2 1 1 2 1 3 1 2 1 3 2 9 6 27 1 2 1 2 0 3 1 2 0 3 0 3 0 9 1 6 4 1 8 -1 4 -1 3 0 3 1 3 0 3 0 6 1 10 0 3 0 14 -4 -12 4 -3 2 -5 3 -4 0 -4 -1 -6 0 -13 1 -12 3 -4 3 -2 2 -3 2 -4 3 -2 1 -11 4 -5 2 -6 2 -2 1 -4 1 -2 1 -3 -3 7 -3 3 -2 1 -2 1 -3 -7 -6 -10 -11 -10 -10 -9 -7 -1 -2 -2 -2 -1 -5 0 -3 -1 -2 -1 -3 -1 -3 -2 -4 -1 -3 -4 -7 -14 -32 -3 -6 -3 -7 -2 -6 -4 -7 -3 -6 -9 -12 -10 -11 -6 -7 -1 -2 -1 -3 -2 -2 -1 -2 -1 -3 -3 -6 -2 -4 -1 -3 -2 -7 -2 -7 -2 -7 -1 -7 -6 -16 -2 1 -1 -2 -2 -2 -1 -2 -1 -2 -3 1 2 -5 1 -2 -8 -4 -4 -1 -2 -1 -2 -1 -2 -2 -3 -6 -2 -7 -1 -2 -2 -4 -1 -3 -1 -4 -3 -7 -3 -7 -2 -6 -3 -7 -2 -6 -3 -7 -1 -3 -2 -4 -3 -6 23 -10 4 -2 -1 -2 -2 -4 -2 -7 -1 -4 -2 -3 -2 -7 -2 -4 -2 -3 -3 -11 0 -6 -1 -3 -1 -6 -1 -6 -1 -3 -1 -2 -1 -3 -2 -2 0 -3 -3 -4 -4 -6 -1 -3 -3 -1 -1 -2 -2 -2 -3 -2 -2 -1 -5 -3 -2 -1 -3 -1 -3 -3 -2 -1 -3 -3 -1 -2 -4 -5 -2 -3 -9 -14 2 -1 2 -1 4 5 2 4 3 3 2 1 2 1 -1 2 2 -1 1 -2 -1 2 -1 2 2 2 1 -2 1 -2 2 -2 1 -2 1 -2 1 -2 -2 -1 -2 -2 -1 -2 1 2 2 1 2 1 6 -8 2 1 -2 1 -1 2 -2 1 -1 2 -1 2 2 1 2 2 2 1 -2 -1 -2 -1 -2 -2 -1 2 -2 2 -1 2 2 3 2 1 2 1 3 2 2 1 -2 -1 -2 -1 -2 -1 -2 -1 -4 -3 -1 2 -1 2 8 7 9 4 7 2 3 3 2 2 3 0 2 -1 2 1 3 1 2 1 3 0 5 3 1 2 2 1 3 0 4 -1 3 0 2 -2 3 -1 1 -2 1 -2 -4 -9 -14 8 -2 1 17 -11 5 10 3 2 4 -3 2 -1 9 -8zM1438 1012l -14 5 -16 7 -3 -7 -1 -3 -2 -2 -2 -2 -2 -3 -1 -2 -1 -3 0 -3 1 -2 -2 -7 -3 -6 -2 -7 -3 -6 -3 -7 -2 -7 -3 -7 -3 -7 -2 -6 2 -1 0 -3 -1 -14 11 -5 2 -1 6 16 1 7 2 7 2 7 2 7 1 3 2 4 3 6 1 3 1 2 2 2 1 3 1 2 6 7 9 10 10 13zM693 243l -4 7 -3 6 -4 7 -3 6 -3 6 -4 6 -4 7 -12 -7 -12 -7 2 -4 1 -2 -11 -7 3 -6 4 -6 3 -7 3 -6 12 6 4 -6 4 -7 12 7 11 6zM669 229l -4 7 -4 6 -12 -6 -3 6 -3 7 -4 6 -3 6 11 7 -1 2 -2 4 -21 -12 -3 -1 1 -3 1 -2 1 -2 3 -6 4 -6 3 -7 4 -6 4 -7 3 -6 25 13zM1315 247l -3 0 -3 0 3 2 2 1 -10 -4 -2 -2 -2 -1 -2 -1 -1 -2 2 1 2 -1 0 -3 -1 -2 -1 -2 -3 1 0 3 1 2 -2 -2 -1 -3 -1 -2 0 -3 0 -3 1 -2 0 4 1 2 3 1 1 -4 2 -8 -2 -8 -1 -3 -2 -11 0 3 -3 1 -2 1 -3 2 1 2 2 2 1 2 2 1 -1 2 1 2 0 3 -1 -2 -1 -3 -1 -2 -1 -2 -2 -2 -1 -2 -2 -1 -2 -1 -12 -3 2 -2 5 -6 2 -3 -4 -3 -10 -7 -3 -3 -16 -12 -12 -8 8 0 2 -1 4 0 7 -2 8 -1 6 -1 7 -1 8 -2 6 -1 1 2 2 2 7 9 1 2 4 4 4 6 3 3 5 11 4 8 1 6 1 7 1 4 1 6 1 6 1 4 1 8 1 4 0 3 -5 0 -5 0 -4 1 -1 4zM1356 156l 7 0 8 -2 8 -1 8 -1 3 18 4 -1 -3 8 1 6 5 1 -1 2 -2 4 -1 3 -5 2 -2 -1 -2 -3 -1 -4 -1 -2 -4 -10 -4 -4 -5 -3 -5 -3 -3 -1 -1 -2 -3 -4 -1 -2zM1356 156l -10 1 -2 -2 -1 2 2 3 -2 1 -1 2 -3 1 -3 0 -5 -3 -3 -2 -3 -3 -1 3 5 2 2 2 2 1 5 1 3 0 2 -1 2 -1 4 0 3 1 3 0 2 1 2 2 2 2 2 1 2 1 2 1 1 2 2 1 1 2 1 2 -1 2 -1 3 -1 2 1 2 0 3 -1 2 -1 2 0 3 -2 1 0 3 -1 2 -1 2 1 2 0 3 3 2 -3 0 0 3 1 2 2 1 3 -1 3 -1 -3 1 -3 1 1 2 2 1 3 2 2 1 1 3 1 3 -1 2 -1 2 1 2 1 2 3 0 2 2 1 4 -1 2 -3 3 -2 1 -2 1 -2 1 -1 -2 -2 1 -1 -2 0 3 -1 -3 -2 -1 -2 1 -1 2 -1 2 -3 1 -3 0 -3 0 -3 -1 -5 0 -12 1 -3 0 -3 0 -3 0 -3 0 -3 -1 -2 -1 -3 -1 1 -2 2 1 2 1 2 1 1 -2 -1 -2 -2 -2 -3 0 0 -4 4 0 5 -1 5 0 0 -3 -1 -4 -1 -8 -1 -4 -1 -6 -1 -6 -1 -4 -1 -5 -1 -8 -4 -8 -5 -11 -3 -3 -4 -6 -4 -4 -1 -2 -7 -9 -2 -2 -1 -2 7 -1 8 -1 7 -2 9 -1 7 -2 8 -1 15 -3 4 20zM1047 533l 2 1 1 2 0 3 0 5 -2 3 -1 2 12 18 1 -3 2 -2 2 2 2 6 2 21 3 19 1 2 2 1 1 2 3 13 1 3 -5 2 -3 2 -4 2 -5 2 -4 1 -2 1 -6 -2 -3 -1 -3 0 -4 0 -4 -1 -1 3 -7 -2 -12 -2 -36 -8 2 -2 -1 -2 7 -7 3 -3 7 -8 7 -7 6 -6 4 -5 2 -2 5 -5 1 -2 6 -6 7 -7 3 -4 -3 -1 -2 -2 -6 -6 -6 -5 -5 -5 -5 -5 17 -20 10 10 4 13 4 -8zM1060 564l -1 3 -12 -16 1 -2 2 -4 1 -6 0 -3 1 -5 1 -2 1 -2 3 -1 1 -3 2 -2 1 7 4 13 0 4 0 4 -1 3 -1 6 -1 2 -2 4zM1218 440l -3 7 -1 2 3 14 6 0 -6 1 -8 13 -7 2 -8 13 2 3 8 5 7 5 15 10 3 1 12 7 4 3 5 4 3 3 19 12 23 14 2 1 2 2 2 1 3 2 2 1 3 2 3 2 2 1 6 3 2 1 4 3 0 3 -4 7 -6 8 -2 1 -5 -2 -2 1 -3 0 -2 1 2 1 2 2 2 2 4 3 2 1 3 2 1 2 -3 1 -2 -2 -3 1 -1 2 -3 5 -2 2 -2 2 -1 2 -2 2 -1 2 -5 2 -2 1 -3 0 -3 0 -3 1 -1 -3 -1 2 -2 1 -3 0 -3 0 -3 0 -1 2 4 4 0 3 3 4 2 3 2 4 6 10 -3 2 -2 1 -5 -9 -8 -13 -3 -4 -1 -3 -5 -5 -4 -5 -1 -2 -3 -3 -3 -3 -5 -5 -8 -8 -7 -6 -6 -5 -4 -2 -2 -1 -3 -2 -5 -2 -5 -2 -3 0 -3 -1 -4 0 -4 -1 -4 0 -3 1 -4 0 -4 0 -6 2 -5 1 -3 1 -2 1 -3 1 -3 2 -3 1 -3 2 -5 4 -5 3 -2 2 -8 6 -9 6 -6 3 -5 3 -6 3 -5 2 -3 1 -5 2 -3 1 -4 1 -1 -3 -3 -11 0 -3 -1 -2 -3 -1 -3 -20 -2 -21 -1 -5 13 -2 15 -3 1 -3 -1 2 11 -1 2 1 -3 -2 -1 -2 -1 -3 -1 -3 1 -2 2 -1 -2 -18 0 -3 -1 -4 -1 -3 -1 -3 1 -3 -1 -2 0 -3 1 -5 1 -2 3 -2 5 -1 4 0 3 0 4 0 2 -1 2 -1 2 -1 3 0 3 0 3 0 3 0 3 -1 2 -1 3 1 2 1 -3 -11 -2 -2 4 -5 -3 -2 -4 -2 2 1 2 1 3 2 4 -6 24 15 2 -2 27 -43 12 7 3 -7zM428 505l -4 7 -4 6 -3 7 -22 -12 -21 -12 3 -7 4 -6 2 -3 2 -4 3 -6 21 12 -3 7 22 11zM340 441l 7 3 2 1 3 1 7 4 -5 6 12 7 8 5 2 1 12 6 -3 6 -2 4 -2 3 -4 6 -3 7 -5 -3 -2 -1 -6 -3 -9 -5 -11 -7 -3 7 -2 8 -7 -4 -3 -2 -3 -2 -5 -2 0 -3 1 -2 11 -21 1 -3 2 -3 3 -6 2 -3 -6 -7 -2 2 -4 7 4 -8 2 -1 1 -2 0 3 5 6 2 -5zM1130 118l -11 -11 -11 -27 -3 -6 -1 -2 1 -2 11 -3 7 -1 15 -2 7 -1 6 -1 8 -2 7 -1 7 -1 7 -1 6 -1 1 3 3 18 4 22 -4 0 -13 2 -7 2 -4 1 -13 2 -8 1 -7 1 -5 7 -3 3zM1173 58l -7 1 -7 1 -6 2 -8 1 -7 1 -4 -22 7 -1 7 -1 7 -1 7 -2 7 -1 4 22zM794 120l -7 12 -4 7 8 2 5 2 8 3 1 -3 5 -10 14 5 -2 7 8 9 -6 4 -5 4 -6 4 -7 5 -2 2 -2 1 -3 1 -4 3 -3 3 -7 4 -5 5 -4 8 -2 3 -2 2 -5 -2 -3 3 -2 2 -5 5 -5 5 -4 4 -4 1 -3 -4 -2 -5 -1 -6 0 -4 -1 -3 -1 -3 1 -2 1 -2 0 -6 0 -5 1 -15 1 -6 8 3 2 1 4 2 2 1 8 -11 2 -4 6 -17 3 -11 3 -10 7 3 5 1 3 1zM758 270l -2 2 -3 4 -2 4 -2 2 -1 3 -3 5 -10 -5 -5 -3 -2 -1 -1 -2 -17 -9 4 -7 4 -7 -13 -6 -11 -7 3 -6 3 -7 4 -6 3 -6 4 -7 2 -5 1 -2 3 -6 3 -2 2 -2 4 -2 -1 3 0 6 0 3 1 5 1 4 4 11 2 3 1 2 2 2 2 3 2 3 6 9 2 2 1 2 1 2 1 2 2 2 0 3 2 1 1 2 2 4 0 3zM375 601l -4 6 -5 9 2 1 0 3 -1 2 -2 1 -2 -1 -2 4 -22 -12 -21 -12 3 -6 4 -7 3 -6 2 -3 2 -3 21 12 9 5 2 1 11 6zM389 576l -4 6 -3 6 -4 7 -3 6 -11 -6 -2 -1 -9 -5 -21 -12 1 -2 1 -2 1 -2 1 -2 1 -2 2 -2 3 -7 4 -6 15 9 2 1 4 2 22 12zM677 968l -2 2 -3 1 -4 1 -7 2 -7 2 -7 3 2 14 1 12 -6 2 -8 0 -1 -12 -9 5 -6 2 -7 3 -6 2 -5 3 -7 -15 -2 -6 -1 -8 -1 -7 -1 -7 -1 -7 -1 -7 -1 -7 -3 -7 -17 2 -1 -7 -1 -7 0 -7 2 -11 3 0 3 0 3 0 3 1 3 0 2 1 3 0 3 1 2 1 3 1 6 2 2 1 2 1 4 2 2 1 4 2 2 1 2 1 2 1 4 1 3 1 2 2 2 1 0 4 -2 4 -2 7 0 4 0 5 4 0 -1 -8 1 -6 2 -1 1 -2 3 1 2 -5 3 1 -1 6 1 4 2 -1 1 -3 1 -2 1 -2 9 5 3 1 4 3 2 2 3 2 1 3 2 3 1 2 2 4 -2 1 1 2 2 3zM741 1018l -2 3 -12 10 -16 -6 -8 -3 -7 -3 -7 1 -8 1 -7 1 3 18 -8 1 -7 1 -7 1 -7 1 -7 1 -2 -15 -1 -4 -2 -19 8 0 6 -2 -1 -12 -2 -14 7 -3 7 -2 6 -2 3 -1 3 -1 3 -1 3 9 4 9 1 2 6 7 3 3 4 4 5 4 2 1 2 1 2 1 4 1 3 2 3 0 2 1 6 2 3 1 3 0 3 1 3 0 3 0zM912 802l -1 7 -3 6 -11 -2 -1 2 -1 3 -1 9 -2 9 -1 5 -7 -1 -7 -2 -7 0 -7 -2 -7 0 -7 -2 0 -5 2 -7 1 -8 1 -7 -4 -1 -3 -1 3 -1 19 -5 3 0 2 -1 3 0 5 0 16 2 15 2zM849 834l -3 17 -2 16 0 3 -2 8 -1 10 -8 0 -6 -2 -7 -1 0 -6 1 -2 2 -10 0 -3 2 -16 3 -17 3 -23 8 -1 5 -2 5 1 4 1 -1 7 -1 8 -2 7 0 5zM1270 107l 3 18 1 4 3 21 -7 1 -6 1 -8 1 -7 2 -3 0 -2 1 -9 0 -19 -17 -1 -4 0 -5 -2 -13 -1 -2 0 -3 -1 -4 -1 -4 0 -3 -1 -5 6 -1 5 -1 3 0 3 -1 3 0 9 -2 7 -1 3 3 6 8 2 9 5 -1 9 -2zM1245 90l -7 1 -7 2 -4 0 -4 1 -3 0 -5 1 -6 1 -1 -3 0 -4 -1 -2 0 -3 -1 -3 0 -3 -1 -2 0 -4 -3 -16 0 -3 7 -1 5 -1 2 2 4 5 6 8 3 4 2 2 5 7 3 3 1 2 2 2 3 3zM515 1060l -3 -1 3 1zM443 1034l -2 -1 -2 -2 -9 -5 -19 -11 -2 -1 -2 -1 -4 -3 -4 -2 -5 -2 -9 -6 -8 -4 -4 -2 -5 -3 -8 -4 1 -2 3 -5 1 -2 3 -4 1 -3 2 -3 1 -2 2 -4 2 -3 1 -3 4 -6 1 2 6 3 3 3 5 2 2 1 3 2 7 4 2 1 4 2 4 2 3 2 2 1 2 1 2 1 1 5 1 5 1 2 1 2 2 1 1 2 2 2 2 2 2 2 1 2 2 3 1 3 0 3 0 3 0 3 -1 3 0 3 -1 3 1 8zM421 947l 1 2 0 3 1 4 1 4 1 3 0 3 1 2 0 5 1 4 -2 -1 -2 -1 -2 -1 -2 -1 -5 -3 -4 -2 -2 -1 -7 -4 -3 -2 -2 -1 -4 -2 -4 -3 -5 -2 -2 -2 2 -5 4 -8 3 -5 5 2 6 3 5 3 4 2 5 3 3 0 3 1zM222 877l -3 6 -3 6 -4 6 -4 8 -4 -3 -15 -9 -2 -1 -12 -6 -7 -4 -3 -1 3 -5 1 -2 4 -7 2 -4 1 -2 3 -5 15 8 3 2 3 1 22 12zM976 1385l -4 7 -17 22 -4 -1 -2 -1 -2 -1 -6 -5 -5 -4 -6 -4 -6 -5 11 -14 12 -16 6 4 3 2 3 3 5 4 6 4 3 4 3 1zM955 1414l -10 18 -3 -3 -11 16 -6 -5 -6 -4 -5 -4 -6 -5 11 -14 11 -15 6 4 5 4 6 5 2 1 2 1 3 1zM208 903l 22 11 -4 8 -4 6 -3 7 -6 1 -13 2 -11 2 -7 2 1 -7 0 -4 1 -3 0 -4 1 -5 1 -7 1 -6 0 -6 2 -9 15 9 4 3zM165 879l 3 1 7 4 11 6 3 1 -2 9 0 6 -1 6 -1 7 -1 5 0 4 -1 3 0 4 -6 1 -13 2 -12 2 -3 0 -2 -1 -1 -2 1 -7 1 -6 0 -5 -5 0 1 -2 4 -1 0 -3 1 -5 -3 0 -5 0 -2 -1 0 -3 1 -3 -1 2 -5 0 0 -3 6 -2 -1 2 2 -6 -6 0 -4 -1 9 0 6 0 9 0 1 -2 0 -3 -21 -3 1 -3 19 3 1 -4 2 -5 3 0 4 3zM428 1112l -1 3 -1 6 -1 6 -2 5 -2 6 -2 5 -1 5 -2 6 -9 -2 -2 -1 1 -4 -6 -2 -5 -2 -3 0 -5 -3 -5 -1 -4 -2 -3 -2 1 -2 1 -3 2 -5 1 -3 1 -2 1 -2 1 -3 3 -8 2 -6 6 3 6 3 3 1 3 1 3 0 4 1 3 1 2 1 10 0zM388 1101l -2 6 -3 6 -1 3 0 3 -2 3 -1 2 -2 4 -1 4 -1 3 -7 -2 -6 -3 -7 -2 2 -3 1 -3 1 -3 1 -2 -7 -3 -6 -2 -6 -3 4 -11 5 -12 6 2 7 2 6 3 13 5 6 3zM895 876l 5 1 4 0 4 1 6 1 8 1 7 1 -1 2 -1 10 -5 21 -1 7 -5 14 -1 2 -2 6 -3 7 -2 7 -4 8 34 11 2 -9 2 -6 -2 -1 2 -6 4 -13 4 2 7 5 3 2 4 2 3 2 4 3 6 4 -11 18 -12 19 -8 12 -3 4 -8 9 -2 1 -1 2 -17 -14 -4 -3 -3 -2 -2 -2 -4 -1 -4 -2 -2 -1 -1 4 0 3 -1 7 -23 -1 0 6 -22 -5 2 -14 1 -7 0 -4 2 -3 -2 -1 -9 -5 -2 -1 5 -12 6 -20 5 -3 3 -13 -5 -1 1 -2 4 -18 2 -2 5 -17 2 1 7 2 5 -19 7 -1 2 1 5 0zM991 1010l -8 0 -1 2 -2 1 -2 1 -3 -1 -3 0 -1 -2 -2 -2 -3 -2 -4 6 0 13 -8 -4 -11 -7 3 -5 8 -11 12 -20 11 -18 1 -2 2 -3 2 -2 2 -1 2 -1 2 -2 2 -1 3 -1 0 9 -1 7 0 4 0 3 0 8 0 8 -1 6 0 7 0 5 0 5zM1399 1349l -7 1 -5 1 -6 1 -8 -27 -5 -7 3 -1 7 -2 2 -1 7 -2 15 -5 3 6 2 6 4 11 1 3 -16 5 2 6 1 5zM1437 1346l -5 1 -7 1 -7 0 -4 0 -15 1 -1 -5 -2 -6 16 -5 -1 -3 -4 -11 -2 -6 -3 -6 6 -5 5 -4 5 -4 4 13 7 16 8 23zM696 1314l 1 4 0 5 1 3 1 7 -7 1 -3 1 -3 0 -2 1 -3 0 -4 0 -7 2 -3 0 -3 0 -3 1 -3 0 -3 1 0 -5 -1 -4 0 -3 -1 -3 -1 -5 8 -3 3 -1 5 -1 5 0 3 -1 5 -1 4 0 4 -1 4 0 3 2zM719 1330l 2 3 2 1 4 2 2 2 6 4 5 4 3 3 2 1 2 1 1 5 -10 1 -12 2 -3 0 -2 1 -5 1 -5 1 -4 0 -4 0 0 -4 -1 -3 -1 -7 0 -4 -1 -3 -1 -8 -1 -6 -1 -4 0 -3 -1 -4 3 0 3 2 5 4 3 2 3 2 6 4zM296 1292l 1 2 0 3 -2 5 -1 4 -1 4 0 4 -1 3 0 5 1 8 -5 -2 -8 -3 3 -6 -12 -4 -7 -3 -6 -2 -4 -2 -6 -3 -2 -1 3 -2 0 -3 3 -8 10 -18 2 -3 3 0 3 1 2 1 2 1 4 3 3 2 2 1 3 2 1 2 7 7 2 2zM328 1294l 0 4 -1 3 0 7 -1 5 6 2 3 0 3 1 4 -1 -1 9 0 3 1 4 -1 7 -1 3 0 10 -8 0 -7 -1 -11 0 -3 0 -9 -1 -4 1 -4 -12 0 -4 -1 -4 -1 -8 0 -5 1 -3 0 -4 1 -2 1 -6 2 -5 0 -3 -1 -2 4 1 3 0 9 0 8 1 5 0 3 0zM459 1339l -8 0 -7 -1 -8 0 -8 0 -7 -1 -7 0 -8 0 -7 -1 -9 0 -7 -1 -7 -1 -1 -9 0 -8 18 2 5 0 5 0 8 1 4 0 4 0 7 0 4 0 4 1 7 0 5 0 3 1 8 0 2 17zM386 1240l -1 4 -1 8 -2 6 -3 7 -2 4 -3 15 0 3 -8 0 -5 -1 -3 0 -5 0 -10 0 0 4 -1 4 -4 0 -9 0 -3 0 -6 0 -7 -1 -8 0 -3 0 -6 -1 -2 -2 -6 -6 -2 -2 -3 -3 -2 -1 -3 -2 -4 -3 -2 -1 -2 -1 -3 -1 -2 -1 2 -2 0 -3 -2 -1 2 -3 0 -3 2 -1 5 -1 2 -1 6 0 2 -1 3 0 0 3 1 2 4 2 4 0 2 -3 3 -5 1 -2 5 2 2 1 4 2 3 0 0 -6 3 0 5 -1 3 0 1 2 2 -1 13 -5 6 0 4 0 2 1 3 -1 3 1 11 1 0 -5 2 1 3 0 5 0 3 0 1 -2zM460 1229l 7 3 3 11 3 7 3 7 5 6 4 4 6 7 6 5 4 6 6 5 4 5 3 3 -1 6 -4 16 -1 4 -1 2 -2 4 -1 2 -1 2 -3 2 -2 2 -2 1 -2 1 -3 0 -2 1 -7 0 -8 -1 -7 0 -8 -1 -2 -17 -8 0 -3 -1 -5 0 -7 0 -4 -1 -4 0 -7 0 -4 0 -4 0 -8 -1 -5 0 -5 0 -18 -2 0 -10 1 -4 0 -5 0 -3 -2 -8 0 -3 3 -15 2 -4 3 -7 2 -6 2 -7 1 -4 0 4 2 -3 0 3 2 -1 0 -3 -4 -2 4 1 1 2 -1 2 -1 6 2 3 1 2 1 2 5 1 -1 10 3 2 2 -6 5 -12 2 1 -8 19 2 3 3 2 6 -7 -3 10 2 2 2 -1 6 3 -8 15 -1 4 1 2 2 -1 2 -3 6 -13 2 -1 1 2 3 2 2 3 3 3 2 2 2 -1 -2 -3 -3 -3 -6 -7 5 -2 2 3 10 11 3 4 3 -1 -14 -17 -5 -7 3 -3 23 25 3 -3 -26 -28 2 -2 6 5 19 16 3 -2 -20 -17 -6 -5 1 -2 6 5 4 -1 -1 -2 -18 -15 -10 -8 3 -2 6 6 7 -5 -5 -5 -10 -10 3 -3 8 9 7 6 4 4 4 3 1 -10 -13 -20 3 -3 13 18 3 4 -2 15 3 1 0 4 19 16 1 -2 0 -5 -7 -5 -7 -6 1 -9 -1 -11zM850 683l -15 23 -6 -3 -4 -3 -2 -1 -6 -4 -6 -3 -6 -4 -6 -4 -6 -4 -6 -3 2 -3 12 -21 7 3 6 4 6 4 5 4 7 4 6 4 3 2 3 1 6 4zM836 638l 5 4 6 4 7 4 6 3 5 4 -15 26 -6 -4 -3 -1 -3 -2 -6 -4 -7 -4 -5 -4 -6 -4 -6 -4 -7 -3 6 -9 10 -17 6 4 6 4 7 3zM1567 504l -2 6 -2 5 -2 8 -1 2 0 3 -1 2 0 3 -4 2 -7 6 -4 14 -1 14 -1 8 0 7 0 9 0 6 -1 11 0 3 0 5 -1 2 -2 5 -1 3 -1 3 -1 4 -2 4 -1 7 -9 3 -12 4 -3 -8 -1 -5 -1 -2 -1 -4 -4 -12 -5 -16 -5 -16 0 -4 9 -7 4 -3 5 -6 7 -7 7 -11 2 -4 4 -8 3 -7 9 -21 2 -4 2 -6 3 -7 2 -3 3 -9 4 0 6 0 12 0 -2 3 -1 3 -1 3 -1 2 -3 10zM1532 646l -2 13 0 3 5 14 -16 5 -12 4 -12 5 -2 2 -3 1 -4 2 -3 1 -4 2 -2 -8 -1 -4 -1 -7 -1 -5 -2 -2 -3 0 -2 1 -3 0 -8 -19 -9 -6 -2 -2 2 -6 3 -7 5 -9 4 -7 3 -3 2 -4 5 -5 6 -6 2 -2 6 -5 5 -4 3 -2 0 4 5 16 5 16 4 12 1 4 1 2 1 3 3 10 12 -4 9 -3zM1491 586l -3 2 -5 4 -6 5 -2 2 -6 6 -5 5 -2 4 -3 3 -4 7 -4 8 -4 8 -3 -1 -1 -3 -1 -3 1 -2 -1 -2 -1 3 -1 2 -2 1 -2 2 -2 1 -2 1 -3 0 -2 1 -2 1 -2 1 -2 -1 -3 0 -3 2 -3 0 -2 2 -4 0 -3 0 -3 -2 -5 -3 -2 -2 -2 -1 -3 1 -2 -1 -2 -1 -2 -3 -2 -3 -1 -3 -1 -3 -1 -2 -1 -2 1 -3 -1 -2 -3 -3 -1 -4 1 -2 1 -2 1 -2 -1 -2 -1 3 -5 2 -1 -3 -1 -2 5 -2 1 2 2 -1 1 -3 0 -3 -1 -2 -3 -2 -2 -1 -1 -2 -2 -3 -1 -2 -2 -1 -1 3 -7 -2 7 1 1 -2 2 -1 8 1 0 -10 3 -2 5 0 11 1 5 0 5 1 3 0 1 -10 0 -4 7 1 0 -13 1 -10 1 -20 6 0 7 0 7 0 7 0 1 -15 0 -16 7 0 7 1 8 0 34 0 34 -1 7 0 9 0 3 0 -2 9 -2 3 -2 7 -3 6 -2 4 -9 21 -3 7 -4 8 -2 4 -7 11 -7 7 -5 5 -4 4 -9 7zM720 383l -2 2 -2 3 -2 1 -2 3 -2 4 -3 5 -2 5 6 5 -7 -2 -2 5 -1 3 -1 2 -1 3 -1 3 -1 3 -2 1 -2 4 -5 8 -4 7 -2 1 -2 1 -2 1 -2 1 -2 2 -3 1 -1 2 -2 1 -2 2 -2 1 -2 1 -2 2 -1 2 -2 1 -1 2 -1 2 -3 0 -5 -3 3 -7 7 -13 4 -6 3 -6 4 -7 3 -6 3 -6 4 -6 4 -7 3 -7 4 -6 3 -6 4 -7 4 -6 7 4 9 6 1 -2 1 2 2 1zM674 417l -3 6 -3 6 -4 7 -3 6 -4 6 -18 -10 -4 -2 -7 -4 -3 -1 -1 -2 2 -7 1 -2 2 -4 4 -6 3 -7 3 -5 4 1 4 3 2 1 8 4 17 10zM249 828l -3 6 -3 7 -4 6 -4 7 -21 -12 -22 -12 4 -7 2 -3 2 -3 3 -7 3 -6 3 1 2 2 3 1 2 1 2 1 3 2 7 4 7 4 8 4 6 4zM248 729l -4 6 -3 6 -3 6 -4 7 -4 7 -2 4 -5 8 -2 5 -5 8 -3 6 -3 6 -4 6 -2 5 -4 8 -2 3 -2 3 -4 7 -3 6 -4 6 -3 6 -3 6 -3 5 -1 2 -2 4 -4 7 -1 2 -3 5 -4 -3 -3 0 0 -5 -3 -1 0 -3 -19 -2 0 -4 19 2 1 -3 3 1 2 -5 0 -5 -6 -1 0 -3 -3 0 0 3 -2 1 2 -2 -4 -3 0 3 -2 1 1 -2 -4 -2 0 3 0 -3 -4 -1 -1 2 1 2 -1 -5 1 -3 8 0 4 0 5 2 0 -3 0 -3 -16 -3 0 -4 18 3 0 -7 -3 0 -3 0 -11 -2 0 -4 18 2 1 -6 -4 0 -13 -2 0 -4 9 1 3 -10 -4 -2 -3 -1 -2 -1 8 2 3 1 1 -3 1 -3 2 -8 1 -2 1 -3 -5 -2 3 2 -1 -2 -2 -1 4 1 -5 -3 6 4 -3 -3 -8 -5 1 -2 -1 2 8 4 2 -1 2 1 3 -8 1 -3 1 -5 1 -3 1 -2 1 -2 0 -3 3 -2 1 -2 2 -3 2 -5 2 -4 2 -2 2 -5 2 1 3 -6 -4 -2 2 -4 -14 -8 3 -7 15 8 2 -4 3 1 -1 -2 -2 -1 0 -3 5 3 -2 -3 3 0 2 2 2 1 22 13 10 7 11 6zM643 91l 11 6 -4 6 -2 3 -2 3 -1 4 -2 3 -3 6 -4 6 -3 7 -4 7 -10 -6 3 -7 2 -7 3 -8 2 -6 2 -7 3 -7 2 -7 7 4zM660 67l -4 7 -4 6 -5 6 -4 5 -7 -4 -8 -4 -7 -4 -4 6 -10 -6 3 -6 4 -6 3 -6 4 -7 4 -6 10 6 11 6 7 4 7 3zM685 40l -2 4 -1 2 -4 6 -3 7 -4 6 -3 7 -4 6 -2 5 -2 2 -1 2 -1 2 -1 2 -3 4 -11 -4 4 -5 5 -6 4 -6 4 -7 4 -6 4 -7 3 -6 3 -6 4 -6 7 4zM588 317l 20 12 4 2 -1 3 -2 4 -4 6 -3 6 -4 7 -4 7 -3 6 -4 7 -3 6 -4 6 -3 6 -4 7 -3 6 -4 6 -3 7 -4 7 -3 6 -4 6 -4 7 -3 6 -3 6 -4 6 -4 7 -3 6 -4 7 -3 7 -4 6 -3 6 -4 6 -3 7 -4 6 -4 7 -3 7 -4 6 -4 6 -3 7 -3 6 -4 7 -4 6 -4 7 -3 6 -3 7 -4 6 -4 6 -3 7 -3 6 -4 6 -3 6 -4 6 -3 7 -4 6 -3 6 -5 -3 -4 -2 -15 -9 -17 -9 -5 -3 -18 -10 0 -3 -1 -2 4 -9 4 -6 3 -6 4 -7 3 -6 4 -6 3 -6 3 -7 4 -6 3 -6 4 -6 4 -7 4 -7 3 -6 3 -7 4 -6 4 -7 14 -25 4 -7 3 -6 3 -7 4 -6 4 -7 4 -7 3 -6 3 -6 4 -6 4 -7 3 -6 3 -6 4 -7 3 -6 4 -7 4 -7 3 -6 7 -12 4 -7 3 -6 4 -6 3 -6 3 -7 4 -6 4 -7 3 -6 4 -7 2 -3 2 -3 2 1 19 10 19 11 2 1zM636 346l -1 3 -2 2 -2 3 -1 2 -4 8 -4 7 -5 -4 -3 -1 -4 -2 -12 -7 4 -7 3 -6 4 -6 2 -4 1 -3 3 2 9 5 9 5 3 2zM644 332l -4 7 -4 7 -3 -3 -9 -5 -9 -5 -3 -2 2 -2 2 -4 3 -6 9 4 3 2 8 5 4 2zM629 300l -2 4 -1 2 -2 4 -1 2 -2 3 -1 2 -1 2 -3 6 -2 4 -2 2 -4 -2 -20 -11 3 -6 4 -7 3 -6 1 -2 2 -4 2 -3 2 -3 4 2 2 1 5 3 5 3 7 4zM629 142l -4 6 -3 6 -4 7 -3 5 -3 7 -2 3 -2 3 -2 3 -1 3 -4 7 -11 -6 5 -6 4 -5 5 -6 3 -7 2 -3 2 -3 1 -3 2 -3 1 -4 2 -3 2 -7 10 6zM636 87l -2 7 -3 7 -2 7 -2 6 -3 8 -2 7 -3 7 -2 7 -2 3 -1 4 -2 3 -1 3 -2 3 -2 3 -3 7 -5 5 -6 -3 3 -7 4 -6 -16 -9 1 -7 0 -7 4 -7 4 -7 7 -5 -10 -5 3 -7 7 -12 4 -6 3 -7 10 6 4 -6 7 4 8 4zM564 106l -3 6 -6 -3 -16 -9 -3 -2 -2 -1 -3 -1 4 -5 2 -3 0 -4 0 3 3 -2 3 0 3 2 3 1 13 8 4 3 0 4 -2 3zM421 792l -4 7 -3 6 -3 6 -4 6 -1 4 -2 3 -3 6 -4 6 -12 -7 -12 -6 3 -7 3 -6 4 -6 3 -6 4 -7 3 -5 1 -2 3 -5 4 2 2 1 6 4 12 6zM392 776l 4 2 -2 6 -1 2 -3 5 -4 7 -3 6 -4 6 -3 6 -3 7 -13 -7 -12 -7 4 -6 3 -6 3 -7 4 -6 3 -6 4 -6 3 -7 13 7 7 4zM705 658l -3 4 -2 5 -1 3 -2 5 -2 3 -1 3 -2 3 -3 8 -7 13 -6 14 6 3 7 3 -7 10 -9 13 -6 -4 -6 -5 -6 -3 -6 -5 -5 -4 -6 -5 13 -15 6 3 6 3 7 -13 6 -14 8 -17 9 -18 7 -16 6 3 7 3 -8 17zM742 723l -9 15 -5 -4 -5 -3 -9 11 -7 10 6 5 -9 12 6 4 6 4 -5 6 11 7 -10 13 -3 3 -2 3 -5 2 -2 -2 -1 -3 -2 -3 -6 -4 -6 -3 -3 -2 -3 -1 -2 -2 -4 -2 -2 -1 -4 -3 -4 -2 -3 -1 -4 -3 -4 -2 1 -2 2 -3 9 -12 9 -12 9 -13 7 -10 4 -5 5 -7 9 -12 6 4 7 4 6 4 6 4 10 6zM728 672l -3 3 -2 3 -2 2 -4 7 -1 2 -2 1 -1 2 -6 9 -9 12 -5 7 -4 5 -7 -3 -6 -3 6 -14 7 -13 3 -7 2 -3 1 -3 1 -3 3 -5 1 -3 2 -4 2 -5 2 -1 5 3 6 4 11 7zM623 1419l 2 8 0 3 1 4 1 8 -25 3 -1 -7 -1 -7 -1 -4 -1 -4 0 -7 -2 -8 0 -6 12 -2 12 -2 1 7 1 7 1 7zM442 869l -1 4 -1 4 -1 4 0 3 -1 2 0 7 0 3 -1 4 -2 8 0 3 0 3 0 4 0 3 0 4 0 3 0 3 0 3 1 8 -3 0 -12 -6 3 3 -3 -2 0 3 2 1 -2 -1 1 2 2 2 5 2 3 2 1 -3 -1 3 -2 1 -2 1 -7 -3 -2 -1 -3 0 -6 -3 -4 -2 -5 -3 -6 -3 -3 -2 -2 -1 4 -8 3 -6 4 -6 3 -6 3 -6 1 -2 3 -5 3 -6 4 -6 5 -10 2 -2 3 -7 10 5 2 1 2 1zM567 941l 1 7 1 7 1 8 1 7 1 7 -26 3 -12 1 -15 2 -3 1 -1 -8 -2 -5 -4 0 -4 1 -2 -1 -3 1 2 -2 8 -1 3 0 0 -3 0 -3 0 -3 1 -2 1 -3 1 -2 1 -2 2 -3 2 -4 6 -7 2 -2 1 -3 1 -2 2 -1 1 -2 2 -2 2 -1 2 -2 2 -2 2 -2 2 -2 2 -1 2 -1 2 -2 2 -1 10 -1 3 -1 -2 11 0 7 1 7 1 7zM177 983l -1 8 0 7 -2 7 0 7 -12 -1 -5 -1 -10 -1 -1 9 -5 0 -23 -3 2 -10 1 -11 22 1 0 -8 1 -10 3 -1 3 0 12 -2 9 -3 8 -2 -1 7 -1 7zM182 942l 0 7 -1 6 -1 8 -1 6 -8 2 -9 3 -10 2 -3 0 -5 1 0 -7 -23 -1 24 -2 1 -2 -1 -5 -9 -1 9 -2 1 -2 0 -9 1 -6 3 0 14 -2 13 -2 6 -1 -1 7zM463 799l -3 6 -2 3 -2 4 -4 6 -3 7 -3 6 -12 -6 -7 -4 -10 -6 -6 -4 3 -6 3 -6 4 -7 4 -6 3 -7 17 10 18 10zM481 768l -2 2 -1 2 -1 2 -1 2 -3 5 -1 2 -2 3 -3 6 -4 7 -18 -10 -17 -10 4 -6 3 -6 3 -7 4 -6 4 -6 16 9 19 11zM228 1120l -3 4 -4 7 -6 12 -4 5 -2 4 -2 4 -4 4 -3 4 -3 5 -2 1 -3 4 -2 2 -3 1 -2 1 -3 2 -8 3 -3 1 -4 1 -3 2 -2 -1 2 -3 2 -3 3 -5 4 -6 3 -5 3 -6 4 -5 3 -5 4 -5 3 -6 2 -4 2 -2 3 -6 4 -5 4 -6 3 -5 2 -3 4 3 6 7 5 4zM265 1269l -3 -2 1 -2 2 1 2 1 -2 1zM267 1260l -1 2 1 -2zM216 1203l 7 7 2 2 2 1 1 2 3 3 2 2 -1 2 -4 2 -2 2 -2 1 -2 2 -3 2 -1 2 2 3 -3 2 6 8 -2 1 -5 4 -2 -3 -2 -2 -4 -1 -3 -5 -2 -2 -3 -6 -2 -4 -1 -2 -2 -4 -4 -6 -2 -3 -2 -2 -1 -2 -7 -5 -5 -3 -5 -3 -10 -7 3 -5 2 1 3 -2 4 0 3 -2 7 -2 5 -2 3 0 3 2 4 2 2 2 2 1 2 1 4 5 8 8 2 2zM257 1138l -1 2 -2 5 -3 5 -2 4 -3 5 -1 2 -2 1 -5 3 -2 1 -2 1 -13 3 0 13 0 3 1 2 2 2 -2 2 -1 3 -1 2 -2 3 -2 2 -2 -2 -7 -7 -4 -5 -3 -2 -2 -1 -2 -1 -3 -2 -3 -2 -2 -1 -6 1 2 -1 2 -1 3 -1 2 -2 4 -4 2 -2 3 -5 3 -4 4 -4 2 -4 2 -4 4 -5 6 -12 4 -7 3 -4 4 5 6 4 6 3 6 3 7 3zM446 831l -4 6 -1 2 -1 2 -1 2 -4 6 -3 7 -4 6 -13 -7 -5 -3 -11 -6 -6 -3 4 -7 4 -6 3 -6 2 -3 1 -4 4 -6 6 4 10 6 7 4 12 6zM520 897l -2 -1 3 -1 -1 2zM442 869l -2 -1 -2 -1 -10 -5 4 -6 3 -7 4 -6 1 -2 1 -2 1 -2 4 -6 3 -6 3 -6 4 -7 10 6 2 1 2 1 -1 3 -2 3 0 3 -2 1 -1 3 -1 2 -1 2 -2 1 -1 2 -1 2 -2 4 -2 1 -2 2 -1 2 -1 3 -1 2 -3 2 3 1 -3 0 -2 3 1 2 1 2 -2 -2 -1 3 -1 2zM251 927l -3 6 -4 7 -4 6 -2 4 -1 2 -3 6 -3 6 -2 2 -2 5 -3 6 -4 6 -5 -6 -4 -6 -3 -5 -2 -2 8 -2 4 0 -1 -7 -1 -6 -2 -4 0 -3 -1 -6 6 -1 3 -7 4 -6 4 -8 21 13zM211 971l -10 5 -12 5 -5 3 -7 -1 1 -7 1 -7 1 -6 1 -8 1 -6 0 -7 7 -2 11 -2 13 -2 1 6 0 3 2 4 1 6 1 7 -4 0 -7 1 1 3 3 5zM1478 1177l -8 6 -3 1 -2 1 -2 2 -3 1 -2 2 -3 1 -11 4 -2 1 -3 1 -4 1 -3 -2 -11 -5 -3 -1 -3 -2 -5 -2 -2 -1 -4 -2 3 -6 3 -7 3 -7 5 -8 1 -3 3 -7 4 -7 6 -12 2 3 3 2 7 6 2 1 4 4 3 3 5 6 2 2 2 3 2 2 2 3 3 3 6 6 3 4 0 3zM1479 1128l -2 2 -3 2 -9 11 4 5 5 5 5 5 4 6 5 5 -4 4 -6 4 1 -2 -4 -5 -6 -6 -3 -3 -2 -3 -2 -2 -2 -3 -2 -2 -5 -6 -3 -3 -4 -4 -2 -1 -7 -6 -3 -2 -2 -3 2 -5 2 -5 5 -10 1 -2 6 4 2 1 8 5 3 2 4 2 5 4 2 1 7 5zM1077 133l 9 13 7 8 3 5 10 12 3 3 7 10 5 7 2 1 2 3 3 5 5 5 2 1 3 19 4 18 11 -1 3 0 3 1 2 1 2 1 10 14 2 2 2 2 3 2 3 0 2 5 1 2 2 2 10 6 3 1 -2 3 -4 3 -1 5 1 6 -5 -1 1 -6 2 1 0 -3 -4 1 -3 1 -9 -1 0 -3 -4 -1 -5 0 0 3 -17 -2 0 -3 1 -5 1 -2 -2 -1 -1 -3 -4 0 -3 -1 -3 1 -3 0 -3 0 -3 1 -2 1 -3 0 -2 1 -3 0 -2 1 -3 0 -3 1 -3 0 -2 1 1 2 -10 -2 -1 -2 -3 -3 -2 -1 -2 -2 -1 -3 -2 -1 -2 -2 -3 -3 -1 -2 0 -3 -2 -1 -1 -2 -2 -4 -5 2 -4 -2 -1 -2 -1 -2 1 -4 -2 2 -2 4 -2 3 5 -10 -2 1 -3 1 -2 -1 -2 -1 -4 0 -3 0 -2 3 -2 -8 -4 0 0 7 3 4 2 1 2 1 2 1 -3 -1 -4 -2 0 -4 -2 1 -2 -7 -3 0 -3 0 -3 0 -4 1 -1 2 -1 -2 1 4 -3 -4 0 -7 -3 2 0 4 1 4 -1 -3 -1 -4 -1 2 -1 -2 -1 2 1 3 0 3 -1 -2 -1 -3 -1 -2 0 3 -4 0 -3 1 -2 -1 -1 2 1 2 -1 -2 -1 -2 -1 2 -2 -2 1 3 1 3 -2 -3 -1 -2 0 3 -1 2 -2 2 -2 1 -3 0 -2 1 -4 1 -2 1 -3 1 -4 0 -2 1 -4 0 -1 -2 -5 -37 -1 -4 0 -3 -1 -2 0 -3 2 -2 2 -1 12 -12 14 -13 5 -5 2 -2 3 -2 2 -2 2 -2 1 -2 2 -2 11 -14 2 -3 2 -3 3 -3 9 -12 8 -10 7 -9 2 -2 2 -2 2 1 3 4 3 3 5 8 1 3 1 2 1 2 1 3 1 2 4 7zM1162 143l 0 3 2 1 9 4 6 2 15 8 2 2 3 4 6 12 3 0 1 6 18 47 -3 9 -10 18 -13 22 -2 -1 -11 -6 -2 -1 -1 -2 -1 -5 -3 -1 -3 -1 -2 -2 -2 -2 -11 -15 -2 -1 -2 -1 -2 -1 -3 0 -11 1 -5 -18 -3 -17 -1 -2 -6 -6 -3 -5 -2 -3 -2 -1 -5 -7 -7 -10 -3 -3 -10 -12 -3 -5 -7 -8 -9 -13 6 -1 7 -1 7 -2 7 -1 7 -1 3 -1 5 0 8 -7 3 -1 22 20 10 5zM1220 1349l -7 2 -31 7 -40 30 -14 13 -8 9 -11 11 -6 12 -21 11 -6 3 -8 7 -4 4 -4 -8 -11 10 -7 6 -2 -3 -9 -14 -1 -2 -7 9 -2 3 -2 3 -1 3 -2 3 -2 3 -1 3 -1 2 -35 -55 5 -3 -10 -26 4 -7 2 -3 5 -13 2 -3 3 -1 2 -1 3 -2 3 -1 3 -1 3 -1 3 0 4 3 -4 5 -2 -1 5 14 10 -3 7 -3 11 4 -2 -9 -3 0 -12 -9 4 -6 20 -6 3 8 21 -5 7 -3 -3 -6 17 -6 -3 -3 -3 -2 -2 -3 -1 -3 -1 -2 -1 -3 -1 -8 3 -9 7 -1 7 -2 7 -1 4 -1 4 -2 3 -1 5 -2 7 12 6 -3 6 -3 6 -3 7 -3 6 -3 12 -6 -2 -7 8 -1 7 0 7 -1 8 -1 3 -1 3 0 7 -1 7 0 5 -1 2 12 -5 1 2 23 -11 15 2 1 11 26zM1462 1221l -5 9 -1 2 -1 2 0 3 0 3 1 2 5 10 2 6 -12 9 -7 6 -16 16 -4 2 -2 1 -3 2 -6 4 -5 4 -6 5 -15 5 -7 2 -2 1 -7 2 -12 -19 -26 -3 -2 -1 1 2 4 5 3 6 5 9 0 3 1 3 -1 3 -16 2 -7 1 -7 1 -6 2 -7 2 -7 2 -6 1 -17 5 -10 2 -7 2 -17 4 -12 4 -5 -4 -11 -25 -2 -2 11 -15 -2 -23 5 -1 -2 -12 3 0 4 -1 8 0 5 -1 7 -1 7 0 7 -1 3 -1 4 0 3 0 8 1 5 1 6 1 9 1 4 1 -5 16 5 1 7 0 1 -5 7 -1 7 -2 0 -6 21 3 -4 -8 -5 -8 -1 -3 -2 -2 -5 -8 0 -15 16 -7 12 -5 4 -1 8 -4 3 0 3 0 8 1 8 0 4 -1 3 0 3 -1 3 -1 3 -1 2 -1 3 -1 3 -2 2 -1 3 0 5 1 4 1 5 1 2 1 7 1 3 1 3 0 3 1 2 1 2 1 3 1 3 2zM1225 1353l -2 7 5 28 -4 1 -4 1 -8 3 -3 1 -3 1 -6 2 -6 3 -8 5 -4 2 -11 6 -9 6 -9 6 -9 6 -9 6 -8 5 -7 4 -6 4 -6 4 -7 4 -7 5 -6 3 -7 5 -6 3 -6 -5 -5 -11 4 -4 8 -7 6 -3 21 -11 6 -12 11 -11 8 -9 13 -12 41 -31 31 -7 7 -2 5 4zM775 1372l 2 2 -4 1 -22 3 -22 3 -22 4 -1 -8 -1 -6 -1 -3 0 -3 -1 -3 4 0 4 0 5 -1 5 -1 2 -1 3 0 12 -2 10 -1 -1 -5 2 2 5 4 6 5 7 5 2 1 4 3 2 1zM1397 184l -5 -1 -1 -6 3 -8 3 -8 3 -11 2 -4 0 -3 2 -3 1 -3 1 -2 2 -3 1 -3 2 -3 -5 1 -4 0 -3 1 -8 2 -8 1 -1 -3 -1 -8 -1 -6 -1 -3 -1 -5 0 -3 0 -4 -1 -2 -1 -8 -2 -8 -1 -6 -1 -8 23 -4 23 -4 -1 -7 -1 -8 -2 -7 -1 -7 -1 -7 -1 -2 0 -3 -1 -2 2 -1 5 0 2 2 1 3 1 2 0 3 2 3 1 7 3 7 3 7 1 2 1 4 2 4 2 5 1 3 0 3 2 6 1 2 0 3 1 2 0 3 0 4 -1 2 0 3 0 3 0 3 -2 1 -1 2 -2 1 -2 1 -1 2 -2 1 -2 2 -2 1 -2 3 0 4 -2 6 -3 6 -2 4 -1 2 0 3 -2 3 -1 3 -1 2 -2 4 -1 2 -1 2 -1 8 -1 2 -1 2 -1 2 -1 2 -1 2 0 3 -1 2 -1 3 -3 2zM1442 136l -1 -3 -1 -3 -1 -2 1 -3 0 -3 0 -3 2 -1 4 -7 2 -1 1 -5 -2 -3 1 -2 0 -4 0 -3 0 -4 0 -4 0 -5 1 -2 -2 -1 1 -2 -1 -3 -3 -1 0 -3 -1 -2 0 -3 0 -3 -1 -2 -2 -1 -2 -5 -3 -7 -1 -3 -2 -3 0 -3 -2 -4 -1 -2 -2 -4 -1 -4 -1 -2 -1 -3 -1 -3 5 -1 3 0 5 -1 23 -1 3 -1 1 2 1 3 0 3 0 3 2 7 1 8 2 14 0 8 0 7 0 11 0 7 0 8 0 6 0 11 -2 3 -1 9 -1 4 -2 13 -15 -1 -6 0zM1466 375l -12 -3 -5 -2 -3 -1 -2 -1 -2 -2 -2 -2 -3 -2 -2 -1 -1 14 0 10 7 0 7 0 0 9 -7 -1 -1 15 0 14 -8 -1 -7 0 -7 0 -7 -1 -6 0 -8 0 -3 -1 -3 -9 -2 -4 -3 -8 -2 -7 -4 -9 -4 -10 -3 -6 0 -3 -1 -2 -1 -2 1 -3 1 -2 0 -3 0 -3 1 -2 2 -2 2 -1 3 -1 3 -1 4 -1 3 -1 2 -1 1 2 3 0 1 2 2 2 1 2 1 2 2 1 1 2 3 0 3 0 3 0 1 -2 0 -3 2 1 -2 -9 4 8 4 -2 -5 -13 6 13 2 1 2 1 2 -2 0 -3 0 -3 6 -6 3 -1 -2 -7 9 -3 6 -4 4 -2 -3 2 -7 5 -7 2 1 7 8 -1 4 2 8 25 1 2 1 2 2 8 2 6zM1573 404l 0 3 -1 2 -1 2 -1 3 -1 2 -2 5 -2 3 -2 8 -4 16 -1 5 -2 16 -3 14 -4 0 -9 0 -7 0 -34 1 -34 0 -8 0 -7 -1 1 -15 0 -15 1 -11 1 -20 -6 0 -7 0 0 -14 1 -15 7 1 0 -9 -7 0 -7 0 0 -10 1 -14 2 1 2 1 2 2 2 2 2 2 3 1 6 2 12 3 1 4 0 3 -2 2 -3 1 -2 1 -1 2 -1 2 1 2 0 3 4 0 -3 1 0 3 0 3 1 2 0 3 0 3 1 -3 -1 -2 2 -1 2 1 2 1 2 -1 2 -1 3 0 1 2 1 2 2 1 3 0 3 0 1 2 1 2 1 2 3 1 2 -1 2 -1 3 0 2 -1 2 -2 1 -2 2 -2 1 2 -1 -2 -2 -1 -1 -2 -1 -2 0 -3 1 -2 1 -2 0 -3 1 -2 1 -2 2 -2 2 -1 2 -1 2 -1 2 1 2 1 2 -1 2 -2 2 -1 2 -1 1 -2 2 -1 -6 -6 7 3 2 -1 2 -2 1 -3 0 -3 -1 -3 0 -3 0 -3 -1 -2 0 -3 -1 -2 -1 -2 -1 -2 -1 -2 -1 -2 -1 -2 -2 -1 -1 -2 -1 -2 -1 -2 2 1 2 1 3 0 2 -1 3 0 3 0 1 -2 2 -1 1 -2 -1 -2 -1 -2 2 -1 10 20 3 7 4 7 1 4 2 3 3 6 1 2 4 8 2 3 1 2 1 2 1 5 1 5 0 3 0 3zM510 1223l 4 1 8 1 5 0 4 1 4 0 2 1 5 0 0 4 -1 2 -1 4 -1 4 -1 2 -2 5 -5 12 -3 5 -2 -2 -5 -5 -5 -6 -4 -5 -5 -6 -5 -6 -5 -6 -2 -1 -1 -2 3 -1 9 -2 4 0zM512 1206l -1 9 -1 8 -4 0 -9 2 -3 1 -8 2 -11 2 -8 2 -7 -3 -2 -5 -2 -4 -1 -13 3 -9 8 2 12 1 10 2 12 2 12 1zM528 1265l -7 16 -1 2 -4 8 -2 7 -3 -3 -4 -5 -6 -5 -4 -6 -6 -5 6 -5 2 -1 4 -4 8 -7 5 -5 5 6 5 5 2 2zM516 1252l -5 5 -8 7 -4 3 -2 2 -6 5 -5 -6 -5 -5 -5 -6 -3 -7 -3 -7 -3 -11 8 -2 11 -2 8 -2 1 2 2 1 5 6 5 6 5 6 4 5zM599 174l -4 6 -5 6 -10 -7 -5 -2 -8 -13 -4 -5 2 -4 4 -6 3 -6 1 -2 2 -5 3 -4 3 -5 1 -3 4 -6 1 -2 3 -5 10 5 -7 5 -4 7 -4 7 0 7 -1 7 16 9 -4 6 -3 7 6 3zM564 106l 13 7 2 1 7 4 -4 6 -1 2 -3 6 -2 4 -3 4 -1 2 -3 7 -4 6 -2 4 -4 7 -6 -9 -6 -9 -3 -4 -1 -2 -9 -12 -9 -5 -2 -1 -3 -2 -2 -1 -2 -2 5 -8 3 -4 3 -6 4 -5 2 1 2 1 4 2 16 9 5 3 4 -6zM338 1393l 2 1 5 3 3 1 3 2 2 1 4 2 6 3 4 2 4 3 2 1 1 3 4 7 2 5 2 3 2 3 -4 1 -5 -3 -10 -4 -16 -9 -17 -8 -6 -4 -5 -2 -5 -3 -10 -4 2 -7 2 -11 7 3 6 3 7 4 8 4zM283 1059l -3 13 -2 4 -2 8 -1 7 -8 -4 -5 -3 -6 -4 -7 -3 -6 -4 -7 -3 8 -12 7 -11 8 1 4 1 3 2 6 2 5 3 6 2zM342 1018l -3 6 -3 6 -4 6 -3 6 -3 6 -4 6 -18 -10 -14 -8 1 -6 2 -6 3 -5 1 -2 1 -2 3 -4 3 -6 1 -3 2 -3 4 2 2 1 11 6 18 10zM291 1029l -1 7 -2 8 -2 4 0 3 -2 7 -7 -2 -5 -3 -6 -2 -3 -2 -4 -1 -7 -2 7 -11 4 -7 4 -6 4 -6 8 5 12 8zM300 987l -1 7 -1 7 -2 8 -1 5 -2 8 -2 7 -12 -8 -8 -5 -6 -4 4 -6 3 -6 6 -9 7 3 3 -6 4 -5 8 4zM313 1071l -3 7 -1 5 -5 12 -5 -3 -7 -2 -6 -2 -3 -2 -6 -2 1 -8 2 -4 3 -12 3 0 7 2 3 2 5 2 7 2 4 2zM322 1054l -4 7 -3 6 -1 3 -6 -2 -7 -2 -5 -2 -2 -1 -8 -3 -2 -1 2 -8 0 -3 2 -4 2 -8 14 8 18 10zM271 1315l -3 6 -5 15 -2 5 -2 7 -3 6 -2 5 -2 7 -6 -2 -6 -1 -5 -1 -2 -1 -2 -1 -2 -1 -3 -2 -2 -1 -2 1 3 -7 3 -6 4 -7 -1 -3 2 -2 2 -2 2 -1 3 -9 3 -8 3 -8 2 1 4 3 6 2 6 2 7 3zM252 1366l 6 1 7 2 7 1 8 2 -3 6 -2 7 -3 6 -2 7 -14 -5 -12 -5 -5 -2 -5 -1 -2 -1 -4 -2 -2 -1 -3 -1 -9 -2 2 -6 2 -5 2 -8 2 -2 2 -1 2 1 3 2 2 1 2 1 2 1 5 1 6 1 6 2zM244 1388l -2 7 -2 6 -3 7 -2 7 -3 6 -2 6 -8 21 -2 -1 -4 -2 -6 -3 -5 -1 -2 -1 -10 -3 -2 6 -5 -1 -13 -5 -3 2 -1 -2 5 -2 5 2 4 1 1 -5 6 -9 2 -6 6 -7 4 -7 3 -8 8 2 1 -2 6 3 2 -5 -5 -6 -4 -6 1 -4 8 3 4 0 2 1 3 1 2 1 6 2 3 2zM304 1095l 2 1 4 1 6 2 6 3 6 2 -5 12 -1 3 -3 7 -4 9 -5 -2 -6 -3 -6 -2 -4 -1 -2 -1 -6 -3 -6 -2 -6 -2 -7 -4 3 -9 2 -7 1 -3 2 -5 1 -7 7 2 3 2 6 2 7 2 5 3zM275 1091l -2 5 -1 2 -2 7 -3 10 -5 12 -3 7 -2 4 -7 -3 -6 -3 -6 -3 -6 -4 -4 -5 4 -7 1 -2 6 -9 6 -10 2 -6 2 -9 7 3 6 4 5 3 7 4zM632 661l -3 -1 -3 -1 -2 -1 -3 5 -3 2 -4 5 -2 2 -8 -3 4 -5 4 -7 3 -3 9 -14 9 -14 4 -8 2 -1 1 -2 0 -3 3 -3 3 -6 2 -2 2 -2 2 -2 6 -7 3 -4 1 -3 4 -3 6 -3 4 -1 2 -2 2 -4 2 2 -1 2 -1 3 0 6 1 6 -1 4 -1 2 -3 6 -2 5 -6 3 -5 6 -3 2 -2 4 -5 7 -3 5 -4 9 -11 15 -2 4zM499 834l -2 1 1 -2 1 -2 0 3zM494 784l -4 5 -20 31 -2 -1 -2 -1 -9 -5 1 -4 2 -4 3 -6 4 -7 3 -6 2 -2 1 -3 3 -5 1 -2 12 7 2 1 2 1zM518 749l -4 5 -4 6 -1 3 -2 3 -5 6 -4 6 -4 6 -2 -2 -2 -1 -12 -6 0 -3 1 -2 1 -2 1 -2 3 -5 3 -6 4 -6 3 -7 4 -6 17 9 2 2 1 2zM632 661l -2 3 -2 3 -6 10 -3 5 -5 7 -3 6 -2 2 -5 4 -7 11 -2 1 -2 3 -3 4 0 4 -3 5 -4 6 -2 2 -6 7 -7 8 -5 6 -9 12 -2 3 -6 6 -5 5 -3 2 -3 5 -3 3 -4 3 -4 4 -1 2 -2 1 -2 -1 1 -2 1 -2 1 -5 3 -5 4 -5 2 -2 3 -10 4 -8 4 -4 6 -8 6 -9 4 -5 3 -5 3 -4 1 -2 1 -2 3 -4 8 -13 1 -2 3 -3 2 -3 6 -6 1 -3 2 -4 2 -4 5 -8 2 -3 3 -4 2 -4 -2 5 8 3 2 -2 4 -5 3 -2 2 -4 3 0 2 1 3 1zM375 1325l 1 9 0 3 1 4 0 5 1 6 1 3 1 2 2 2 2 2 1 3 -7 1 -7 -1 -3 0 -6 0 -2 6 6 0 0 10 0 4 -3 3 5 13 -10 0 -3 0 -4 0 -3 -2 -3 -1 -5 -3 -2 -1 1 -15 0 -9 0 -6 1 -7 0 -5 0 -10 1 -3 0 -6 -1 -4 1 -4 1 -9 7 1 6 0 0 9 7 0 13 0zM385 1365l 10 1 5 0 6 0 5 1 6 0 6 0 3 0 2 16 3 21 -7 -1 -8 0 -7 0 -8 -1 -6 0 -5 0 -7 -1 -7 0 -7 0 -6 -13 3 -4 0 -4 0 -10 -6 0 0 -6 6 0 5 0 7 1 7 0zM162 1186l -3 5 -4 5 -3 6 -5 6 -2 4 -1 2 -1 2 -4 6 -2 4 -4 6 -6 9 -1 2 0 3 0 4 1 5 -7 -1 -2 1 -2 -1 -2 -2 -3 0 -2 -1 -5 1 -3 0 0 -3 2 -6 1 -4 1 -3 1 -3 1 -3 1 -6 1 -2 2 -7 1 -4 2 -6 1 -2 1 -7 1 -4 2 -7 1 -4 1 -5 2 -12 5 2 4 3 7 3 12 7 9 6 2 1zM101 1179l 7 6 5 2 4 2 1 2 -2 5 -1 6 -1 3 -2 6 -1 4 -2 6 -1 3 -1 4 -1 5 -1 3 -1 3 -1 4 -2 6 0 3 -1 2 -2 3 -4 1 -2 1 -4 -1 -2 -2 9 -2 -2 -1 -2 1 -7 -1 -3 -14 1 -5 1 -4 2 -1 2 2 1 -4 1 -4 -3 -2 -1 -2 0 -4 1 -4 2 -7 0 -5 1 -3 1 -5 1 -4 0 -5 0 -3 1 -2 1 -6 0 6 8 2zM900 52l 5 2 6 1 8 5 8 2 -3 10 -2 6 -8 -2 -4 -1 -6 2 -3 1 -3 0 -2 1 -8 -4 -12 -5 -13 -5 2 -6 -7 -3 5 -4 -3 -2 2 -2 3 -2 3 -4 2 2 3 4 10 4 3 -7 9 4 5 3zM968 4l -9 11 -3 3 -8 9 -1 2 6 2 -5 14 0 4 -1 2 -2 7 -3 9 -2 6 -4 10 -7 -3 -7 -2 1 -5 4 -11 -8 -2 -8 -5 -6 -1 -5 -2 -4 -16 1 -13 10 -11 7 -8 3 -6 10 4 8 3 8 4 8 -15 8 3 9 7zM883 104l -4 6 -3 5 -5 5 -1 2 -2 2 -4 4 -8 -3 -14 -5 -24 -8 2 -7 3 -7 2 -6 2 -7 2 -3 1 -2 6 1 3 1 2 1 3 1 2 1 3 1 4 1 -1 4 -1 2 14 5 12 5 6 1zM922 78l -1 2 -1 2 -1 4 -1 4 -8 -2 -2 6 0 3 -1 4 -2 7 -1 3 -5 15 -4 14 -6 13 -2 4 -15 -6 -14 -8 -7 -4 7 -4 6 -7 4 -4 2 -2 1 -2 4 -4 4 -6 4 -6 4 -5 3 -8 3 -6 3 -5 2 -1 3 -1 3 -1 6 -2 4 1 8 2zM1563 -43l 9 14 9 13 -7 5 -6 4 -7 4 -9 6 -5 -7 -5 -6 -4 -7 -5 -7 -3 -5 10 -7 6 -4 3 -2 2 -2 2 -2 2 4 2 3 6 -4z"
 };

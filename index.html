@@ -74,6 +74,11 @@ section{padding-block:26px}section[hidden]{display:none}
 .line .t{font-weight:800}.tag{display:inline-block;background:var(--soft);border-radius:7px;padding:2px 9px;font-size:14px;font-weight:700;margin:6px 6px 0 0}
 .line .b{min-height:56px;font-size:17px;margin-top:10px}
 .hd{display:flex;gap:14px;align-items:center;margin-bottom:12px}.hd .dot{width:54px;height:54px;font-size:28px}
+.switches{display:grid;gap:10px;margin:16px 0;padding:15px;background:var(--soft);border-radius:16px}
+.switches .seg{flex-wrap:wrap;padding:6px 0 0;overflow:visible}
+.switches .seg button{border:1px solid var(--rule);background:var(--bg);font-size:15px;padding:0 12px;min-height:46px;flex:1 1 auto}
+.leglinks{display:flex;gap:14px;flex-wrap:wrap}
+.leglinks a,.source{display:inline-flex;align-items:center;font-weight:750;min-height:44px;color:inherit;text-decoration:underline;font-size:16px}
 .wx{font-weight:700;margin-bottom:12px}
 </style>
 <section id="v-plan" hidden><div class="w" id="planbox"></div></section>
@@ -119,7 +124,7 @@ form{display:grid;gap:12px;margin-top:10px}label{display:grid;gap:5px;font-weigh
  <a href="#more"><svg viewBox="0 0 32 32"><path d="M4 8h24M4 16h24M4 24h24"/></svg>More</a>
 </div></nav>
 
-<script src="plan.js?v=10"></script>
+<script src="plan.js?v=11"></script>
 <script>{
 const {DAYS,EAT,WARM,WC,NIGHTS,INFO,CHECKED}=window.NYC,$=s=>document.querySelector(s),esc=t=>String(t??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 /* saved on this phone only */
@@ -127,12 +132,29 @@ const KEY='nyc-next-v1';let S={done:{},eat:'Near next stop',w:'warm'};
 try{S={...S,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch{}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
 /* New York clock, whatever the phone thinks */
-const ny=()=>{const p=Object.fromEntries(new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date()).map(x=>[x.type,x.value]));let m=+p.hour*60+ +p.minute,d=`${p.year}-${p.month}-${p.day}`;if(m<240){d=new Date(Date.UTC(+p.year,+p.month-1,+p.day-1)).toISOString().slice(0,10);m+=1440}return{d,m}};
+const ny=()=>{const p=Object.fromEntries(new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date()).map(x=>[x.type,x.value]));let m=+p.hour*60+ +p.minute,d=`${p.year}-${p.month}-${p.day}`;if(m<240&&d==='2027-01-01'){d=new Date(Date.UTC(+p.year,+p.month-1,+p.day-1)).toISOString().slice(0,10);m+=1440}return{d,m}};
 const min=t=>{const[h,m]=t.split(':');return h*60+ +m},clk=t=>{const m=typeof t==='number'?t:min(t),h=Math.floor(m/60)%24;return `${h%12||12}:${String(m%60).padStart(2,'0')} ${h<12?'AM':'PM'}`};
 const today=()=>{const i=DAYS.findIndex(d=>d.date>=ny().d);return i<0?DAYS.length-1:i};
-let D=today(),gps=null,sos=null,meals=false;
+const fullRoutes=DAYS.map(d=>d.stops);
+S.routes=S.routes||{};
+function applyRoutes(){
+ DAYS.forEach((d,i)=>{
+  if(!d.options)return;
+  for(const o of d.options)if(!o.choices.some(([v])=>v===S.routes[o.id]))S.routes[o.id]=o.choices[0][0];
+  d.stops=fullRoutes[i].filter(s=>!s.when||s.when.slice(1).includes(S.routes[s.when[0]]));
+ });
+}
+applyRoutes();
+function choices(d){
+ if(!d.options)return '';
+ return '<div class="switches">'+d.options.map(o=>`<div><strong>${esc(o.title)}</strong><div class="seg" role="group" aria-label="${esc(o.title)}">${o.choices.map(([v,label])=>`<button data-route="${o.id}" data-val="${v}" aria-pressed="${S.routes[o.id]===v}">${esc(label)}</button>`).join('')}</div></div>`).join('')+'</div>';
+}
+const info=s=>s.link?`<a class="source" href="${esc(s.link[1])}" target="_blank" rel="noopener">${esc(s.link[0])} ↗</a>`:'';
+let D=DAYS.findIndex(d=>d.date===new URLSearchParams(location.search).get('date'));
+if(D<0)D=today();
+let gps=null,sos=null,meals=false;
 const HOME=()=>S.home||(()=>{try{const h=JSON.parse(localStorage.getItem('nyc3-trip-v1'))?.home;return h?.lat?h.lat+','+h.lng:null}catch{return null}})()||INFO.home;
-const enc=encodeURIComponent,q=p=>enc(p.q||`${p.n}, ${(p.addr?p.addr+', ':'')+'New York, NY'}`);
+const enc=encodeURIComponent,q=p=>enc(p.home?HOME():p.q||`${p.n}, ${(p.addr?p.addr+', ':'')+'New York, NY'}`);
 const dir=(to,mode,from)=>S.map==='apple'?`https://maps.apple.com/?${from?'saddr='+q(from)+'&':''}daddr=${q(to)}&dirflg=${mode==='transit'?'r':'w'}`:`https://www.google.com/maps/dir/?api=1${from?'&origin='+q(from):''}&destination=${q(to)}&travelmode=${mode}`;
 const chain=ss=>`https://www.google.com/maps/dir/?api=1&origin=${q(ss[0])}&destination=${q(ss[ss.length-1])}${ss.length>2?'&waypoints='+ss.slice(1,-1).map(q).join('%7C'):''}&travelmode=walking`;
 const dist=(a,b)=>{const r=Math.PI/180,x=(b.lng-a.lng)*r*Math.cos((a.lat+b.lat)/2*r),y=(b.lat-a.lat)*r;return Math.hypot(x,y)*6371000*1.3};
@@ -158,17 +180,17 @@ function drawNow(){
   const lost=d.stops.slice(i,j).filter(x=>x.key).map(x=>x.n);
   const k=d.stops.findLastIndex((x,n)=>n>i&&n<j&&x.key);
   $('#late').innerHTML=live&&j>i?`<div class="late">Running behind. By the clock you should be at ${esc(d.stops[j].n)}.${lost.length?` That skips ${esc(lost.join(' and '))}.`:''}<button class="b" data-act="jump" data-j="${j}">Jump ahead to it</button>${k>i?`<button class="b" data-act="jump" data-j="${k}">Or do ${esc(d.stops[k].n)} first</button>`:''}</div>`:'';
-  $('#nowbox').innerHTML=`<div class="top"><span>${live?'Next stop':`${d.wd} ${d.short}, stop ${i+1}`}</span><span>${clk(s.t)}</span></div><h1>${esc(s.n)}</h1><p>${esc(s.do)}</p>${s.how?`<p style="margin-top:8px;font-weight:800">${esc(s.how)}</p>`:''}<a class="b go" target="_blank" rel="noopener" href="${dir(s,s.how?'transit':'walking')}">Take me there</a><div class="two"><button class="b" data-act="done">Done, next</button>${window.speechSynthesis?'<button class="b" id="say">Read it to me</button>':''}</div>${i?'<button class="bk" data-act="back">Back one stop</button> <button class="bk" data-act="reset" style="margin-left:22px">Start this day again</button>':''}`}
- $('#today').innerHTML=(d.warn?`<div class="note warn"><h3>Watch out</h3><p>${esc(d.warn)}</p></div>`:'')+`<div class="note"><h3>Wear</h3><p>${esc(d.wear)}</p></div>`;
+  $('#nowbox').innerHTML=`<div class="top"><span>${live?'Next stop':`${d.wd} ${d.short}, stop ${i+1}`}</span><span>${clk(s.t)}</span></div><h1>${esc(s.n)}</h1><p>${esc(s.do)}</p>${info(s)}${s.how?`<p style="margin-top:8px;font-weight:800">${esc(s.how)}</p>`:''}<a class="b go" target="_blank" rel="noopener" href="${dir(s,s.how?'transit':'walking')}">Take me there</a><div class="two"><button class="b" data-act="done">Done, next</button>${window.speechSynthesis?'<button class="b" id="say">Read it to me</button>':''}</div>${i?'<button class="bk" data-act="back">Back one stop</button> <button class="bk" data-act="reset" style="margin-left:22px">Start this day again</button>':''}`}
+ $('#today').innerHTML=choices(d)+(d.warn?`<div class="note warn"><h3>Watch out</h3><p>${esc(d.warn)}</p></div>`:'')+`<div class="note"><h3>Wear</h3><p>${esc(d.wear)}</p></div>`;
  drawNear()}
 function drawNear(){document.querySelectorAll('[data-sos]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.sos===sos));
  if(!sos){$('#near').innerHTML='';return}
  const L={cold:WARM,wc:WC,eat:EAT.filter(x=>!x.sweet&&open(x))}[sos],r=sos==='eat'?eatRow:warmRow;
  $('#near').innerHTML=`<p class="mute sm" style="margin-top:14px">Closest to ${gps?'where you are':esc(here().n)}. Walking times are estimates.</p>${gps?'':'<button class="b" data-gps style="margin-top:8px">Use where I am now</button>'}<ul class="list ${sos==='eat'?'eat':''}">${near(L,3).map(r).join('')}</ul>`}
-function drawPlan(){const d=DAYS[D],n=nextI();let h=`<div class="hd"><span class="dot">${d.num}</span><div><h2>${esc(d.name)}</h2><p class="mute">${d.wd} ${d.short} · leave home ${clk(d.leave)}</p></div></div><p class="wx">${esc(d.wx)}</p><button class="b" data-map2>${mapOn?"Hide":"Show"} sketch map</button><div id="sk"></div>`;
+function drawPlan(){const d=DAYS[D],n=nextI();let h=`<div class="hd"><span class="dot">${d.num}</span><div><h2>${esc(d.name)}</h2><p class="mute">${d.wd} ${d.short} · leave home ${clk(d.date==='2026-12-31'&&S.routes.float==='no'?'12:05':d.leave)}</p></div></div><p class="wx">${esc(d.wx)}</p>${choices(d)}${d.options?`<p class="mute" style="margin-bottom:12px">${esc(d.warn)}</p>`:''}<button class="b" data-map2>${mapOn?"Hide":"Show"} sketch map</button><div id="sk"></div>`;
  /* split the day into walks: each opens in Google Maps as ONE trip */
  const runs=[];d.stops.forEach((s,i)=>{if(!i||s.how)runs.push([]);runs[runs.length-1].push(i)});
- h+='<ol class="line">'+runs.map((r,k)=>{const a=d.stops[r[0]],ss=r.map(i=>d.stops[i]);return (a.how?`<li class="hop"><p class="t">${esc(a.how)}</p><a class="b" target="_blank" rel="noopener" href="${dir(a,/^Walk/.test(a.how)?'walking':'transit',k?d.stops[r[0]-1]:{q:HOME()})}">${/^(Walk|M104)/.test(a.how)?'Directions':'Subway directions'}</a></li>`:'')+r.map((i,x)=>{const s=d.stops[i];return `<li class="s ${s.key?'key':''} ${S.done[id(D,i)]?'done':''}"><p class="t">${clk(s.t)}${i===n?' · next':''}</p><h3>${i+1}. ${esc(s.n)}</h3><p>${esc(s.do)}</p>${s.skip?`<p class="sm mute" style="margin-top:6px">${esc(s.skip)}</p>`:''}${x%4===0&&x<ss.length-1?(c=>`<a class="b k" target="_blank" rel="noopener" href="${chain(c)}">Open ${c.length===2?'this walk':`these ${c.length} stops`} as one Google Maps trip</a>`)(ss.slice(x,x+5)):''}</li>`}).join('')}).join('')+'</ol>';
+ h+='<ol class="line">'+runs.map((r,k)=>{const a=d.stops[r[0]],ss=r.map(i=>d.stops[i]);return (a.how?`<li class="hop"><p class="t">${esc(a.how)}</p><a class="b" target="_blank" rel="noopener" href="${dir(a,/^Walk/.test(a.how)?'walking':'transit',k?d.stops[r[0]-1]:{q:HOME()})}">${/^(Walk|M104)/.test(a.how)?'Directions':'Subway directions'}</a></li>`:'')+r.map((i,x)=>{const s=d.stops[i];return `<li class="s ${s.key?'key':''} ${S.done[id(D,i)]?'done':''}"><p class="t">${clk(s.t)}${i===n?' · next':''}</p><h3>${i+1}. ${esc(s.n)}</h3><p>${esc(s.do)}</p>${info(s)}${d.options?`<div class="leglinks"><a href="${dir(s,s.how?'transit':'walking')}" target="_blank" rel="noopener">Go here ↗</a><a href="${dir([...WC].sort((a,b)=>dist(a,s)-dist(b,s))[0],'walking')}" target="_blank" rel="noopener">WC near stop ↗</a></div>`:''}${s.skip?`<p class="sm mute" style="margin-top:6px">${esc(s.skip)}</p>`:''}${x%4===0&&x<ss.length-1?(c=>`<a class="b k" target="_blank" rel="noopener" href="${chain(c)}">Open ${c.length===2?'this walk':`these ${c.length} stops`} as one Google Maps trip</a>`)(ss.slice(x,x+5)):''}</li>`}).join('')}).join('')+'</ol>';
  h+=`<div class="note"><h3>After dark</h3><p>${esc(d.night)}</p></div><div class="note"><h3>If it goes wrong</h3><p>${esc(d.planB)}</p></div>${Object.keys(S.done).some(k=>k.startsWith(d.date))?'<button class="b" data-act="reset" style="margin-top:14px">Start this day again</button>':''}`;$('#planbox').innerHTML=h;sketch()}
 /* sketch map: works with no signal, GPS dot included */
 let mapOn=false;const mx=g=>(g+74.03)*7580,my=t=>(40.83-t)*1e4;
@@ -192,14 +214,18 @@ const views=['now','plan','eat','warm','more'];
 function draw(){let v=location.hash.slice(1);if(!views.includes(v))v='now';views.forEach(x=>$('#v-'+x).hidden=x!==v);document.querySelectorAll('#bar a').forEach(a=>a.hash==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));drawDays();drawNow();drawPlan();drawEat();drawWarm();document.querySelectorAll('[data-map]').forEach(b=>b.setAttribute('aria-pressed',(S.map||'google')===b.dataset.map))}
 addEventListener('hashchange',()=>{takeBills();draw();scrollTo(0,0)});
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const x=b.dataset;
- if(x.day!=null){D=+x.day;$('#picked').innerHTML='';draw()}
+ if(x.route){
+  const y=scrollY;S.routes[x.route]=x.val;applyRoutes();save();draw();scrollTo(0,y);
+  $(`section:not([hidden]) [data-route="${x.route}"][data-val="${x.val}"]`)?.focus({preventScroll:true});
+ }
+ else if(x.day!=null){D=+x.day;$('#picked').innerHTML='';draw()}
  else if(x.sos){sos=sos===x.sos?null:x.sos;drawNear()}
  else if(x.area){S.eat=x.area;save();drawEat()}
  else if(x.map){S.map=x.map;save();draw()}
  else if(x.w){S.w=x.w;save();drawWarm()}
  else if('gps'in x){const no=()=>{b.textContent='Location is off. Using your next stop.'};b.textContent='Finding you';if(!navigator.geolocation)return no();navigator.geolocation.getCurrentPosition(p=>{const g={lat:p.coords.latitude,lng:p.coords.longitude};if(dist(g,DAYS[0].stops[0])>6e4)return no();gps=g;draw()},no,{enableHighAccuracy:true,timeout:12000})}
  else if(b.id==='dice'){const L=near(EAT.filter(x=>!x.sweet&&open(x)&&!(x.eve&&ny().m<1080)),4);const p=L[Math.floor(Math.random()*L.length)];$('#picked').innerHTML=`<ul class="list eat">${eatRow(p)}</ul>`}
- else if(x.act){const n=nextI(),st=DAYS[D].stops;if(x.act==='done')S.done[id(D,n)]=1;if(x.act==='jump')for(let i=n;i<+x.j;i++)S.done[id(D,i)]=1;if(x.act==='back'){const k=n<0?st.length-1:n-1;if(k>=0)delete S.done[id(D,k)]}if(x.act==='reset')st.forEach((_,i)=>delete S.done[id(D,i)]);gps=null;save();draw();if(x.act!=='reset')scrollTo(0,0);if(x.act==='done'&&talk)say()}
+ else if(x.act){const n=nextI(),st=DAYS[D].stops;if(x.act==='done')S.done[id(D,n)]=1;if(x.act==='jump')for(let i=n;i<+x.j;i++)S.done[id(D,i)]=1;if(x.act==='back'){const k=n<0?st.length-1:n-1;if(k>=0)delete S.done[id(D,k)]}if(x.act==='reset')fullRoutes[D].forEach(s=>delete S.done[DAYS[D].date+'/'+s.n]);gps=null;save();draw();if(x.act!=='reset')scrollTo(0,0);if(x.act==='done'&&talk)say()}
  else if(b.id==='say'){const y=window.speechSynthesis;if(y.speaking){y.cancel();talk=false;b.textContent='Read it to me'}else{talk=true;say()}}
  else if('map2'in x){mapOn=!mapOn;drawPlan()}
 });
